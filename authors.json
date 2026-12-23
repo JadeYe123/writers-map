@@ -1,0 +1,3797 @@
+[
+  {
+    "id": "albert-camus",
+    "name": {
+      "zh": "阿尔贝·加缪",
+      "original": "Albert Camus",
+      "aliases": [
+        "加缪",
+        "Camus"
+      ]
+    },
+    "life": {
+      "birth": 1913,
+      "death": 1960
+    },
+    "nationality": {
+      "country": "法国",
+      "region": "欧洲",
+      "language": "法语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1937,
+        1960
+      ],
+      "movement": [
+        "存在主义",
+        "荒诞主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "戏剧",
+      "哲学随笔"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1957
+      }
+    ],
+    "notability": {
+      "wiki_languages": 120,
+      "score": 0.95,
+      "note": "跨语言链接数归一化 + 奖项加权"
+    },
+    "one_liner": "用极端处境逼问意义的荒诞哲学小说家",
+    "bio": {
+      "raw": "生于阿尔及利亚的法国作家、哲学家。幼年丧父，靠奖学金读完中学，后入阿尔及尔大学攻读哲学。二战期间参与法国抵抗运动，曾任《战斗报》主编。1942年发表《局外人》与《西西弗神话》，确立荒诞三部曲的核心命题；1947年《鼠疫》出版，使其获得更广泛的公众声誉。1957年获诺贝尔文学奖，1960年因车祸去世，年仅46岁。",
+      "timeline": [
+        {
+          "year": 1913,
+          "event": "生于阿尔及利亚蒙多维",
+          "impact": "殖民地成长经历成为其作品底色"
+        },
+        {
+          "year": 1942,
+          "event": "《局外人》《西西弗神话》出版",
+          "impact": "确立荒诞三部曲核心命题"
+        },
+        {
+          "year": 1957,
+          "event": "获诺贝尔文学奖",
+          "impact": "成为最年轻的诺奖得主之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "camus-letranger-1942",
+        "title": {
+          "zh": "局外人",
+          "original": "L'Étranger"
+        },
+        "year": 1942,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "荒诞"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "主人公默尔索在母亲葬礼上没有哭，随后在海滩上开枪杀死一名阿拉伯人。审判中，法庭关注的不是杀人本身，而是他“不合时宜”的冷漠——没有在葬礼上流泪、第二天就去约会、对一切都显得无所谓。最终他因这种“道德上的异质性”被判处死刑。小说以极简的语言和第一人称叙述，把“荒诞”从哲学概念变成了可感知的处境。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/4908885/",
+          "structured": {
+            "setting": "阿尔及尔，一个对母亲之死毫无反应的普通职员",
+            "conflict": "他杀了人，审判却主要在审判他的冷漠",
+            "significance": "荒诞三部曲起点，存在主义文学最常被引用的文本之一"
+          }
+        },
+        "keywords": [
+          "荒诞",
+          "审判",
+          "冷漠",
+          "第一人称"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": 90,
+          "edition_count": 200,
+          "douban_rating": 9.1,
+          "douban_votes": 200000
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "camus-lapeste-1947",
+        "title": {
+          "zh": "鼠疫",
+          "original": "La Peste"
+        },
+        "year": 1947,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "寓言"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "阿尔及利亚城市奥兰突发鼠疫，城门封锁，城市与外界隔绝。医生里厄、记者朗贝尔、神父帕纳卢、公务员格朗等人面对瘟疫采取不同态度。小说以里厄的视角记录这场灾难，既是对法西斯占领的寓言，也是对“人在荒诞处境中如何反抗”的追问。结尾鼠疫消退，但里厄知道它并未真正消失。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/4908886/",
+          "structured": {
+            "setting": "被鼠疫封锁的阿尔及利亚城市奥兰",
+            "conflict": "不同人物面对灾难的抵抗、逃避与信仰挣扎",
+            "significance": "荒诞三部曲的集大成之作，反抗主题的集中表达"
+          }
+        },
+        "keywords": [
+          "瘟疫",
+          "反抗",
+          "寓言",
+          "封锁"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": 85,
+          "edition_count": 180,
+          "douban_rating": 9.0,
+          "douban_votes": 150000
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "camus-myth-sisyphe-1942",
+        "title": {
+          "zh": "西西弗神话",
+          "original": "Le Mythe de Sisyphe"
+        },
+        "year": 1942,
+        "type": "哲学随笔",
+        "genres": [
+          "哲学",
+          "随笔"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "以古希腊神话中永推巨石上山的西西弗为隐喻，讨论“荒诞”的哲学含义：当人对意义的渴望遭遇世界的沉默，荒诞便产生了。加缪提出“自杀是唯一严肃的哲学问题”，并反对以自杀或宗教跳脱荒诞，主张“反抗”——清醒地承认荒诞，同时继续生活。结尾那句“我们必须想象西西弗是幸福的”成为存在主义最著名的句子之一。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/4908887/",
+          "structured": {
+            "setting": "以西西弗神话为入口的哲学论证",
+            "conflict": "人对意义的渴望与世界的沉默之间的对峙",
+            "significance": "荒诞哲学的核心文本，提出“反抗”作为出路"
+          }
+        },
+        "keywords": [
+          "荒诞",
+          "反抗",
+          "西西弗",
+          "哲学"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": 70,
+          "edition_count": 150,
+          "douban_rating": 8.8,
+          "douban_votes": 80000
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q34670"
+      },
+      {
+        "name": "Open Library",
+        "url": "https://openlibrary.org/authors/OL2660477A"
+      }
+    ],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "liu-cixin",
+    "name": {
+      "zh": "刘慈欣",
+      "original": "Liu Cixin",
+      "aliases": [
+        "大刘",
+        "刘慈欣"
+      ]
+    },
+    "life": {
+      "birth": 1963,
+      "death": null
+    },
+    "nationality": {
+      "country": "中国",
+      "region": "亚洲",
+      "language": "中文"
+    },
+    "era": {
+      "century": "20-21世纪",
+      "active_years": [
+        1999,
+        2026
+      ],
+      "movement": [
+        "中国科幻",
+        "硬科幻"
+      ]
+    },
+    "genres": [
+      "科幻",
+      "小说",
+      "短篇"
+    ],
+    "awards": [
+      {
+        "name": "雨果奖",
+        "year": 2015
+      },
+      {
+        "name": "银河奖",
+        "year": 2006
+      }
+    ],
+    "notability": {
+      "wiki_languages": 60,
+      "score": 0.9,
+      "note": "雨果奖 + 跨语言链接数 + 全球销量加权"
+    },
+    "one_liner": "把宏大宇宙尺度与中国经验结合的中国科幻代表作家",
+    "bio": {
+      "raw": "1963年生于北京，在山西阳泉长大，毕业于华北水利水电学院，长期在娘子关电厂任计算机工程师。1999年开始发表科幻小说，以《带上她的眼睛》《流浪地球》《球状闪电》等短中篇积累声誉。2006年起在《科幻世界》连载《三体》，2015年获雨果奖最佳长篇小说奖，成为首位获该奖的亚洲作家。其作品以宏大尺度、物理设定与对人类文明的冷峻审视著称。",
+      "timeline": [
+        {
+          "year": 1963,
+          "event": "生于北京",
+          "impact": "成长于文革年代，后成为其作品隐背景"
+        },
+        {
+          "year": 2006,
+          "event": "《三体》开始连载",
+          "impact": "奠定中国科幻的全球影响力"
+        },
+        {
+          "year": 2015,
+          "event": "获雨果奖",
+          "impact": "首位获雨果奖的亚洲作家"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "liucixin-santi-2006",
+        "title": {
+          "zh": "三体",
+          "original": "The Three-Body Problem"
+        },
+        "year": 2006,
+        "type": "小说",
+        "genres": [
+          "科幻",
+          "硬科幻"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "文革期间，天体物理学家叶文洁在红岸基地向宇宙发出信号，被三体文明接收。三体人生活在三颗恒星无规律运动的世界，生存环境极端恶劣，决定入侵地球。小说以科学家汪淼的视角展开，通过一款名为《三体》的虚拟现实游戏揭示三体文明的历史，最终呈现地球三体组织的内部分裂与人类面对外星文明时的认知震荡。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/2567698/",
+          "structured": {
+            "setting": "文革背景下的红岸基地与三体文明的三恒星世界",
+            "conflict": "三体文明入侵与人类内部的认知分裂",
+            "significance": "中国科幻走向世界的标志性作品，雨果奖获奖作"
+          }
+        },
+        "keywords": [
+          "三体",
+          "外星文明",
+          "硬科幻",
+          "文革"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": 50,
+          "edition_count": 300,
+          "douban_rating": 8.9,
+          "douban_votes": 500000
+        },
+        "awards": [
+          {
+            "name": "雨果奖",
+            "year": 2015
+          }
+        ],
+        "mentions": [
+          "教材收录",
+          "常见书单",
+          "高频提及"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "liucixin-qiuzhuang-2004",
+        "title": {
+          "zh": "球状闪电",
+          "original": "Ball Lightning"
+        },
+        "year": 2004,
+        "type": "小说",
+        "genres": [
+          "科幻",
+          "硬科幻"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "主人公陈博士在少年时目睹父母被球状闪电击中化为灰烬，从此致力于研究这一神秘现象。他与物理学家林云合作，逐步揭示球状闪电的量子本质，并将其发展为武器。小说以扎实的物理设定和冷峻的叙事，探讨科学探索的伦理边界与人类对未知的执念。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/1007534/",
+          "structured": {
+            "setting": "中国，球状闪电研究从民间好奇到军事应用",
+            "conflict": "科学探索的执念与伦理边界",
+            "significance": "刘慈欣长篇代表作之一，硬科幻风格确立之作"
+          }
+        },
+        "keywords": [
+          "球状闪电",
+          "量子",
+          "科学伦理"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": 25,
+          "edition_count": 100,
+          "douban_rating": 8.7,
+          "douban_votes": 100000
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3624"
+      }
+    ],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "lu-xun",
+    "name": {
+      "zh": "鲁迅",
+      "original": "Lu Xun",
+      "aliases": [
+        "周树人",
+        "鲁迅"
+      ]
+    },
+    "life": {
+      "birth": 1881,
+      "death": 1936
+    },
+    "nationality": {
+      "country": "中国",
+      "region": "亚洲",
+      "language": "中文"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1918,
+        1936
+      ],
+      "movement": [
+        "新文化运动",
+        "现代文学"
+      ]
+    },
+    "genres": [
+      "小说",
+      "散文",
+      "杂文"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": 80,
+      "score": 0.92,
+      "note": "跨语言链接数 + 教材收录 + 中国现代文学史地位"
+    },
+    "one_liner": "中国现代文学的奠基者，以冷峻笔触解剖国民性",
+    "bio": {
+      "raw": "1881年生于浙江绍兴，原名周树人。早年赴日本仙台学医，后弃医从文，认为改变国民精神比医治身体更重要。1918年发表《狂人日记》，成为中国现代文学史上第一篇白话小说。此后创作《呐喊》《彷徨》《朝花夕拾》《野草》及大量杂文，以冷峻、讽刺的笔触解剖国民性与社会病灶。1936年病逝于上海，被誉为“民族魂”。",
+      "timeline": [
+        {
+          "year": 1881,
+          "event": "生于浙江绍兴",
+          "impact": "江南士绅家庭与乡村经验成为其创作底色"
+        },
+        {
+          "year": 1918,
+          "event": "《狂人日记》发表",
+          "impact": "中国现代文学史上第一篇白话小说"
+        },
+        {
+          "year": 1936,
+          "event": "病逝于上海",
+          "impact": "被誉为“民族魂”，影响延续至今"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "luxun-nahan-1923",
+        "title": {
+          "zh": "呐喊",
+          "original": "Call to Arms"
+        },
+        "year": 1923,
+        "type": "小说集",
+        "genres": [
+          "小说",
+          "短篇"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "鲁迅第一部短篇小说集，收录《狂人日记》《孔乙己》《药》《故乡》《阿Q正传》等14篇。作品多取材于辛亥革命前后的中国社会，以冷峻的写实与象征手法，揭示封建礼教对人的压迫、国民精神的麻木以及知识分子的困境。其中《狂人日记》以“吃人”的隐喻成为现代文学最著名的意象之一。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/1000000/",
+          "structured": {
+            "setting": "辛亥革命前后的中国城乡社会",
+            "conflict": "封建礼教、国民麻木与个体觉醒之间的张力",
+            "significance": "中国现代小说的奠基之作，白话文学的开端"
+          }
+        },
+        "keywords": [
+          "国民性",
+          "白话小说",
+          "封建礼教",
+          "阿Q"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": 60,
+          "edition_count": 200,
+          "douban_rating": 9.2,
+          "douban_votes": 300000
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "高考常出现",
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      },
+      {
+        "id": "luxun-aq-1921",
+        "title": {
+          "zh": "阿Q正传",
+          "original": "The True Story of Ah Q"
+        },
+        "year": 1921,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "讽刺"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": "以辛亥革命前后的未庄为背景，讲述流浪雇农阿Q的一生。阿Q无家无业，靠打短工为生，却以“精神胜利法”自我安慰——被人打后想“儿子打老子”，被抢钱后自打耳光当作“胜利”。小说以讽刺笔调揭示国民精神的麻木与自欺，最终阿Q在革命浪潮中被当作替罪羊处死。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/1000001/",
+          "structured": {
+            "setting": "辛亥革命前后的未庄",
+            "conflict": "阿Q的精神胜利法与残酷现实之间的落差",
+            "significance": "中国现代文学最著名的讽刺形象，“阿Q精神”成为国民性批判的代名词"
+          }
+        },
+        "keywords": [
+          "精神胜利法",
+          "国民性",
+          "讽刺",
+          "未庄"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": 55,
+          "edition_count": 180,
+          "douban_rating": 9.0,
+          "douban_votes": 250000
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "高考常出现",
+          "常见书单"
+        ],
+        "item_type": "entry",
+        "part_of": "luxun-nahan-1923",
+        "summary_depth": "full"
+      },
+      {
+        "id": "luxun-zhaohuaxishi-1926",
+        "title": {
+          "zh": "朝花夕拾",
+          "original": "Dawn Blossoms Plucked at Dusk"
+        },
+        "year": 1926,
+        "type": "散文集",
+        "genres": [
+          "散文",
+          "回忆"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "鲁迅回忆性散文集，收录《从百草园到三味书屋》《藤野先生》《范爱农》等10篇。作品以温润而克制的笔调回忆童年、少年与青年时期的人事，既有对故乡风物的深情，也有对旧教育、旧礼教的批判。与杂文的凌厉不同，这部散文集展现了鲁迅柔软、怀旧的一面。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/1000002/",
+          "structured": {
+            "setting": "鲁迅从童年到青年的个人记忆",
+            "conflict": "温情回忆与旧礼教批判之间的张力",
+            "significance": "现代散文经典，展现鲁迅抒情的一面"
+          }
+        },
+        "keywords": [
+          "回忆",
+          "散文",
+          "百草园",
+          "藤野先生"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": 40,
+          "edition_count": 150,
+          "douban_rating": 8.9,
+          "douban_votes": 200000
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "高考常出现"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1981"
+      }
+    ],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "gabriel-garcia-marquez",
+    "name": {
+      "zh": "加夫列尔·加西亚·马尔克斯",
+      "original": "Gabriel García Márquez",
+      "aliases": [
+        "加西亚·马尔克斯",
+        "马尔克斯",
+        "García Márquez"
+      ]
+    },
+    "life": {
+      "birth": 1927,
+      "death": 2014
+    },
+    "nationality": {
+      "country": "哥伦比亚",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1947,
+        2014
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "魔幻现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "新闻写作"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1982
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "以马孔多的兴衰写出拉美百年孤独的魔幻现实主义旗手",
+    "bio": {
+      "raw": "1927年生于哥伦比亚阿拉卡塔卡，由外祖父母抚养长大，童年听到的鬼怪故事与香蕉公司的记忆后来都成了《百年孤独》的原料。青年时在波哥大读法律，后转入新闻业，为《观察家报》等媒体撰稿并游历欧洲。1967年《百年孤独》出版，使他成为拉美文学爆炸的核心人物，1982年获诺贝尔文学奖。晚年多居墨西哥城，2014年病逝。",
+      "timeline": [
+        {
+          "year": 1927,
+          "event": "生于哥伦比亚阿拉卡塔卡",
+          "impact": "外祖父母的鬼故事与香蕉公司记忆成为其创作素材"
+        },
+        {
+          "year": 1967,
+          "event": "《百年孤独》出版",
+          "impact": "确立魔幻现实主义的国际地位"
+        },
+        {
+          "year": 1982,
+          "event": "获诺贝尔文学奖",
+          "impact": "拉美文学爆炸获得世界性承认"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "garcia-marquez-cien-anos-1967",
+        "title": {
+          "zh": "百年孤独",
+          "original": "Cien años de soledad"
+        },
+        "year": 1967,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "魔幻现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "布恩迪亚家族七代人在马孔多的兴衰史。何塞·阿尔卡蒂奥·布恩迪亚因杀死邻人而迁居，建立了马孔多；此后家族在战争、香蕉公司与一场持续四年多的大雨之间逐渐崩解，奥雷里亚诺上校发动过三十二场起义，全部失败。小说让相同的名字与相似的命运反复出现，最后一代人读到梅尔基亚德斯留下的羊皮卷，马孔多被飓风抹去。小说的时间像一只首尾相衔的圆环。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "加勒比海沿岸的马孔多小镇，一个从建镇、繁荣到被飓风抹去的七代家族空间",
+            "conflict": "家族成员试图摆脱孤独与宿命，却一次次重复祖辈的名字、欲望与失败",
+            "significance": "魔幻现实主义的标志性作品，把拉美百年历史写成循环往复的家族寓言"
+          }
+        },
+        "keywords": [
+          "马孔多",
+          "家族史",
+          "循环时间",
+          "魔幻现实主义"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "高频提及"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "garcia-marquez-amor-colera-1985",
+        "title": {
+          "zh": "霍乱时期的爱情",
+          "original": "El amor en los tiempos del cólera"
+        },
+        "year": 1985,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "爱情"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "弗洛伦蒂诺·阿里萨少年时爱上费尔米娜·达萨，被拒绝后用半个多世纪等待。费尔米娜嫁给了医生胡维纳尔·乌尔比诺，婚姻维持了五十余年。乌尔比诺因抓鹦鹉从梯子上摔下死去，弗洛伦蒂诺在葬礼当天再次表白，两人最终登上一条挂起霍乱黄旗、不再靠岸的河船。小说把痴情写成一种慢性病，也把衰老与爱情并置在同一张时间表上。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "加勒比海港口城市，从十九世纪末延续到二十世纪中期的半个多世纪",
+            "conflict": "弗洛伦蒂诺跨越半个世纪的等待，与费尔米娜选择的体面婚姻之间的长久对峙",
+            "significance": "以爱情为切口书写时间与衰老，是马尔克斯最温柔也最世俗的一部长篇"
+          }
+        },
+        "keywords": [
+          "爱情",
+          "等待",
+          "衰老",
+          "河船"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "garcia-marquez-coronel-1961",
+        "title": {
+          "zh": "没有人给他写信的上校",
+          "original": "El coronel no tiene quien le escriba"
+        },
+        "year": 1961,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "现实主义"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "一位参加过千日战争的上校，每周五都去码头等一封永远不会来的退伍金通知。他与患哮喘的妻子住在镇上，儿子在斗鸡场被人打死，只留下一只斗鸡。家里能卖的东西一件件卖掉，上校仍不肯卖掉那只鸡，因为它是儿子留下的唯一指望。小说几乎全由等待构成，结尾妻子追问吃什么，上校的回答成为拉美文学中最有名的收束之一。马尔克斯本人多次称这是自己最好的作品。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "哥伦比亚小镇，一位靠退役金与斗鸡度日的上校和他患哮喘的妻子之家",
+            "conflict": "对每周五那封退伍金通知的渺茫期待，与家中一天比一天窘迫的现实",
+            "significance": "以极简篇幅写出尊严与荒诞的共存，是马尔克斯最凝练也最受偏爱的一部中篇"
+          }
+        },
+        "keywords": [
+          "等待",
+          "尊严",
+          "退伍金",
+          "斗鸡"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "jorge-luis-borges",
+    "name": {
+      "zh": "豪尔赫·路易斯·博尔赫斯",
+      "original": "Jorge Luis Borges",
+      "aliases": [
+        "博尔赫斯",
+        "Borges"
+      ]
+    },
+    "life": {
+      "birth": 1899,
+      "death": 1986
+    },
+    "nationality": {
+      "country": "阿根廷",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1923,
+        1986
+      ],
+      "movement": [
+        "拉美先锋派",
+        "幻想文学"
+      ]
+    },
+    "genres": [
+      "短篇",
+      "诗歌",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1980
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "用迷宫、镜子与无限图书馆重写时间与虚构的阿根廷作家",
+    "bio": {
+      "raw": "1899年生于布宜诺斯艾利斯，祖母是英国人，家中藏书使他自幼双语阅读。1914年随家人旅居日内瓦，后在西班牙接触极端主义诗派。1921年回国，以《布宜诺斯艾利斯的热情》进入诗坛，此后转向短篇与随笔。1938年因头部受伤感染，在病中写出第一篇小说《南方》。1955年出任阿根廷国立图书馆馆长，同年几乎完全失明，此后靠口述与记忆写作、讲学，1986年在日内瓦去世。",
+      "timeline": [
+        {
+          "year": 1899,
+          "event": "生于布宜诺斯艾利斯",
+          "impact": "双语家庭环境奠定其文学视野"
+        },
+        {
+          "year": 1941,
+          "event": "《小径分岔的花园》出版",
+          "impact": "确立其以时间与无限为核心的幻想小说风格"
+        },
+        {
+          "year": 1955,
+          "event": "任阿根廷国立图书馆馆长并几近失明",
+          "impact": "转向口述创作与公开讲学"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "borges-jardin-1941",
+        "title": {
+          "zh": "小径分岔的花园",
+          "original": "El jardín de senderos que se bifurcan"
+        },
+        "year": 1941,
+        "type": "短篇小说集",
+        "genres": [
+          "短篇",
+          "幻想文学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "同名短篇以一战时为德国做间谍的中国人余准为叙述者：他杀死汉学家斯蒂芬·艾伯特，只为让报纸上的死者姓名替他把情报传给柏林。艾伯特毕生研究余准的曾祖崔朋，那位云南总督留下的小说与迷宫其实是一回事——小说里所有分岔都同时发生，时间不是一条线，而是一张不断分叉的网。集中还收有《特隆、乌克巴尔、奥比斯·特蒂乌斯》与《巴比伦彩票》。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "第一次世界大战期间的英国，以及虚构的云南总督府与崔朋的迷宫小说",
+            "conflict": "间谍任务的时间紧迫，与崔朋式无限分岔的时间观之间彼此撕扯，难以调和",
+            "significance": "把时间分岔写成小说结构本身，是二十世纪幻想文学最重要的奠基文本"
+          }
+        },
+        "keywords": [
+          "迷宫",
+          "分岔时间",
+          "间谍",
+          "玄学侦探"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      },
+      {
+        "id": "borges-aleph-1949",
+        "title": {
+          "zh": "阿莱夫",
+          "original": "El Aleph"
+        },
+        "year": 1949,
+        "type": "短篇小说集",
+        "genres": [
+          "短篇",
+          "幻想文学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "同名短篇中，叙述者博尔赫斯每年在贝亚特丽斯生日这天去她家致意，她死后仍保持这个习惯。她的表兄达内里写着一首自认伟大的长诗，并声称地下室里有“阿莱夫”——一个包含宇宙所有地点与所有时刻的微小光点。叙述者俯身去看，看见海洋、沙漠、黎明、人群与自己的脸，随后否定这段经历的真实性。集中另有《埃玛·宗兹》《德意志安魂曲》等篇。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "布宜诺斯艾利斯的普通街巷，以及贝亚特丽斯家地下室的那一处阿莱夫",
+            "conflict": "对无限之物的亲眼目睹，与叙述者事后彻底否认这段经历之间的自我抵消",
+            "significance": "以极小的空间容纳整个宇宙，成为博尔赫斯式无限意象最著名的代表"
+          }
+        },
+        "keywords": [
+          "阿莱夫",
+          "无限",
+          "记忆",
+          "否认"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "julio-cortazar",
+    "name": {
+      "zh": "胡里奥·科塔萨尔",
+      "original": "Julio Cortázar",
+      "aliases": [
+        "科塔萨尔",
+        "Cortázar"
+      ]
+    },
+    "life": {
+      "birth": 1914,
+      "death": 1984
+    },
+    "nationality": {
+      "country": "阿根廷",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1938,
+        1984
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "幻想文学"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "诗歌"
+    ],
+    "awards": [
+      {
+        "name": "美第奇奖（外国文学）",
+        "year": 1974
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把小说当成可重排的棋局，在巴黎与布宜诺斯艾利斯之间追问真实",
+    "bio": {
+      "raw": "1914年生于布鲁塞尔，父亲是阿根廷外交官，四岁随家人回国，在布宜诺斯艾利斯郊区长大的经历后来反复出现在他的短篇里。他毕业于师范学校，做过中学教师，白天教书、夜里写作。1951年移居巴黎，为联合国教科文组织做翻译，此后长期往返欧洲与拉美。他支持古巴革命与尼加拉瓜革命，政治立场鲜明。1984年在巴黎病逝。",
+      "timeline": [
+        {
+          "year": 1914,
+          "event": "生于布鲁塞尔",
+          "impact": "跨国童年经验成为其身份书写的底色"
+        },
+        {
+          "year": 1951,
+          "event": "《动物寓言集》出版并移居巴黎",
+          "impact": "确立其短篇的幻想与日常交界风格"
+        },
+        {
+          "year": 1963,
+          "event": "《跳房子》出版",
+          "impact": "以可重排的结构成为文学爆炸的实验性代表"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "cortazar-rayuela-1963",
+        "title": {
+          "zh": "跳房子",
+          "original": "Rayuela"
+        },
+        "year": 1963,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "实验文学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说分两部分：前半在巴黎，阿根廷人奥利维拉与乌拉圭女子玛伽混迹于一群流亡知识分子之间，靠爵士乐与谈话度日，玛伽的孩子罗卡马杜尔意外死去，两人关系随之崩解；后半回到布宜诺斯艾利斯，奥利维拉在马戏团与特拉维勒、塔丽塔之间重建生活。全书一百五十五章附有“导读表”，读者可按顺序读，也可跳读，作者自称这是一部可以多种方式进入的小说。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九五〇年代的巴黎与布宜诺斯艾利斯，一群流亡者与艺术家的日常",
+            "conflict": "对绝对真实的渴求，与语言、爱情和日常秩序之间持续不断的错位，始终无法弥合",
+            "significance": "以可重排的章节结构把读者变成共谋，是拉美文学爆炸最激进的实验之一"
+          }
+        },
+        "keywords": [
+          "跳房子",
+          "巴黎",
+          "实验结构",
+          "读者参与"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "cortazar-bestuario-1951",
+        "title": {
+          "zh": "动物寓言集",
+          "original": "Bestiario"
+        },
+        "year": 1951,
+        "type": "短篇小说集",
+        "genres": [
+          "短篇",
+          "幻想文学"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "科塔萨尔的第一部短篇集，收入八篇作品。名篇《被占的房子》写一对兄妹在祖宅里被某种看不见的东西逐步逼出房间，两人始终不追问那是什么；《给巴黎一位小姐的信》写“我”会吐出活兔子，只好把它们养在衣柜里。这些故事都从极平常的家庭日常开始，再让一个不合逻辑的细节慢慢扩大，直到整个生活被它挤变形。科塔萨尔从不解释这些异常。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "布宜诺斯艾利斯与巴黎之间，普通住宅、出租公寓与家族老宅的室内空间",
+            "conflict": "日常秩序与一个始终无法解释的侵入者之间，缓慢失衡、无法回头的拉锯",
+            "significance": "奠定科塔萨尔式幻想的写法：不去解释异常，只让它一点点改变生活"
+          }
+        },
+        "keywords": [
+          "幻想",
+          "日常",
+          "被占的房子",
+          "兔子"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "mario-vargas-llosa",
+    "name": {
+      "zh": "马里奥·巴尔加斯·略萨",
+      "original": "Mario Vargas Llosa",
+      "aliases": [
+        "巴尔加斯·略萨",
+        "略萨",
+        "Vargas Llosa"
+      ]
+    },
+    "life": {
+      "birth": 1936,
+      "death": 2025
+    },
+    "nationality": {
+      "country": "秘鲁",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1959,
+        2025
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "结构现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "戏剧",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1994
+      },
+      {
+        "name": "诺贝尔文学奖",
+        "year": 2010
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "用多线并置的结构切开权力与暴力的秘鲁小说家",
+    "bio": {
+      "raw": "1936年生于秘鲁阿雷基帕，幼年随母亲在玻利维亚生活，回国后曾在利马的莱昂西奥·普拉多军校就读，这段经历成为《城市与狗》的素材。青年时期做过记者、广播员，后赴欧洲求学并定居伦敦、马德里等地。1963年《城市与狗》出版，使他成为拉美文学爆炸最年轻的代表。1990年竞选秘鲁总统失败，此后专注写作。2010年获诺贝尔文学奖，2025年在利马去世。",
+      "timeline": [
+        {
+          "year": 1936,
+          "event": "生于秘鲁阿雷基帕",
+          "impact": "军校与记者经历成为其早期小说的直接素材"
+        },
+        {
+          "year": 1963,
+          "event": "《城市与狗》出版",
+          "impact": "以军校为切口揭露权力结构，奠定其文坛地位"
+        },
+        {
+          "year": 2010,
+          "event": "获诺贝尔文学奖",
+          "impact": "拉美文学爆炸一代获得又一次国际确认"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "vargas-llosa-ciudad-perros-1963",
+        "title": {
+          "zh": "城市与狗",
+          "original": "La ciudad y los perros"
+        },
+        "year": 1963,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "故事发生在利马的莱昂西奥·普拉多军校。学员私下结成“圆圈”帮，偷考卷、喝酒、斗殴，绰号“诗人”的阿尔贝托靠代写情书赚钱，“美洲豹”是帮派核心，“奴隶”里卡多·阿拉纳性格软弱、屡遭欺凌。一次野外演习中阿拉纳中弹身亡，校方以意外结案，阿尔贝托却指认凶手。小说在不同人物的视角与时间线之间来回切换，把军校写成整个社会权力结构的缩小模型。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九五〇年代利马的莱昂西奥·普拉多军校，一个封闭而等级森严的男性集体",
+            "conflict": "学员之间靠暴力维持的秩序，与校方掩盖死亡真相的体制性沉默，共同构成悲剧",
+            "significance": "以军校寓言解剖秘鲁社会，是文学爆炸一代最具批判性的出道之作，也是他的成名之作"
+          }
+        },
+        "keywords": [
+          "军校",
+          "暴力",
+          "告密",
+          "权力结构"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "vargas-llosa-casa-verde-1966",
+        "title": {
+          "zh": "绿房子",
+          "original": "La casa verde"
+        },
+        "year": 1966,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "结构现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说在秘鲁北部的皮乌拉城与亚马逊丛林之间来回穿梭，由五条彼此穿插的线索组成。皮乌拉城里，外乡人安塞尔莫开了一家名为“绿房子”的妓院，引发教会与市民的反对；丛林一侧，走私者富希亚带着情人拉丽塔在河上漂流，修女博尼法西娅被从圣玛丽亚·德·涅瓦的传教站带走，军士利图马在两地之间执行任务。时间被打乱重排，读者要自己把碎片拼回完整的故事。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "秘鲁北部的皮乌拉城，与亚马逊河流域的传教站、走私航线和军营，构成两个世界",
+            "conflict": "城市文明与丛林原始秩序之间不断越界、彼此侵蚀而又互相依赖的关系",
+            "significance": "结构现实主义的范本，五条线索并置成为略萨式叙事的标志性手法，此后被反复模仿"
+          }
+        },
+        "keywords": [
+          "结构现实主义",
+          "丛林",
+          "妓院",
+          "多线叙事"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "pablo-neruda",
+    "name": {
+      "zh": "巴勃罗·聂鲁达",
+      "original": "Pablo Neruda",
+      "aliases": [
+        "聂鲁达",
+        "Neruda"
+      ]
+    },
+    "life": {
+      "birth": 1904,
+      "death": 1973
+    },
+    "nationality": {
+      "country": "智利",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1923,
+        1973
+      ],
+      "movement": [
+        "拉美现代主义诗歌",
+        "政治诗歌"
+      ]
+    },
+    "genres": [
+      "诗歌",
+      "散文",
+      "回忆录"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1971
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把情欲、土地与政治写进同一副嗓子的智利诗人",
+    "bio": {
+      "raw": "1904年生于智利帕拉尔，本名内夫塔利·里卡多·雷耶斯·巴索阿尔托，少年时开始以巴勃罗·聂鲁达为笔名发表作品。1924年《二十首情诗和一首绝望的歌》让他一举成名，此后长期担任外交官，先后在仰光、马德里、墨西哥等地任职。西班牙内战使他转向政治写作，1945年加入智利共产党。1971年获诺贝尔文学奖，1973年在圣地亚哥去世，去世时正值政变之后。",
+      "timeline": [
+        {
+          "year": 1924,
+          "event": "《二十首情诗和一首绝望的歌》出版",
+          "impact": "成为拉美最广为传诵的情诗集之一"
+        },
+        {
+          "year": 1950,
+          "event": "《漫歌》出版",
+          "impact": "以史诗规模重写拉美被掠夺的历史"
+        },
+        {
+          "year": 1971,
+          "event": "获诺贝尔文学奖",
+          "impact": "政治诗歌与国际声誉同时达到顶点"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "neruda-veinte-poemas-1924",
+        "title": {
+          "zh": "二十首情诗和一首绝望的歌",
+          "original": "Veinte poemas de amor y una canción desesperada"
+        },
+        "year": 1924,
+        "type": "诗集",
+        "genres": [
+          "诗歌",
+          "爱情"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "聂鲁达二十岁出版的第三部诗集，收二十首情诗与一首长诗《绝望的歌》。诗中的女性并不具体，而是被拆解为身体部位、雨水、黄昏与港口，欲望与失去同时在场。《今夜我可以写下最哀伤的诗句》反复咏叹“今夜我可以写下最哀伤的诗句”，把失恋写成一种天气。这些诗在拉美与全球被无数次传唱、谱曲，也使聂鲁达在很年轻时就成了国民诗人。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "智利南部的港口、雨水与黄昏，一个年轻诗人反复经历的恋爱与失恋现场",
+            "conflict": "肉体的强烈渴望，与对方始终不可占有、也无法挽留之间的落差，贯穿全部诗篇",
+            "significance": "二十世纪流传最广的西语情诗集之一，一举奠定聂鲁达的抒情声调，也使他少年成名"
+          }
+        },
+        "keywords": [
+          "爱情",
+          "失恋",
+          "身体",
+          "抒情诗"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      },
+      {
+        "id": "neruda-canto-general-1950",
+        "title": {
+          "zh": "漫歌",
+          "original": "Canto general"
+        },
+        "year": 1950,
+        "type": "诗集",
+        "genres": [
+          "诗歌",
+          "史诗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "一部由二百多首诗、十五个部分组成的庞大诗集，试图为整个拉丁美洲写一部史诗。开篇写大地的生成与原始居民，中段《马丘比丘之巅》在印加遗址上追问死者的名字，随后是征服者、殖民经济、独裁者与劳动者，最后落到诗人自己的流亡与祖国。聂鲁达把地理、历史与政治宣言放进同一部作品，让它同时是诗、编年史和控诉书。它也被视为拉美左翼诗歌的宣言。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "从美洲大陆的诞生，延伸到二十世纪的矿山、种植园与流亡路线，跨越整个大陆",
+            "conflict": "被掠夺的土地与它的劳动者之间，以及记忆与遗忘之间的长期对抗，贯穿全部诗章",
+            "significance": "把政治承诺提升到宏大的史诗规模，是拉美诗歌中罕见的整体性写作"
+          }
+        },
+        "keywords": [
+          "史诗",
+          "马丘比丘",
+          "殖民史",
+          "政治诗"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "octavio-paz",
+    "name": {
+      "zh": "奥克塔维奥·帕斯",
+      "original": "Octavio Paz",
+      "aliases": [
+        "帕斯",
+        "Paz"
+      ]
+    },
+    "life": {
+      "birth": 1914,
+      "death": 1998
+    },
+    "nationality": {
+      "country": "墨西哥",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1933,
+        1998
+      ],
+      "movement": [
+        "拉美先锋派",
+        "超现实主义"
+      ]
+    },
+    "genres": [
+      "诗歌",
+      "随笔",
+      "评论"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1981
+      },
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1990
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "在太阳石与孤独的迷宫之间，追问墨西哥人是谁的诗人随笔家",
+    "bio": {
+      "raw": "1914年生于墨西哥城，祖父是作家，家中藏书丰富。十七岁开始办文学刊物，青年时期赴西班牙参加反法西斯作家大会，后在外交部任职，先后驻印度、日本等地，这段经历让他对佛教与印度哲学产生长期兴趣。1950年《孤独的迷宫》使他成为墨西哥国民性的解释者，1957年长诗《太阳石》确立其诗名。1990年获诺贝尔文学奖，1998年在墨西哥城去世。",
+      "timeline": [
+        {
+          "year": 1914,
+          "event": "生于墨西哥城",
+          "impact": "革命后的墨西哥成为其思考身份问题的起点"
+        },
+        {
+          "year": 1950,
+          "event": "《孤独的迷宫》出版",
+          "impact": "确立其对墨西哥国民性的经典解释"
+        },
+        {
+          "year": 1990,
+          "event": "获诺贝尔文学奖",
+          "impact": "诗歌与随笔双重成就获得国际确认"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "paz-piedra-sol-1957",
+        "title": {
+          "zh": "太阳石",
+          "original": "Piedra de sol"
+        },
+        "year": 1957,
+        "type": "长诗",
+        "genres": [
+          "诗歌",
+          "现代主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "一首五百八十四行的长诗，行数与阿兹特克太阳石所对应的金星周期天数相同。全诗首尾相接，最后一行与第一行重合，读起来像一个可以无限循环的圆。诗中“我”在记忆、欲望与城市街景之间穿行，反复回到一个女性的形象，时间既向前流逝又不断折回。帕斯把阿兹特克的循环时间观与现代人的爱情经验叠合在同一首长诗里。全诗因此没有真正的开头，也没有结尾。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "墨西哥城的街景，与阿兹特克太阳石所象征的宇宙循环时间之中，时间在这里循环",
+            "conflict": "线性流逝的现代时间，与不断循环复归的古老时间之间的持续拉扯，构成全诗张力",
+            "significance": "以环形结构把神话时间写成爱情经验，是西语现代诗歌的里程碑，影响此后数代诗人"
+          }
+        },
+        "keywords": [
+          "太阳石",
+          "循环时间",
+          "长诗",
+          "阿兹特克"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "paz-laberinto-1950",
+        "title": {
+          "zh": "孤独的迷宫",
+          "original": "El laberinto de la soledad"
+        },
+        "year": 1950,
+        "type": "随笔集",
+        "genres": [
+          "随笔",
+          "文化批评"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "由九篇随笔与一篇附录组成，讨论墨西哥人为何总以面具示人。帕斯从“帕丘科”这一在洛杉矶街头游荡的墨西哥裔青年写起，分析他们对自身来历的否认；随后回到殖民史，把墨西哥人的孤独追溯到被征服与被抛弃的经验，并借亡灵节、圣母瓜达卢佩与“马拉切”等形象说明生与死如何被混合。全书既是文化批评，也是一次艰难的自我辨认，影响延续至今。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "从洛杉矶街头的帕丘科青年，到墨西哥乡村的亡灵节与圣母庆典，构成墨西哥的日常现场",
+            "conflict": "墨西哥人对外展示的坚硬面具，与内部难以言说的孤独之间的冲突，也是全书的核心问题",
+            "significance": "拉美身份论述的经典文本，深刻影响了此后的墨西哥文化研究与文学"
+          }
+        },
+        "keywords": [
+          "国民性",
+          "孤独",
+          "面具",
+          "亡灵节"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "jorge-amado",
+    "name": {
+      "zh": "若热·阿马多",
+      "original": "Jorge Amado",
+      "aliases": [
+        "阿马多",
+        "亚马多",
+        "Amado"
+      ]
+    },
+    "life": {
+      "birth": 1912,
+      "death": 2001
+    },
+    "nationality": {
+      "country": "巴西",
+      "region": "拉丁美洲",
+      "language": "葡萄牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1931,
+        2001
+      ],
+      "movement": [
+        "巴西现代主义",
+        "社会现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "回忆录"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把巴伊亚的码头、可可种植园与街巷写成都市传说的巴西小说家",
+    "bio": {
+      "raw": "1912年生于巴伊亚州伊塔布纳附近的可可种植区，少年时期在萨尔瓦多与伊列乌斯之间往返，对码头、妓院与街头儿童极为熟悉。1931年出版第一部小说，此后加入巴西共产党，因政治原因多次流亡阿根廷、乌拉圭与欧洲。1946年当选国会议员，1961年当选巴西文学院院士。其作品被译成数十种语言，并被改编为影视剧，2001年在萨尔瓦多去世。",
+      "timeline": [
+        {
+          "year": 1912,
+          "event": "生于巴伊亚州可可产区",
+          "impact": "种植园与港城经验成为其小说的基本地理"
+        },
+        {
+          "year": 1937,
+          "event": "《沙滩船长》出版",
+          "impact": "以街头儿童为主角，确立其社会批判视角"
+        },
+        {
+          "year": 1958,
+          "event": "《加布里埃拉》出版",
+          "impact": "转向幽默与感官书写，成为巴西最畅销的作家之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "amado-gabriela-1958",
+        "title": {
+          "zh": "加布里埃拉，丁香与肉桂",
+          "original": "Gabriela, cravo e canela"
+        },
+        "year": 1958,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "社会风俗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "故事发生在1925年巴西巴伊亚州的伊列乌斯。可可出口繁荣带来港口与银行，旧庄园主拉米罗·巴斯托斯把持地方政治，新来的出口商蒙迪尼奥·法尔康主张修路、办报、开放风气，两派在市政与报纸上角力。叙利亚裔酒吧老板纳西布雇了从内地来的姑娘加布里埃拉做厨娘，她身上混合着丁香与肉桂的气味，两人结婚后，纳西布的猜忌反而毁掉了这段关系。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九二〇年代巴伊亚州伊列乌斯，可可出口繁荣之下的港城社会，阶层正在重新排列",
+            "conflict": "旧庄园主的家长式权威，与新兴出口商带来的现代秩序之间的角力，贯穿整部小说的始终",
+            "significance": "以风俗喜剧写地方现代化，是阿马多流传最广也最受读者喜爱的一部长篇"
+          }
+        },
+        "keywords": [
+          "巴伊亚",
+          "可可",
+          "现代化",
+          "风俗喜剧"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "amado-capitaes-areia-1937",
+        "title": {
+          "zh": "沙滩船长",
+          "original": "Capitães da Areia"
+        },
+        "year": 1937,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "社会现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "一群无家可归的男孩在萨尔瓦多的废弃仓库里结伙生活，自称“沙滩船长”。他们抢劫路人、替人跑腿，也彼此照料：佩德罗·巴拉是首领，教授会画画，博阿维达擅长打架，塞姆佩尔纳斯因童年受虐而憎恨一切。女孩多拉被他们收留，成了这群人唯一的柔软之处，也引来了嫉妒与悲剧。小说结尾，佩德罗·巴拉成为工会组织者，把街头经验带进了政治行动。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九三〇年代萨尔瓦多的码头、废弃仓库、少管所与夜晚的街头，一群孩子的全部世界",
+            "conflict": "街头生存中结成的兄弟情谊，与社会制度对这群孩子反复的碾压，几乎没有出路",
+            "significance": "把巴西街头儿童写成文学群像，是拉美社会小说的代表性作品之一，影响延续至今"
+          }
+        },
+        "keywords": [
+          "街头儿童",
+          "萨尔瓦多",
+          "贫困",
+          "群像"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "clarice-lispector",
+    "name": {
+      "zh": "克拉丽斯·李斯佩克朵",
+      "original": "Clarice Lispector",
+      "aliases": [
+        "李斯佩克朵",
+        "Lispector"
+      ]
+    },
+    "life": {
+      "birth": 1920,
+      "death": 1977
+    },
+    "nationality": {
+      "country": "巴西",
+      "region": "拉丁美洲",
+      "language": "葡萄牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1943,
+        1977
+      ],
+      "movement": [
+        "巴西现代主义",
+        "意识流"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "随笔"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把日常瞬间写成存在之谜的巴西小说家，句子永远在自我怀疑",
+    "bio": {
+      "raw": "1920年生于乌克兰，幼年随犹太家庭移居巴西，在累西腓长大，后迁居里约热内卢。1943年以《靠近狂野的心》出道，同年与外交官结婚，此后十余年在欧洲与美国随任生活。她的小说很少写外部事件，而是让叙述在瞬间的知觉里停住，反复追问“我是什么”。1977年《星辰时刻》出版同年，她在里约病逝，此后声誉不断上升，被视为巴西现代文学最重要的小说家之一。",
+      "timeline": [
+        {
+          "year": 1920,
+          "event": "生于乌克兰，幼年移居巴西",
+          "impact": "移民与语言转换经验渗入其叙述声音"
+        },
+        {
+          "year": 1943,
+          "event": "《靠近狂野的心》出版",
+          "impact": "以意识流写法震动巴西文坛"
+        },
+        {
+          "year": 1977,
+          "event": "《星辰时刻》出版同年病逝",
+          "impact": "遗作成其最广为阅读的作品"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "lispector-hora-estrela-1977",
+        "title": {
+          "zh": "星辰时刻",
+          "original": "A hora da estrela"
+        },
+        "year": 1977,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "现代主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "叙述者罗德里戈·S.M.声明自己要写一个东北部姑娘的故事：马卡贝娅从阿拉戈斯来到里约，做打字员，吃不饱、穿不暖，却对自己处境毫无怨言。她爱上同乡奥林匹克，奥林匹克转而与她的同事格洛丽亚交往；她在算命婆那里听到自己将有光明前途，走出门后被一辆奔驰车撞死。整部小说由叙述者的自我怀疑不断打断，他在写她的同时也在审问自己是否有权写她。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "里约热内卢的廉价出租屋、打字间与街头，一个东北移民女孩的城市生活",
+            "conflict": "叙述者对写作的自我怀疑，与被叙述者沉默无知之间的巨大不对等，构成叙述的动力",
+            "significance": "以最简的人物承载最重的存在问题，是李斯佩克朵最后的完成之作，也是她最冷的一部"
+          }
+        },
+        "keywords": [
+          "马卡贝娅",
+          "贫穷",
+          "叙述者",
+          "存在"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "lispector-perto-coracao-1943",
+        "title": {
+          "zh": "靠近狂野的心",
+          "original": "Perto do Coração Selvagem"
+        },
+        "year": 1943,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "意识流"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "女主人公若阿娜幼年丧母，被严厉的父亲带大，很早便意识到自己与周围人之间隔着一层看不见的东西。小说在她童年的记忆、寄宿学校的日子与成年后和奥塔维奥的婚姻之间跳跃，几乎不交代情节，而是让感觉、气味和瞬间的顿悟占满篇幅。若阿娜最终离开丈夫，独自面对一种既自由又空洞的状态。出版时作者仅二十三岁，此书被视为巴西小说语言的一次断裂。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "巴西东北部的童年居所、寄宿学校，以及成年后里约那间婚姻公寓，组成她的全部记忆",
+            "conflict": "若阿娜对自由的执念，与婚姻和社会为她安排好的位置之间的冲突，始终无法解决",
+            "significance": "巴西文学中最早成熟的意识流长篇，开启李斯佩克朵式的内省传统，影响后世作家"
+          }
+        },
+        "keywords": [
+          "意识流",
+          "自由",
+          "婚姻",
+          "少女"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "alejo-carpentier",
+    "name": {
+      "zh": "阿莱霍·卡彭铁尔",
+      "original": "Alejo Carpentier",
+      "aliases": [
+        "卡彭铁尔",
+        "Carpentier"
+      ]
+    },
+    "life": {
+      "birth": 1904,
+      "death": 1980
+    },
+    "nationality": {
+      "country": "古巴",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1933,
+        1980
+      ],
+      "movement": [
+        "魔幻现实主义",
+        "拉美新小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "音乐评论",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1977
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "提出“神奇现实”的古巴小说家，把加勒比历史写成音乐般的结构",
+    "bio": {
+      "raw": "1904年生于哈瓦那，父亲是法国建筑师，母亲有俄罗斯血统，童年在巴黎与哈瓦那之间度过，早年学习音乐与建筑。青年时期参与先锋派运动，因政治活动入狱，出狱后流亡法国，与超现实主义者交往。1945年后长期居住在加拉加斯，1959年革命后回到古巴，任国家出版社社长。他提出“神奇现实”概念，主张拉美的历史本身即是魔幻。1980年在巴黎去世。",
+      "timeline": [
+        {
+          "year": 1904,
+          "event": "生于哈瓦那",
+          "impact": "音乐与建筑素养后来体现在小说结构上"
+        },
+        {
+          "year": 1949,
+          "event": "《这个世界的王国》出版",
+          "impact": "以序言提出“神奇现实”，影响整个拉美新小说"
+        },
+        {
+          "year": 1977,
+          "event": "获塞万提斯奖",
+          "impact": "其历史小说写法获得西语世界最高认可"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "carpentier-reino-1949",
+        "title": {
+          "zh": "这个世界的王国",
+          "original": "El reino de este mundo"
+        },
+        "year": 1949,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "历史小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以十八世纪的法属圣多明各为背景，通过奴隶蒂·诺埃尔的视角串起海地革命前后的几十年。独臂的曼丁哥人麦克达尔在甘蔗种植园里指挥奴隶投毒，被殖民者处以火刑，奴隶们却相信他会变形逃走；此后布克曼领导起义，亨利·克里斯托夫称王并修建豪华宫殿，拿破仑的妹妹波利娜在此养病。书前序言提出“神奇现实”，认为拉美的历史事件本身就超出欧洲理性的解释范围。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十八世纪的法属圣多明各，从甘蔗种植园到海地独立后的黑人王国，跨越半个世纪",
+            "conflict": "殖民秩序与伏都信仰所支撑的反抗之间不可调和、反复爆发的对抗，贯穿整部小说",
+            "significance": "“神奇现实”理论的实践文本，为魔幻现实主义提供了拉美本土源头"
+          }
+        },
+        "keywords": [
+          "海地革命",
+          "伏都",
+          "神奇现实",
+          "奴隶制"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "carpentier-siglo-luces-1962",
+        "title": {
+          "zh": "光明世纪",
+          "original": "El siglo de las luces"
+        },
+        "year": 1962,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "历史小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "哈瓦那富商去世后，三个年轻人——埃斯特班、索菲娅和卡洛斯——在旧宅里接触到启蒙书籍与法国大革命的消息。商人维克托·于格从欧洲归来，带来革命、断头台与新的商业秩序，被三人奉为导师。此后理想迅速变成恐怖：于格在瓜德罗普执行处决，埃斯特班远赴欧洲又被送往卡宴的囚牢，索菲娅在马德里经历另一场动荡。小说把启蒙、殖民与暴力拴在同一条加勒比航线上。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "从哈瓦那到瓜德罗普，再延伸到巴黎与马德里的加勒比大西洋航线，串起三个世界",
+            "conflict": "启蒙理想，与革命实践中滋生出来的暴力、投机之间的巨大落差，最终演成恐怖",
+            "significance": "以家族与航程写革命如何变质，是卡彭铁尔最成熟的一部历史长篇，被视为其代表作"
+          }
+        },
+        "keywords": [
+          "启蒙",
+          "法国大革命",
+          "加勒比",
+          "断头台"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "miguel-angel-asturias",
+    "name": {
+      "zh": "米格尔·安赫尔·阿斯图里亚斯",
+      "original": "Miguel Ángel Asturias",
+      "aliases": [
+        "阿斯图里亚斯",
+        "Asturias"
+      ]
+    },
+    "life": {
+      "birth": 1899,
+      "death": 1974
+    },
+    "nationality": {
+      "country": "危地马拉",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1923,
+        1974
+      ],
+      "movement": [
+        "魔幻现实主义",
+        "拉美先锋派"
+      ]
+    },
+    "genres": [
+      "小说",
+      "诗歌",
+      "新闻写作"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1967
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把玛雅神话与独裁现实缝在一起的危地马拉小说家",
+    "bio": {
+      "raw": "1899年生于危地马拉城，青年时期参与反对独裁者埃斯特拉瓦·卡布雷拉的学生运动，亲眼见到镇压与监狱。1923年赴巴黎索邦大学学习，期间翻译《波波尔·乌》等玛雅圣书，并接触超现实主义。1946年《总统先生》出版，奠定其在拉美文坛的地位；此后长期担任外交官。1967年获诺贝尔文学奖，是第二位获该奖的拉美作家。1974年在马德里去世。",
+      "timeline": [
+        {
+          "year": 1899,
+          "event": "生于危地马拉城",
+          "impact": "独裁统治下的童年经验成为其政治写作的起点"
+        },
+        {
+          "year": 1946,
+          "event": "《总统先生》出版",
+          "impact": "以独裁寓言开创拉美政治小说新写法"
+        },
+        {
+          "year": 1967,
+          "event": "获诺贝尔文学奖",
+          "impact": "玛雅文化视野获得国际承认"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "asturias-senor-presidente-1946",
+        "title": {
+          "zh": "总统先生",
+          "original": "El señor Presidente"
+        },
+        "year": 1946,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "政治寓言"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以一位不具名的总统为核心，影射危地马拉独裁者埃斯特拉瓦·卡布雷拉。乞丐、妓女与军官在恐惧中互相出卖：总统的亲信卡拉·德·安赫尔本奉命处置政敌卡纳莱斯将军，却爱上了将军的女儿卡米拉，最终失宠入狱，在“扎尼”牢房里死去。全书的叙述在梦境、俚语与内心独白之间滑动，暴力不总以命令的形式出现，而更像一种弥漫在空气中的气候。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一个不具名的拉美首都，由乞丐、军官与总统府构成的恐惧空间，没有人能置身事外",
+            "conflict": "个人情感与独裁机器之间毫无胜算的对抗，以及无处不在的告密，共同维持着恐惧",
+            "significance": "拉美独裁小说传统的奠基之作，直接影响了后来的《族长的秋天》等作品"
+          }
+        },
+        "keywords": [
+          "独裁",
+          "恐惧",
+          "告密",
+          "政治寓言"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "asturias-hombres-maiz-1949",
+        "title": {
+          "zh": "玉米人",
+          "original": "Hombres de maíz"
+        },
+        "year": 1949,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "魔幻现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以玛雅基切人的观念为底色：人是用玉米造出来的，因此种玉米、卖玉米与吃掉玉米都牵涉禁忌。印第安领袖加斯帕尔·伊隆带领村民抵抗外来者大规模焚烧山林、把玉米当商品贩卖，他本人被诱杀；邮差尼科·阿基诺在山上遇见神秘女子，此后村落的记忆与时间开始错乱。全书分六部分，叙述在神话、口传与地方俚语之间转换，把土地争夺写成创世故事的重演。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "危地马拉高原的印第安村落、玉米地，以及大片被人为焚烧过的山林",
+            "conflict": "把玉米视为神圣生命的人，与把玉米当作商品买卖的人之间的战争，持续至今未止",
+            "significance": "以玛雅神话结构小说，是魔幻现实主义拉美本土源头的重要一环，也是其理论范本"
+          }
+        },
+        "keywords": [
+          "玛雅",
+          "玉米",
+          "土地",
+          "神话结构"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "juan-rulfo",
+    "name": {
+      "zh": "胡安·鲁尔福",
+      "original": "Juan Rulfo",
+      "aliases": [
+        "鲁尔福",
+        "Rulfo"
+      ]
+    },
+    "life": {
+      "birth": 1917,
+      "death": 1986
+    },
+    "nationality": {
+      "country": "墨西哥",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1945,
+        1986
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "魔幻现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "摄影"
+    ],
+    "awards": [
+      {
+        "name": "阿斯图里亚斯亲王文学奖",
+        "year": 1983
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "只用两部薄书就改了拉美小说语法，让死者自己开口讲科马拉",
+    "bio": {
+      "raw": "1917年生于墨西哥哈利斯科州阿普尔科，幼年接连丧父丧母，被送进瓜达拉哈拉孤儿院，乡村的暴力与死亡成为他毕生的主题。他在墨西哥城做过移民局职员、轮胎推销员，并长期拍摄照片。1953年出版短篇集《燃烧的原野》，1955年出版《佩德罗·巴拉莫》，起初销量平平，后经博尔赫斯等人推重，被公认为拉美新小说的源头之一。1986年在墨西哥城去世。",
+      "timeline": [
+        {
+          "year": 1917,
+          "event": "生于哈利斯科州乡村",
+          "impact": "幼年丧亲与乡村暴力记忆成为其文学底色"
+        },
+        {
+          "year": 1953,
+          "event": "《燃烧的原野》出版",
+          "impact": "确立其冷硬而克制的短篇风格"
+        },
+        {
+          "year": 1955,
+          "event": "《佩德罗·巴拉莫》出版",
+          "impact": "以死者叙述改写小说语法，深刻影响马尔克斯一代"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "rulfo-pedro-paramo-1955",
+        "title": {
+          "zh": "佩德罗·巴拉莫",
+          "original": "Pedro Páramo"
+        },
+        "year": 1955,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "魔幻现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "胡安·普雷西亚多遵母遗嘱来到科马拉寻找从未谋面的父亲佩德罗·巴拉莫。他遇到的村民说话含糊，住处怪异，渐渐发现整个镇子的人早已死去，自己也在其中。小说后半让佩德罗·巴拉莫的一生——吞并土地、玩弄女人、失去儿子、痴等苏萨娜·圣胡安——在鬼魂的回忆里展开。叙述人称不断切换，时间不再线性，读者要自己判断哪一句话出自活人、哪一句出自死者。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "荒废的科马拉镇，一个由死者记忆构成、几乎见不到任何活人的空间",
+            "conflict": "佩德罗·巴拉莫对土地与人的无限占有欲，与他始终得不到苏萨娜的失败",
+            "significance": "以亡灵叙述和断裂时间开创拉美新小说，被马尔克斯称为写作的源头"
+          }
+        },
+        "keywords": [
+          "科马拉",
+          "亡灵",
+          "断裂叙事",
+          "考迪罗"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "rulfo-llano-llamas-1953",
+        "title": {
+          "zh": "燃烧的原野",
+          "original": "El llano en llamas"
+        },
+        "year": 1953,
+        "type": "短篇小说集",
+        "genres": [
+          "短篇",
+          "现实主义"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "鲁尔福的第一部短篇集，初版收入十五篇小说，大多以哈利斯科乡村为背景。《我们分到了地》写一群农民走了一整天，分到的却是一片连风都留不住的荒地；《卢维纳》借一个赶路人听老乡讲述山上那座只剩风的村子；《告诉他，别杀我》写一个杀人犯多年后被受害者的儿子追到，临刑前托人带话。语言极简，对话与沉默承担了大部分叙事。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "革命之后的墨西哥哈利斯科乡村，旱地、土路与一个个废弃的村落，荒凉而寂静",
+            "conflict": "土地改革的许诺与土地实际贫瘠之间的落差，以及由此滋生的暴力，最终无人幸免",
+            "significance": "以极简笔法写出乡村的荒凉与残酷，是拉美短篇小说公认的范本，堪称短篇教科书"
+          }
+        },
+        "keywords": [
+          "乡村",
+          "土地",
+          "暴力",
+          "短篇"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "carlos-fuentes",
+    "name": {
+      "zh": "卡洛斯·富恩特斯",
+      "original": "Carlos Fuentes",
+      "aliases": [
+        "富恩特斯",
+        "Fuentes"
+      ]
+    },
+    "life": {
+      "birth": 1928,
+      "death": 2012
+    },
+    "nationality": {
+      "country": "墨西哥",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1954,
+        2012
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "实验小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔",
+      "戏剧"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1987
+      },
+      {
+        "name": "阿斯图里亚斯亲王文学奖",
+        "year": 1994
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把墨西哥城写成时间废墟，追问革命如何变成体制的作家",
+    "bio": {
+      "raw": "1928年生于巴拿马城，父亲是外交官，童年在多国首都度过，十六岁回到墨西哥后开始写作。1954年出版短篇集，1958年以《最明净的地区》成名，1962年《阿尔特米奥·克罗斯之死》使他跻身拉美文学爆炸核心。此后长期在大学任教，并写大量关于拉美身份与文学的随笔。1987年获塞万提斯奖。2012年在墨西哥城去世，去世前仍在写作。",
+      "timeline": [
+        {
+          "year": 1928,
+          "event": "生于巴拿马城的外交官家庭",
+          "impact": "多国童年经验使其持续关注身份与边界"
+        },
+        {
+          "year": 1958,
+          "event": "《最明净的地区》出版",
+          "impact": "以墨西哥城为全景，开启其城市书写"
+        },
+        {
+          "year": 1962,
+          "event": "《阿尔特米奥·克罗斯之死》出版",
+          "impact": "以三重人称结构成为文学爆炸的代表作"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "fuentes-muerte-artemio-1962",
+        "title": {
+          "zh": "阿尔特米奥·克罗斯之死",
+          "original": "La muerte de Artemio Cruz"
+        },
+        "year": 1962,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "实验小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "阿尔特米奥·克罗斯躺在病床上等待死亡，意识在“我”“你”“他”三个人称之间分裂：一个在痛苦中回忆，一个在对自己说话，一个以旁观者身份叙述他的一生。他是革命中的军官，战后靠夺取土地与办报成为巨富，也在政治交易中出卖同伴。全书以十二个日期为骨架，把墨西哥革命、土地改革与战后腐败串成一条个人史，最后回到他出生的那一天。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "二十世纪的墨西哥，从革命战场到战后首都的权力中心与财富圈，两条线索并行推进",
+            "conflict": "革命理想与个人野心之间的交易，以及临终时无法回避的自我审判，构成小说的核心",
+            "significance": "以三重人称拆解一个人物，是拉美文学爆炸中结构实验的代表作，也是其最负盛名之作"
+          }
+        },
+        "keywords": [
+          "革命",
+          "三重人称",
+          "权力",
+          "临终"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "fuentes-region-transparente-1958",
+        "title": {
+          "zh": "最明净的地区",
+          "original": "La región más transparente"
+        },
+        "year": 1958,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "城市小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以一九五〇年代的墨西哥城为舞台，把银行家、革命元老、演员、诗人、妓女与印第安老人的生活交织在一起。费德里科·罗布莱斯靠革命起家，如今是金融界要人；诺尔玛·拉拉戈伊蒂想借婚姻进入上流社会；诗人罗德里戈·波拉在写作与广告之间摇摆；神秘的伊斯卡·西恩富戈斯则像导游一样穿行于各阶层。书名取自洪堡对墨西哥高原的形容，小说要问的是这层透明空气下埋着什么。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九五〇年代急速现代化的墨西哥城，从贫民区一直延伸到金融区，构成一幅城市剖面",
+            "conflict": "革命曾经许下的承诺，与城市中产阶级的虚伪和阶层固化之间的裂缝",
+            "significance": "以全景群像的方式写一座城市，被视为拉美城市小说的开创之作，改变了墨西哥小说"
+          }
+        },
+        "keywords": [
+          "墨西哥城",
+          "群像",
+          "革命",
+          "阶层"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "isabel-allende",
+    "name": {
+      "zh": "伊莎贝尔·阿连德",
+      "original": "Isabel Allende",
+      "aliases": [
+        "阿连德",
+        "Allende"
+      ]
+    },
+    "life": {
+      "birth": 1942,
+      "death": null
+    },
+    "nationality": {
+      "country": "智利",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20-21世纪",
+      "active_years": [
+        1967,
+        2026
+      ],
+      "movement": [
+        "拉美后爆炸文学",
+        "魔幻现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "回忆录",
+      "青少年文学"
+    ],
+    "awards": [
+      {
+        "name": "智利国家文学奖",
+        "year": 2010
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "以家族四代女性串起智利百年，把政治创伤写成家族幽灵故事的作家",
+    "bio": {
+      "raw": "1942年生于秘鲁利马，父亲是智利外交官，幼年随家庭辗转各国，在智利与玻利维亚长大。青年时期做记者与电视编导，1973年智利政变后因亲属关系被迫流亡，先到委内瑞拉，后移居美国。1982年《幽灵之家》出版，以家族史写智利当代史，使她成为拉美后爆炸一代最畅销的作家。2010年获智利国家文学奖，长期定居美国加州。",
+      "timeline": [
+        {
+          "year": 1942,
+          "event": "生于秘鲁利马",
+          "impact": "外交官家庭与跨国成长经验进入其家族叙事"
+        },
+        {
+          "year": 1973,
+          "event": "智利政变后流亡",
+          "impact": "流亡经验成为其作品中反复出现的政治底色"
+        },
+        {
+          "year": 1982,
+          "event": "《幽灵之家》出版",
+          "impact": "成为拉美后爆炸文学最具国际影响力的作品之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "allende-casa-espiritus-1982",
+        "title": {
+          "zh": "幽灵之家",
+          "original": "La casa de los espíritus"
+        },
+        "year": 1982,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "家族史诗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以特鲁埃瓦家族四代人的经历贯穿智利近一个世纪。庄园主埃斯特班·特鲁埃瓦性格暴烈、控制欲极强，妻子克拉拉能预知未来、与幽灵交谈，两人的女儿布兰卡爱上雇工佩德罗·特尔塞罗，孙女阿尔芭在政变中被捕受刑。家族老宅里始终住着亡者，记忆与预言交错。小说以阿尔芭的视角回溯，写土地、阶级、爱情与政治暴力如何在同一座房子里层层沉积。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "智利乡间的庄园与首都的宅邸，横跨四代人的家族史与国家史，两者始终纠缠不清",
+            "conflict": "家长式的权威，与女性、雇工追求自由和尊严之间的长期对抗，最终无人获胜",
+            "significance": "把家族史诗与拉美政治史熔于一炉，是后爆炸时代最畅销的拉美小说"
+          }
+        },
+        "keywords": [
+          "家族史",
+          "智利",
+          "政变",
+          "幽灵"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "高频提及"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "allende-amor-sombra-1984",
+        "title": {
+          "zh": "爱情与阴影",
+          "original": "De amor y de sombra"
+        },
+        "year": 1984,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "政治小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "女记者伊雷内·贝尔特兰在采访中遇到被称作“奇迹少女”的乡村女孩埃万赫利娜，后者在一次军警突袭后消失。伊雷内与摄影师弗朗西斯科·莱亚尔一起追查，逐渐发现矿区里埋着多具无名尸体，并因此遭到威胁。两人的爱情在恐惧与调查中生长。小说以真实案件为底本，把独裁时期的失踪者问题写进一个通俗情节，让读者跟随记者一步步接近真相。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "智利乡村与首都，军政府统治下的失踪者与矿区里的无名尸坑，两者构成对照",
+            "conflict": "记者的调查意志，与政权掩盖罪行的国家机器之间的正面对抗，结局早已注定",
+            "significance": "以通俗叙事承担见证功能，是拉美独裁题材中流传最广的作品之一，被译成多种语言"
+          }
+        },
+        "keywords": [
+          "失踪者",
+          "独裁",
+          "记者",
+          "见证"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "ernesto-sabato",
+    "name": {
+      "zh": "埃内斯托·萨瓦托",
+      "original": "Ernesto Sabato",
+      "aliases": [
+        "萨瓦托",
+        "Sábato"
+      ]
+    },
+    "life": {
+      "birth": 1911,
+      "death": 2011
+    },
+    "nationality": {
+      "country": "阿根廷",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1945,
+        2011
+      ],
+      "movement": [
+        "存在主义",
+        "拉美心理小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔",
+      "物理学"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1984
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "物理学家转行的阿根廷小说家，用偏执与孤独拆解爱情的占有欲",
+    "bio": {
+      "raw": "1911年生于布宜诺斯艾利斯省罗哈斯，先后在拉普拉塔大学攻读物理，曾赴巴黎从事放射学研究，后因对科学与人的关系产生怀疑而放弃学术。1945年发表随笔《人与齿轮》，1948年出版《隧道》，被加缪推荐译为法文。此后写《英雄与坟墓》等长篇，并主持阿根廷军政府倒台后的失踪者调查委员会。2011年在布宜诺斯艾利斯去世，享年九十九岁。",
+      "timeline": [
+        {
+          "year": 1911,
+          "event": "生于布宜诺斯艾利斯省罗哈斯",
+          "impact": "科学与文学的双重训练塑造其理性化的叙述"
+        },
+        {
+          "year": 1948,
+          "event": "《隧道》出版",
+          "impact": "经加缪推荐译介，成为其最广为翻译的作品"
+        },
+        {
+          "year": 1984,
+          "event": "获塞万提斯奖并主持失踪者调查",
+          "impact": "文学声誉与公共见证者身份同时确立"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "sabato-tunel-1948",
+        "title": {
+          "zh": "隧道",
+          "original": "El túnel"
+        },
+        "year": 1948,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "心理小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "画家胡安·巴勃罗·卡斯特尔在自述中交代自己如何杀死玛丽亚·伊里瓦内。他在画展上发现只有玛丽亚看懂了他画中那扇小窗，于是开始执着地接近她，又因她行踪不明、与其他人来往而陷入猜疑。两人始终无法在同一层面相遇：他要绝对的沟通，她只肯给模糊的温柔。卡斯特尔最终在海边别墅用刀杀了她，并在狱中写下这份供词，期望有人能理解那个“隧道”。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九四〇年代的布宜诺斯艾利斯与郊外的海边别墅，一个画家的孤独世界",
+            "conflict": "对绝对沟通的渴求，与对方终究无法被完全占有之间的致命落差，最终导向凶案",
+            "significance": "拉美存在主义小说的代表作，以凶案供词的形式剖析孤独与占有欲，篇幅极短而密度极高"
+          }
+        },
+        "keywords": [
+          "孤独",
+          "占有",
+          "画家",
+          "供词"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "sabato-heroes-tumbas-1961",
+        "title": {
+          "zh": "英雄与坟墓",
+          "original": "Sobre héroes y tumbas"
+        },
+        "year": 1961,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "心理小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "少年马丁在布宜诺斯艾利斯的公园里遇见少女阿莱杭德拉，两人陷入一段充满隐瞒的关系。阿莱杭德拉与父亲费尔南多·维达尔·奥尔莫斯关系异常，后者是盲人组织的成员，留下名为《关于盲人的报告》的章节，写自己在城市地下追踪一个由盲人统治的秘密世界。小说还穿插十九世纪拉瓦列将军尸体被掘出的历史片段。三条线索分别指向个人偏执、家族秘密与民族历史的黑暗层。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "布宜诺斯艾利斯的公园、公寓与地下通道，以及十九世纪的历史场景",
+            "conflict": "马丁对阿莱杭德拉的爱，与她被父亲和秘密组织逐步吞噬的处境，他始终无法介入",
+            "significance": "以三重文本拼出个人与民族的黑暗，是萨瓦托结构最复杂的一部作品"
+          }
+        },
+        "keywords": [
+          "盲人报告",
+          "家族秘密",
+          "布宜诺斯艾利斯",
+          "三重叙事"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "manuel-puig",
+    "name": {
+      "zh": "曼努埃尔·普伊格",
+      "original": "Manuel Puig",
+      "aliases": [
+        "普伊格",
+        "Puig"
+      ]
+    },
+    "life": {
+      "birth": 1932,
+      "death": 1990
+    },
+    "nationality": {
+      "country": "阿根廷",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1968,
+        1990
+      ],
+      "movement": [
+        "拉美后现代小说",
+        "流行文化书写"
+      ]
+    },
+    "genres": [
+      "小说",
+      "电影剧本"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "用电影对白、广播剧与审讯记录拼小说的阿根廷作家",
+    "bio": {
+      "raw": "1932年生于布宜诺斯艾利斯省赫内拉尔比尔加斯，童年在潘帕斯草原的小镇看电影长大，后赴罗马学习电影，做过助理导演与剧本写作。因无法进入电影工业，他把电影的叙事方式搬进小说：不用全知叙述，而用对白、信件、日记、警方记录与广播剧片段拼出故事。1968年《被背叛的莉塔·海华丝》出道，1976年《蜘蛛女之吻》被译成多国语言。1990年在墨西哥库埃纳瓦卡去世。",
+      "timeline": [
+        {
+          "year": 1932,
+          "event": "生于阿根廷潘帕斯小镇",
+          "impact": "小镇影院与广播剧成为他日后的叙事材料"
+        },
+        {
+          "year": 1968,
+          "event": "《被背叛的莉塔·海华丝》出版",
+          "impact": "以拼贴对白开创其独特的通俗叙事"
+        },
+        {
+          "year": 1976,
+          "event": "《蜘蛛女之吻》出版",
+          "impact": "成为拉美后现代小说最广为阅读的作品之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "puig-beso-mujer-arana-1976",
+        "title": {
+          "zh": "蜘蛛女之吻",
+          "original": "El beso de la mujer araña"
+        },
+        "year": 1976,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "对话体"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "两个男人被关在同一间牢房：橱窗设计师莫利纳因骚扰未成年人入狱，革命者瓦伦丁因政治活动被捕。为了打发时间，莫利纳每晚复述一部电影的情节，从纳粹宣传片到恐怖片，瓦伦丁则不断打断、追问。两人的关系从互相轻视转向依赖，莫利纳答应在假释后替瓦伦丁传递消息。小说几乎全由对白构成，中间夹杂关于性取向的注释，结尾以官方报告交代两人的下场。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九七〇年代阿根廷的一间监狱牢房，以及莫利纳每晚复述的电影世界",
+            "conflict": "两个政治与性身份完全对立的人，在封闭空间里被迫彼此依赖，关系不断反转",
+            "significance": "以对白与电影拼贴处理政治与欲望，是拉美后现代小说的标志性作品"
+          }
+        },
+        "keywords": [
+          "牢房",
+          "电影",
+          "性取向",
+          "政治"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "高频提及"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "puig-boqitas-pintadas-1969",
+        "title": {
+          "zh": "红唇",
+          "original": "Boquitas pintadas"
+        },
+        "year": 1969,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "通俗叙事"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说副题标明“分十六期的连载”，全书由信件、日记、病历、警方笔录、广播剧片段与歌词组成，像一档一九四〇年代的电台言情节目。故事围绕小镇青年胡安·卡洛斯·埃切帕雷展开：他与内内相恋，又让梅布尔怀孕，最终因肺结核死去；多年后，曾经的女人们各自回忆这段往事。普伊格刻意保留通俗剧的煽情，同时让读者看到阶层、性别与体面如何塑造这些人的选择。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九四〇年代阿根廷潘帕斯小镇与布宜诺斯艾利斯，广播剧流行的年代",
+            "conflict": "小城的体面规范，与年轻人的欲望、疾病和阶级差距之间的冲突，最终无人如愿",
+            "significance": "把通俗剧形式当成文学结构，开创拉美小说的大众文化书写路径，影响此后拉美小说"
+          }
+        },
+        "keywords": [
+          "广播剧",
+          "连载",
+          "小镇",
+          "通俗剧"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "gabriela-mistral",
+    "name": {
+      "zh": "加夫列拉·米斯特拉尔",
+      "original": "Gabriela Mistral",
+      "aliases": [
+        "米斯特拉尔",
+        "Mistral"
+      ]
+    },
+    "life": {
+      "birth": 1889,
+      "death": 1957
+    },
+    "nationality": {
+      "country": "智利",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1914,
+        1957
+      ],
+      "movement": [
+        "拉美现代主义诗歌",
+        "后现代主义诗歌"
+      ]
+    },
+    "genres": [
+      "诗歌",
+      "散文",
+      "教育写作"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1945
+      },
+      {
+        "name": "智利国家文学奖",
+        "year": 1951
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "从乡村女教师成为拉美首位诺贝尔文学奖得主的诗人",
+    "bio": {
+      "raw": "1889年生于智利埃尔基河谷的比库尼亚，本名卢西拉·戈多伊·阿尔卡亚加，未受过高等教育，靠自学成为乡村教师，后在多所学校任教并参与墨西哥的教育改革。1914年以《死的十四行诗》在全国诗歌竞赛中获奖，1922年出版《绝望》。她长期担任外交职务，在欧美多国代表智利，并参与联合国工作。1945年成为首位获诺贝尔文学奖的拉美作家，1957年在纽约去世。",
+      "timeline": [
+        {
+          "year": 1889,
+          "event": "生于智利比库尼亚",
+          "impact": "乡村教师经历成为其诗歌中儿童与土地主题的来源"
+        },
+        {
+          "year": 1922,
+          "event": "《绝望》出版",
+          "impact": "以哀悼与母性的声音震动西语诗坛"
+        },
+        {
+          "year": 1945,
+          "event": "获诺贝尔文学奖",
+          "impact": "成为拉美第一位获该奖的作家"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "mistral-desolacion-1922",
+        "title": {
+          "zh": "绝望",
+          "original": "Desolación"
+        },
+        "year": 1922,
+        "type": "诗集",
+        "genres": [
+          "诗歌",
+          "抒情诗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "米斯特拉尔的第一部重要诗集，由纽约的西班牙学院出版。全书分若干辑，既有为自杀的恋人而写的《死的十四行诗》，也有写乡村教师、儿童与贫苦农人的篇章。《赤脚的孩子》写孩子们冻裂的脚趾，《乡村女教师》写她在偏远学校里的祈祷与疲惫。诗中的声音并不温柔，而是带着土地、宗教与丧亲之痛的粗粝质感，这种混合使她在当时的拉美诗坛显得格外不同。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "智利乡村的学校、山谷与贫苦人家，一位乡村女教师的日常生活现场",
+            "conflict": "个人的丧亲之痛，与对儿童和土地的责任感在同一副嗓音里互相拉扯",
+            "significance": "以粗粝而直接的抒情改写拉美诗歌的声调，也奠定了她获诺奖的基础"
+          }
+        },
+        "keywords": [
+          "丧亲",
+          "乡村教师",
+          "儿童",
+          "抒情"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      },
+      {
+        "id": "mistral-ternura-1924",
+        "title": {
+          "zh": "柔情",
+          "original": "Ternura"
+        },
+        "year": 1924,
+        "type": "诗集",
+        "genres": [
+          "诗歌",
+          "童谣"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "一部以儿童为对象的诗集，收入摇篮曲、圆舞曲、童谣与游戏歌。诗中的说话者常常是母亲、祖母或老师，用重复的节奏与简单的意象哄孩子入睡，也把贫穷、流浪与死亡轻轻带进来。米斯特拉尔依据自己在乡村学校接触到的口传儿歌改写这些作品，使它们既像民间歌谣，又保留她个人独有的哀伤。此书后来多次增补，成为西语世界最常被诵读的儿童诗集之一。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "乡村家庭的摇篮旁、学校教室，以及孩子们奔跑游戏的院子与街角，儿童的全部世界",
+            "conflict": "温柔的保护欲，与儿童终将面对的贫困、疾病和别离之间的隐忧，贯穿整部诗集",
+            "significance": "把口传童谣提升为真正的文学，是拉美儿童诗歌最重要的奠基之作，至今仍被诵读"
+          }
+        },
+        "keywords": [
+          "童谣",
+          "摇篮曲",
+          "母性",
+          "口传"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "augusto-roa-bastos",
+    "name": {
+      "zh": "奥古斯托·罗亚·巴斯托斯",
+      "original": "Augusto Roa Bastos",
+      "aliases": [
+        "罗亚·巴斯托斯",
+        "Roa Bastos"
+      ]
+    },
+    "life": {
+      "birth": 1917,
+      "death": 2005
+    },
+    "nationality": {
+      "country": "巴拉圭",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1942,
+        2005
+      ],
+      "movement": [
+        "拉美新小说",
+        "独裁小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "诗歌"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1989
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "用巴拉圭的战争与独裁写出拉美最复杂独裁小说的作家",
+    "bio": {
+      "raw": "1917年生于亚松森，少年时因查科战争随家人迁往乡间，青年时期做过记者、银行职员。1947年巴拉圭内战爆发，他因支持失败一方流亡阿根廷，此后长期在图库曼大学任教。1959年回国被捕，再度流亡，晚年定居法国图卢兹。1960年《人子》使他获得国际声誉，1974年《我，至高无上者》被视为拉美独裁小说的巅峰之一。1989年获塞万提斯奖，2005年在亚松森去世。",
+      "timeline": [
+        {
+          "year": 1917,
+          "event": "生于亚松森",
+          "impact": "查科战争与乡村经验成为其小说的历史底色"
+        },
+        {
+          "year": 1960,
+          "event": "《人子》出版",
+          "impact": "以碎片叙事写巴拉圭战争与压迫，确立其文坛地位"
+        },
+        {
+          "year": 1974,
+          "event": "《我，至高无上者》出版",
+          "impact": "成为拉美独裁小说传统的集大成之作"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "roa-bastos-hijo-hombre-1960",
+        "title": {
+          "zh": "人子",
+          "original": "Hijo de hombre"
+        },
+        "year": 1960,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "历史小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说由多个可以独立成篇的章节组成，时间从二十世纪初延伸到查科战争之后。教师加斯帕尔·莫拉因患麻风病被村民驱逐，独自住在山林里，死后村民却把他的遗体当作圣物抬回；孤儿米亚卡里奥在战争中背送伤员，亲眼看见士兵在沼泽里成批死去。各章的人物在不同时间反复出现，把巴拉圭的国家暴力写成一种代代相传的命运，书名取自“人子”的宗教意象。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "巴拉圭的乡村、查科战场上的沼泽，以及战后一座座贫困的村镇，构成国家的底层",
+            "conflict": "底层人在战争、疾病与政权更替中被动承受、代代相传的循环苦难，无人能够中断",
+            "significance": "以碎片结构写民族创伤，是巴拉圭现代文学中最重要的作品之一，也是其成名之作"
+          }
+        },
+        "keywords": [
+          "查科战争",
+          "碎片叙事",
+          "麻风",
+          "民族创伤"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "roa-bastos-yo-supremo-1974",
+        "title": {
+          "zh": "我，至高无上者",
+          "original": "Yo el Supremo"
+        },
+        "year": 1974,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "独裁小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以巴拉圭独裁者何塞·加斯帕尔·罗德里格斯·德·弗朗西亚为原型。晚年的“至高无上者”在办公室里向抄写员帕蒂尼奥口述政令与回忆，同时不断修改、否认、重写自己说过的话；正文之间夹杂档案摘录、脚注与“编纂者”的按语。独裁者试图控制文字，文字却反过来拆解他，全书的章节首尾相接，像一个无法走出的循环。读者始终无法站到文本之外。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十九世纪巴拉圭的独裁者办公室，以及围绕其政权的档案与市井传闻",
+            "conflict": "独裁者对话语的绝对控制欲，与文字自身不断逃逸、反噬之间的矛盾",
+            "significance": "把独裁权力写成一个文本问题，是拉美独裁小说中最复杂的结构实验"
+          }
+        },
+        "keywords": [
+          "独裁",
+          "档案",
+          "循环结构",
+          "巴拉圭"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "jose-donoso",
+    "name": {
+      "zh": "何塞·多诺索",
+      "original": "José Donoso",
+      "aliases": [
+        "多诺索",
+        "Donoso"
+      ]
+    },
+    "life": {
+      "birth": 1924,
+      "death": 1996
+    },
+    "nationality": {
+      "country": "智利",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1955,
+        1996
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "心理小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "新闻写作"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "写智利上层家族衰败与身份错乱的文学爆炸成员",
+    "bio": {
+      "raw": "1924年生于圣地亚哥，家庭属于中上层，少年时期在英国与智利之间往返，后赴美国普林斯顿大学学习英语文学。1955年以短篇集《夏天及其他故事》出道，1957年《加冕礼》使其成名。此后长期旅居墨西哥与西班牙，1970年《淫秽的夜鸟》被视为拉美文学爆炸的重要作品。1990年获智利国家文学奖，1996年在圣地亚哥去世。",
+      "timeline": [
+        {
+          "year": 1924,
+          "event": "生于圣地亚哥",
+          "impact": "上层家庭的衰败经验成为其小说的固定题材"
+        },
+        {
+          "year": 1957,
+          "event": "《加冕礼》出版",
+          "impact": "以家族与仆人关系写阶层焦虑，确立其风格"
+        },
+        {
+          "year": 1970,
+          "event": "《淫秽的夜鸟》出版",
+          "impact": "成为文学爆炸中最重要的心理与怪诞小说之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "donoso-obsceno-pajaro-1970",
+        "title": {
+          "zh": "淫秽的夜鸟",
+          "original": "El obsceno pájaro de la noche"
+        },
+        "year": 1970,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "怪诞"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "叙述者温贝托·佩尼亚洛萨出身低微，靠替富家少爷赫罗尼莫·德·阿斯戈伊蒂亚代笔而进入其家族，逐渐失去自己的身份，被人叫作“哑巴”。赫罗尼莫的儿子天生畸形，被藏在乡间庄园“怪物收容所”里，由一群畸零人侍奉。小说在疗养院、老宅与庄园之间跳跃，叙述声音不断变形，最后连叙述者究竟是谁都无法确定。权力、身体与写作在此互相寄生。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "智利的贵族老宅、疯人院式的疗养院，以及藏匿畸形者的乡间庄园，三处空间互相渗透",
+            "conflict": "卑微者对身份的强烈渴望，与上层家族对他人生命随意的支配与消耗",
+            "significance": "以怪诞与人物变形写阶层与写作，是文学爆炸中最阴郁的一部杰作，也是最难读的一部"
+          }
+        },
+        "keywords": [
+          "怪诞",
+          "身份",
+          "庄园",
+          "叙述变形"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "donoso-coronacion-1955",
+        "title": {
+          "zh": "加冕礼",
+          "original": "Coronación"
+        },
+        "year": 1955,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "现实主义"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "老小姐埃莉萨·格雷·德·阿瓦卡独居在圣地亚哥一栋日渐破败的大宅里，靠变卖家产维持体面，由女仆罗莎一家照料起居。她的孙子安德烈斯常来看她，同时与贫民区的姑娘埃斯特拉交往。老人即将迎来自己的“加冕”——一次家族为她举办的生日庆典，而房子、金钱与身体都在崩塌。小说以室内剧的方式写出旧家族的衰败，以及阶级之间无法跨越的隔膜。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "圣地亚哥一栋日渐破败的贵族宅邸，以及紧邻它的贫民区街巷与院落",
+            "conflict": "老人维持体面的执念，与家族实际的经济、情感崩塌之间的落差，被一次庆典推向顶点",
+            "significance": "以家族室内剧写智利的阶层变迁，是多诺索的成名之作与转型起点，此后转向更复杂的结构"
+          }
+        },
+        "keywords": [
+          "家族衰败",
+          "阶层",
+          "老年",
+          "室内剧"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "joao-guimaraes-rosa",
+    "name": {
+      "zh": "吉马良斯·罗萨",
+      "original": "João Guimarães Rosa",
+      "aliases": [
+        "罗萨",
+        "Guimarães Rosa"
+      ]
+    },
+    "life": {
+      "birth": 1908,
+      "death": 1967
+    },
+    "nationality": {
+      "country": "巴西",
+      "region": "拉丁美洲",
+      "language": "葡萄牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1946,
+        1967
+      ],
+      "movement": [
+        "巴西现代主义",
+        "地域小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "外交"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把巴西腹地的口语重造成文学语言，写尽腹地乡村的暴力与神性",
+    "bio": {
+      "raw": "1908年生于米纳斯吉拉斯州科尔迪斯堡，原本学医，做过乡村医生，因常年在腹地行医而熟悉当地口音、传说与巫术。1946年出版短篇集《萨加拉纳》，此后进入外交界，曾任驻哥伦比亚参赞。1956年《广阔的腹地：条条小路》出版，以大量自造词与腹地口语震动巴西文坛。1963年当选巴西文学院院士，1967年在里约热内卢去世。",
+      "timeline": [
+        {
+          "year": 1908,
+          "event": "生于米纳斯吉拉斯州内陆",
+          "impact": "乡村行医经历让他直接接触腹地口语与民间信仰"
+        },
+        {
+          "year": 1946,
+          "event": "《萨加拉纳》出版",
+          "impact": "以短篇确立其地域书写与语言实验的方向"
+        },
+        {
+          "year": 1956,
+          "event": "《广阔的腹地》出版",
+          "impact": "被视为巴西现代文学的最高峰之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "rosa-grande-sertao-1956",
+        "title": {
+          "zh": "广阔的腹地：条条小路",
+          "original": "Grande Sertão: Veredas"
+        },
+        "year": 1956,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "地域史诗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "老年的里奥巴尔多向一位听者讲述自己年轻时在腹地当土匪的经历。他跟随雅卡·拉米罗一伙，与对手埃尔莫热内斯长期厮杀；同行的伙伴迪亚多林枪法出众、容貌俊美，是他最信任也最说不清的人。里奥巴尔多一度为了取胜与魔鬼立约，此后一生都在确认那约是否真的存在。小说几乎没有分段，由连绵的口语叙述构成，最后揭示迪亚多林的真实身份，也把整段人生翻了过来。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "巴西米纳斯吉拉斯的腹地，荒原、河流与土匪团伙之间无边无际的空间",
+            "conflict": "里奥巴尔多对迪亚多林无法命名的情感，与暴力生存法则之间的撕扯",
+            "significance": "以口语和自造词重造文学语言，被视为巴西小说不可逾越的一座高峰"
+          }
+        },
+        "keywords": [
+          "腹地",
+          "土匪",
+          "魔鬼契约",
+          "口语叙事"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "rosa-sagarana-1946",
+        "title": {
+          "zh": "萨加拉纳",
+          "original": "Sagarana"
+        },
+        "year": 1946,
+        "type": "短篇小说集",
+        "genres": [
+          "短篇",
+          "地域小说"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "罗萨的第一部短篇集，收入九篇小说，全部以米纳斯吉拉斯内陆为背景。名篇《奥古斯托·马特拉加的时刻与运气》写一个被地主毒打、几乎死去的混血青年，在经历一场暴力和一次朝圣后决定“改邪归正”，最终却以另一种方式完成自己的复仇。其余各篇写赶牛人、巫医、赌徒与逃亡者，语言大量吸收腹地方言与民间歌谣的节奏，故事框架则常借民间故事的重复结构。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "米纳斯吉拉斯内陆的牧场、集市、河流，以及通往圣地的朝圣路上，构成腹地的完整地图",
+            "conflict": "底层人对命运与暴力的顺从，与偶尔爆发、随即被压灭的反抗之间，张力始终没有出口",
+            "significance": "以民间故事的重复结构与口语实验，奠定罗萨式腹地文学的样式，此后被不断重写"
+          }
+        },
+        "keywords": [
+          "腹地",
+          "短篇",
+          "民间故事",
+          "暴力"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "juan-carlos-onetti",
+    "name": {
+      "zh": "胡安·卡洛斯·奥内蒂",
+      "original": "Juan Carlos Onetti",
+      "aliases": [
+        "奥内蒂",
+        "Onetti"
+      ]
+    },
+    "life": {
+      "birth": 1909,
+      "death": 1994
+    },
+    "nationality": {
+      "country": "乌拉圭",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1939,
+        1994
+      ],
+      "movement": [
+        "拉美新小说",
+        "存在主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "新闻写作"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1980
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "在虚构城市圣玛丽亚里反复书写失败者的乌拉圭小说家",
+    "bio": {
+      "raw": "1909年生于蒙得维的亚，少年时随家人迁居布宜诺斯艾利斯，成年后回到乌拉圭，长期做记者与编辑，并为多家通讯社工作。1939年发表第一部小说《井》，1950年《短暂的生命》开始构建虚构城市圣玛丽亚，此后大部分作品都发生在这座城里。1974年因政治原因被军政府关押，出狱后流亡西班牙。1980年获塞万提斯奖，1994年在马德里去世。",
+      "timeline": [
+        {
+          "year": 1909,
+          "event": "生于蒙得维的亚",
+          "impact": "记者生涯与城市边缘生活成为其小说素材"
+        },
+        {
+          "year": 1950,
+          "event": "《短暂的生命》出版",
+          "impact": "虚构城市圣玛丽亚首次出现，成为其终身书写的空间"
+        },
+        {
+          "year": 1980,
+          "event": "获塞万提斯奖",
+          "impact": "其冷峻的存在主义写法获得西语世界最高认可"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "onetti-astillero-1961",
+        "title": {
+          "zh": "铸造厂",
+          "original": "El astillero"
+        },
+        "year": 1961,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "存在主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "拉尔森在多年流亡后回到圣玛丽亚，接受了一份虚构的工作：在一座早已停产、只剩空壳的造船厂当经理。厂主佩特鲁斯不断给他下达毫无意义的指令，工资拖欠，订单从未出现，拉尔森却认真地上班、记录、等待。他与厂主病弱的女儿安赫莉卡·伊内斯之间发生一段不可能的关系。小说写的是一个人明知一切是骗局仍选择留在其中，把失败经营成一种尊严。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "虚构城市圣玛丽亚，一座早已停产、只剩下账本和办公室的造船厂，一座被时间掏空的机构",
+            "conflict": "明知企业早已不存在，却仍要维持其运转的自我欺骗与脆弱尊严，构成全书唯一的动力",
+            "significance": "以一座荒芜的机构写人的失败，是奥内蒂最凝练也最冷酷的代表作，也是圣玛丽亚系列的顶点"
+          }
+        },
+        "keywords": [
+          "圣玛丽亚",
+          "失败",
+          "机构",
+          "自我欺骗"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "onetti-vida-breve-1950",
+        "title": {
+          "zh": "短暂的生命",
+          "original": "La vida breve"
+        },
+        "year": 1950,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "元小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "布宜诺斯艾利斯的广告公司职员胡安·马里亚·布劳森婚姻破裂，与邻居克卡发生关系，同时开始写一个关于医生迪亚斯·格雷的小说。写作逐渐侵占现实：他搬进另一间公寓，改名换姓，最后真的动身前往自己虚构出来的城市圣玛丽亚。小说让“写出来的地方”取代真实城市，把创作本身变成人物逃亡的路线，也由此开启了奥内蒂此后全部作品的共同地理。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "布宜诺斯艾利斯的公寓与写字楼，以及正在被虚构出来的圣玛丽亚，两者边界逐渐消失",
+            "conflict": "现实生活的失败，与虚构世界日益逼真的吸引力之间的激烈争夺，直到现实彻底让位",
+            "significance": "以元小说手法创造圣玛丽亚，为拉美文学提供了一个纯粹虚构的城市"
+          }
+        },
+        "keywords": [
+          "元小说",
+          "圣玛丽亚",
+          "虚构",
+          "逃亡"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  }
+]

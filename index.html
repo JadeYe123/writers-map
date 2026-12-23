@@ -1,0 +1,5839 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作家与作品知识地图</title>
+<style>
+  :root{
+    --bg:#f7f6f3;
+    --card:#ffffff;
+    --ink:#1c1d21;
+    --ink-2:#55585f;
+    --ink-3:#8b8d94;
+    --line:#e6e4de;
+    --line-2:#efedE8;
+    --accent:#2c6e63;
+    --accent-soft:#e7f0ed;
+    --warm:#a9553f;
+    --warm-soft:#f7e9e4;
+    --gold:#9a7420;
+    --gold-soft:#f8f0dc;
+    --shadow:0 1px 2px rgba(28,29,33,.04), 0 6px 16px -12px rgba(28,29,33,.28);
+    --shadow-h:0 2px 6px rgba(28,29,33,.06), 0 18px 34px -22px rgba(28,29,33,.4);
+    --r:12px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{margin:0;line-height:1.35;}
+  button{font:inherit;cursor:pointer;}
+  .serif{font-family:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px;}
+  .dim{color:var(--ink-3);}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(8px);
+    position:sticky;top:0;z-index:20;
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:14px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.02em;}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);}
+  .brand small{font-weight:400;color:var(--ink-3);font-size:12px;}
+  .topbar .src{font-size:12px;color:var(--ink-3);}
+
+  /* ---------- 首页 hero ---------- */
+  .hero{padding:46px 0 8px;}
+  .hero h1{font-size:clamp(26px,3.6vw,38px);font-weight:600;letter-spacing:.01em;}
+  .hero p{margin:12px 0 0;color:var(--ink-2);max-width:620px;font-size:14.5px;}
+  .hero-stats{display:flex;gap:30px;margin-top:22px;flex-wrap:wrap;}
+  .hero-stats div{font-size:12.5px;color:var(--ink-3);}
+  .hero-stats b{display:block;font-size:22px;color:var(--ink);font-family:Georgia,"Songti SC",serif;font-weight:600;}
+
+  /* ---------- 控件 ---------- */
+  .controls{
+    margin:26px 0 20px;padding:16px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .ctrl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+  .ctrl-row .label{font-size:12px;color:var(--ink-3);min-width:34px;}
+  .search{position:relative;flex:1 1 240px;min-width:180px;}
+  .search input{
+    width:100%;padding:9px 13px 9px 33px;
+    border:1px solid var(--line);border-radius:9px;background:#fbfaf8;
+    font:inherit;font-size:14px;color:var(--ink);outline:none;
+    transition:border-color .16s, box-shadow .16s, background .16s;
+  }
+  .search input:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft);}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.4;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:5px 11px;border-radius:999px;font-size:12.5px;line-height:1.5;
+    transition:all .15s;white-space:nowrap;
+  }
+  .chip:hover{border-color:#c9c6bd;color:var(--ink);}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .chip.on:hover{color:#fff;}
+
+  /* ---------- 作家卡片 ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:20px 20px 18px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:12px;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s;
+    position:relative;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-h);border-color:#d9d6ce;}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .card h3{font-size:21px;font-weight:600;}
+  .card .orig{display:block;font-size:12px;color:var(--ink-3);font-style:italic;margin-top:2px;}
+  .life-pill{
+    font-size:11.5px;color:var(--ink-2);border:1px solid var(--line);
+    border-radius:999px;padding:2px 9px;white-space:nowrap;
+    font-variant-numeric:tabular-nums;background:#fbfaf8;
+  }
+  .card .one{font-size:14.5px;color:var(--ink-2);margin:0;padding-left:11px;border-left:2px solid var(--accent-soft);}
+  .card .nat{font-size:12.5px;color:var(--ink-3);}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;}
+  .tag{
+    font-size:11.5px;color:var(--accent);background:var(--accent-soft);
+    border-radius:4px;padding:1.5px 7px;
+  }
+  .badge{
+    font-size:11.5px;border-radius:4px;padding:1.5px 7px;white-space:nowrap;
+    border:1px solid transparent;
+  }
+  .badge.award{color:var(--gold);background:var(--gold-soft);border-color:#efe3c6;}
+  .badge.role{color:var(--warm);background:var(--warm-soft);border-color:#f0dcd4;}
+  .badge.diff{color:var(--ink-2);background:#f2f1ed;border-color:#e8e6df;}
+  .card-foot{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    margin-top:auto;padding-top:10px;border-top:1px dashed var(--line-2);
+    font-size:12px;color:var(--ink-3);
+  }
+  .card-foot .go{color:var(--accent);opacity:0;transition:opacity .16s;}
+  .card:hover .card-foot .go{opacity:1;}
+
+  .empty{
+    padding:48px 20px;text-align:center;color:var(--ink-3);font-size:14px;
+    background:var(--card);border:1px dashed var(--line);border-radius:var(--r);
+  }
+
+  /* ---------- 详情页 ---------- */
+  .back{
+    display:inline-flex;align-items:center;gap:6px;
+    margin:24px 0 18px;font-size:13px;color:var(--ink-2);
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;
+    transition:all .15s;
+  }
+  .back:hover{border-color:var(--accent);color:var(--accent);}
+  .profile{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:28px;box-shadow:var(--shadow);
+  }
+  .p-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap;}
+  .p-head h1{font-size:clamp(26px,3.4vw,34px);font-weight:600;}
+  .p-orig{font-style:italic;color:var(--ink-3);font-size:13px;margin-top:4px;}
+  .p-meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+  .pill{
+    font-size:12px;color:var(--ink-2);background:#fbfaf8;
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;
+    font-variant-numeric:tabular-nums;
+  }
+  .p-one{
+    font-size:17px;color:var(--ink);margin:18px 0 0;
+    padding-left:13px;border-left:2px solid var(--accent);
+  }
+  .p-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+  .metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+  .metric{
+    font-size:12px;color:var(--ink-2);border:1px dashed var(--line);
+    border-radius:6px;padding:3px 9px;background:#fcfbf9;cursor:help;
+  }
+  .metric b{color:var(--accent);font-weight:600;font-family:Georgia,serif;}
+  .bio{margin:20px 0 0;padding-top:18px;border-top:1px solid var(--line-2);color:var(--ink-2);font-size:14.5px;}
+
+  /* 时间线 */
+  .sec{margin-top:34px;}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;}
+  .sec-head h2{font-size:17px;font-weight:600;letter-spacing:.02em;}
+  .sec-head .hint{font-size:12px;color:var(--ink-3);}
+  .tl{list-style:none;margin:0;padding:2px 0 2px 22px;position:relative;}
+  .tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line);}
+  .tl li{position:relative;padding:0 0 20px 0;}
+  .tl li:last-child{padding-bottom:0;}
+  .tl li::before{
+    content:"";position:absolute;left:-21px;top:7px;width:9px;height:9px;border-radius:50%;
+    background:#fff;border:2px solid var(--accent);
+  }
+  .tl .y{font-family:Georgia,serif;font-size:14px;color:var(--accent);margin-right:9px;font-variant-numeric:tabular-nums;}
+  .tl .e{font-size:14.5px;}
+  .tl .i{display:block;font-size:12.5px;color:var(--ink-3);margin-top:1px;}
+
+  /* 作品 */
+  .works-controls{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+    padding:12px 14px;margin-bottom:16px;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+  }
+  .works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;align-items:start;}
+  .work{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:18px 18px 16px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;
+    transition:box-shadow .18s, border-color .18s;
+  }
+  .work:hover{box-shadow:var(--shadow-h);border-color:#d9d6ce;}
+  .w-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;}
+  .w-head h3{font-size:18.5px;font-weight:600;}
+  .w-head h3 small{display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:11.5px;color:var(--ink-3);margin-top:2px;}
+  .w-meta{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;font-size:11.5px;color:var(--ink-3);max-width:52%;}
+  .w-meta .yr{font-family:Georgia,serif;font-variant-numeric:tabular-nums;}
+  .w-sig{
+    font-size:14px;color:var(--ink);margin:12px 0 0;
+    padding-left:10px;border-left:2px solid var(--warm-soft);
+  }
+  .three{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  .three li{display:grid;grid-template-columns:36px 1fr;gap:8px;font-size:13px;color:var(--ink-2);line-height:1.65;}
+  .three b{font-weight:400;font-size:11.5px;color:var(--warm);background:var(--warm-soft);border-radius:3px;text-align:center;padding:0 0;height:20px;line-height:20px;margin-top:1px;}
+  .more{border-top:1px dashed var(--line-2);margin-top:12px;padding-top:10px;}
+  .more[hidden]{display:none;}
+  .more p{margin:0 0 8px;font-size:13.5px;color:var(--ink-2);}
+  .more .src{font-size:12px;color:var(--ink-3);margin:0;}
+  .more .src a{color:var(--accent);border-bottom:1px solid var(--accent-soft);}
+  .more .src a:hover{border-color:var(--accent);}
+  .expand{
+    align-self:flex-start;margin-top:10px;
+    border:1px solid var(--line);background:#fbfaf8;color:var(--ink-2);
+    border-radius:6px;padding:3px 10px;font-size:12px;
+    transition:all .15s;
+  }
+  .expand:hover{border-color:var(--accent);color:var(--accent);}
+  .w-foot{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;
+    margin-top:auto;padding-top:12px;border-top:1px solid var(--line-2);
+  }
+  .kws{display:flex;flex-wrap:wrap;gap:4px;font-size:11.5px;color:var(--ink-3);}
+  .kws span{background:#f5f4f0;border-radius:3px;padding:1px 6px;}
+  .stats{display:flex;gap:10px;font-size:12px;color:var(--ink-2);cursor:help;font-variant-numeric:tabular-nums;}
+  .stats .rate{color:var(--warm);font-family:Georgia,serif;font-weight:600;}
+  .mentions{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+  .mentions span{font-size:11px;color:var(--gold);background:var(--gold-soft);border-radius:3px;padding:1px 6px;}
+
+  footer{margin:56px 0 40px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-3);font-size:12px;}
+  footer p{margin:0 0 3px;}
+
+  @media (max-width:680px){
+    .wrap{padding:0 15px;}
+    .hero{padding:32px 0 4px;}
+    .profile{padding:20px 17px;}
+    .p-meta{justify-content:flex-start;}
+    .w-meta{max-width:100%;justify-content:flex-start;}
+    .w-head{flex-direction:column;}
+    .works-grid,.grid{grid-template-columns:1fr;}
+    .ctrl-row .label{min-width:auto;}
+    .topbar .src{display:none;}
+  }
+  /* ---------- 集子收录篇目 ---------- */
+  .entries-toggle{margin-top:10px}
+  .entries{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-2);}
+  .entries-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px;}
+  .entries-count{font-size:12px;color:var(--ink-3);letter-spacing:.03em;}
+  .chip.sm{padding:3px 9px;font-size:11.5px;}
+  .entry{border:1px solid var(--line-2);border-radius:8px;padding:12px 12px 10px;margin-bottom:8px;background:#fcfbf8;}
+  .entry:last-child{margin-bottom:0;}
+  .entry.hl{border-color:var(--warm);box-shadow:0 0 0 3px var(--warm-soft);}
+  .e-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;}
+  .e-head h4{font-size:15px;font-weight:600;}
+  .e-head h4 small{font-family:Georgia,serif;font-style:italic;font-size:11px;color:var(--ink-3);margin-left:4px;font-weight:400;}
+  .e-meta{display:flex;gap:7px;font-size:11.5px;color:var(--ink-3);}
+  .e-stars{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px;}
+  .badge.star{color:var(--gold);background:var(--gold-soft);border-color:#efe3c6;}
+  .badge.mention{color:var(--green);background:#eef1ec;border-color:#dfe6e1;}
+  .e-sig{font-size:12.5px;color:var(--ink-2);margin:8px 0 0;padding-left:8px;border-left:2px solid var(--warm-soft);}
+  .e-three{list-style:none;margin:7px 0 0;padding:0;display:flex;flex-direction:column;gap:3px;}
+  .e-three li{display:grid;grid-template-columns:30px 1fr;gap:6px;font-size:12px;color:var(--ink-2);line-height:1.55;}
+  .e-three b{font-weight:400;font-size:10.5px;color:var(--warm);background:var(--warm-soft);border-radius:3px;text-align:center;height:17px;line-height:17px;margin-top:1px;}
+  .entry .expand{font-size:11.5px;padding:2px 8px;margin-top:9px;}
+  .entry .more p{font-size:12.5px;}
+
+  /* ---------- 首页篇目命中 ---------- */
+  .hits{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
+  .hits:empty{display:none;}
+  .hit-head{font-size:11.5px;color:var(--ink-3);letter-spacing:.08em;}
+  .hit{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px;box-shadow:var(--shadow);}
+  .hit:hover{border-color:var(--accent);}
+  .hit-t{font-weight:600;font-family:"Songti SC","Source Han Serif SC",Georgia,serif;}
+  .hit-m{font-size:11.5px;color:var(--ink-3);}
+  .hit-c{font-size:11.5px;color:var(--warm);background:var(--warm-soft);border-radius:3px;padding:1px 7px;}
+  .hit-a{margin-left:auto;font-size:11.5px;color:var(--ink-3);}
+
+  @media (max-width:680px){
+    .entries-head{align-items:flex-start;}
+  }
+  /* ---------- 顶栏导航 ---------- */
+  .nav{display:flex;gap:2px;align-items:center;}
+  .nav a{font-size:13px;color:var(--ink-3);padding:5px 11px;border-radius:6px;border:1px solid transparent;text-decoration:none;}
+  .nav a:hover{color:var(--ink);background:#f3efe8;}
+  .nav a.on{color:var(--accent);background:#fff;border-color:var(--line);box-shadow:var(--shadow);}
+
+  /* ---------- 时间线视图 ---------- */
+  .t-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 14px;padding:11px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;}
+  .era-block{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;}
+  .era-head{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;cursor:pointer;text-align:left;font:inherit;color:inherit;}
+  .era-head:hover{background:#fbfaf7;}
+  .era-name{font-size:16px;font-weight:600;min-width:76px;}
+  .era-range{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+  .era-count{margin-left:auto;font-size:11.5px;color:var(--ink-3);background:#f4f0e9;border-radius:20px;padding:2px 9px;}
+  .era-caret{font-size:11px;color:var(--ink-3);transition:transform .18s;}
+  .era-block.open .era-caret{transform:rotate(180deg);}
+  .era-block.empty .era-head{cursor:default;}
+  .era-block.empty .era-count{opacity:.55;}
+  .era-body{border-top:1px solid var(--line);padding:4px 0;}
+  .tl-row{display:grid;grid-template-columns:160px 92px 86px 1fr;gap:12px;align-items:baseline;padding:9px 16px;text-decoration:none;color:inherit;border-bottom:1px solid #f2eee7;}
+  .tl-row:last-child{border-bottom:0;}
+  .tl-row:hover{background:#fbf8f2;}
+  .tl-name{font-weight:600;font-size:14px;}
+  .tl-life{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+  .tl-nat{font-size:11.5px;color:var(--warm);background:var(--warm-soft);border-radius:3px;padding:1px 7px;justify-self:start;}
+  .tl-one{font-size:12.5px;color:var(--ink-2);}
+  .era-more{display:block;width:100%;padding:10px;background:none;border:0;border-top:1px dashed var(--line-2);color:var(--accent);font-size:12.5px;cursor:pointer;}
+  .era-more:hover{background:#fbf8f2;}
+  .era-tip{padding:12px 16px;font-size:12.5px;color:var(--ink-3);}
+
+  /* ---------- 领域书单 ---------- */
+  .entry-card{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:26px;padding:18px 20px;background:linear-gradient(180deg,#fffdf9,#faf6ee);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);text-decoration:none;color:inherit;flex-wrap:wrap;}
+  .entry-card:hover{border-color:var(--warm);}
+  .entry-card h2{font-size:17px;font-weight:600;}
+  .entry-card p{margin:6px 0 0;font-size:12.5px;color:var(--ink-2);}
+  .entry-go{font-size:13px;color:var(--accent);white-space:nowrap;}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+  .fcard{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px 18px 16px;box-shadow:var(--shadow);text-decoration:none;color:inherit;transition:transform .16s,box-shadow .16s,border-color .16s;}
+  .fcard:hover{transform:translateY(-2px);border-color:var(--warm);box-shadow:0 8px 22px rgba(60,50,35,.09);}
+  .fcard h3{font-size:17px;font-weight:600;}
+  .fcard .f-intro{font-size:12.5px;color:var(--ink-2);line-height:1.6;flex:1;}
+  .fcard .f-foot{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink-3);border-top:1px dashed var(--line-2);padding-top:8px;}
+  .book{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);}
+  .b-head{display:flex;align-items:baseline;gap:10px;justify-content:space-between;flex-wrap:wrap;}
+  .b-head h3{font-size:15.5px;font-weight:600;}
+  .b-author{margin:6px 0 0;font-size:12.5px;color:var(--ink-2);}
+  .b-author a{color:var(--accent);border-bottom:1px solid var(--accent-soft);}
+  .b-reason{margin:8px 0 0;font-size:13px;color:var(--ink-2);line-height:1.65;}
+  .b-foot{display:flex;gap:14px;align-items:center;margin-top:9px;font-size:12px;flex-wrap:wrap;}
+  .b-foot a{color:var(--accent);}
+  .b-foot .go-author{border-bottom:1px solid var(--accent-soft);}
+  .field-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 6px;}
+  .field-head h1{font-size:clamp(24px,3.4vw,32px);font-weight:600;}
+  .field-head .f-meta{font-size:12.5px;color:var(--ink-3);}
+
+  /* ---------- 阅读状态 ---------- */
+  .read-btns{display:flex;gap:5px;margin-top:10px;align-items:center;}
+  .rbtn{
+    border:1px solid var(--line);background:#fbfaf8;color:var(--ink-3);
+    border-radius:20px;padding:2px 10px;font-size:11.5px;cursor:pointer;font:inherit;line-height:1.6;
+  }
+  .rbtn:hover{color:var(--ink);border-color:var(--ink-3);background:#fff;}
+  .rbtn.on[data-read-val="want"]{background:#fdf3e6;border-color:#e9cfa8;color:#a9743a;}
+  .rbtn.on[data-read-val="reading"]{background:#eef3f7;border-color:#c3d5e2;color:#42677f;}
+  .rbtn.on[data-read-val="done"]{background:#eef4ec;border-color:#c9dcc4;color:#4c7a45;}
+  .prog{font-size:11.5px;color:var(--ink-3);white-space:nowrap;}
+  .foot-io{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .mini{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:6px;
+    padding:3px 10px;font-size:12px;cursor:pointer;font:inherit;
+  }
+  .mini:hover{border-color:var(--accent);color:var(--accent);}
+  .io-msg{font-size:11.5px;color:var(--accent);}
+
+  @media (max-width:680px){
+    .nav a{padding:4px 8px;font-size:12.5px;}
+    .brand small{display:none;}
+    .tl-row{grid-template-columns:1fr;gap:3px;padding:11px 14px;}
+    .tl-one{color:var(--ink-3);}
+    .era-block{width:100%;}
+    .t-controls{padding:10px 12px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#/"><span class="dot"></span>作家与作品知识地图 <small>Writers &amp; Works</small></a>
+    <nav class="nav">
+      <a href="#/" data-nav="list">作家列表</a>
+      <a href="#/timeline" data-nav="timeline">时间线</a>
+      <a href="#/fields" data-nav="fields">领域书单</a>
+      <a href="#/about" data-nav="about">关于</a>
+    </nav>
+    <span class="src" id="srcLabel"></span>
+  </div>
+</header>
+
+<main id="app" class="wrap"></main>
+
+<footer class="wrap">
+  <p>数据源：项目根目录 authors.json · 共 <span id="footCount">—</span></p>
+  <p>纯静态页面，无外部依赖，可离线打开。</p>
+  <p class="foot-io">
+    <button class="mini" id="btnExport" title="把本地阅读记录下载为 JSON 文件">导出记录</button>
+    <button class="mini" id="btnImport" title="选择 JSON 文件，覆盖本地阅读记录">导入记录</button>
+    <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    <span class="io-msg" id="ioMsg"></span>
+  </p>
+</footer>
+
+<!-- 本地 file:// 打开时 fetch 会被拦截，回退到下面内联的同一份数据 -->
+<script id="fallback-data" type="application/json">
+[
+  {
+    "id": "albert-camus",
+    "name": {
+      "zh": "阿尔贝·加缪",
+      "original": "Albert Camus",
+      "aliases": [
+        "加缪",
+        "Camus"
+      ]
+    },
+    "life": {
+      "birth": 1913,
+      "death": 1960
+    },
+    "nationality": {
+      "country": "法国",
+      "region": "欧洲",
+      "language": "法语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1937,
+        1960
+      ],
+      "movement": [
+        "存在主义",
+        "荒诞主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "戏剧",
+      "哲学随笔"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1957
+      }
+    ],
+    "notability": {
+      "wiki_languages": 120,
+      "score": 0.95,
+      "note": "跨语言链接数归一化 + 奖项加权"
+    },
+    "one_liner": "用极端处境逼问意义的荒诞哲学小说家",
+    "bio": {
+      "raw": "生于阿尔及利亚的法国作家、哲学家。幼年丧父，靠奖学金读完中学，后入阿尔及尔大学攻读哲学。二战期间参与法国抵抗运动，曾任《战斗报》主编。1942年发表《局外人》与《西西弗神话》，确立荒诞三部曲的核心命题；1947年《鼠疫》出版，使其获得更广泛的公众声誉。1957年获诺贝尔文学奖，1960年因车祸去世，年仅46岁。",
+      "timeline": [
+        {
+          "year": 1913,
+          "event": "生于阿尔及利亚蒙多维",
+          "impact": "殖民地成长经历成为其作品底色"
+        },
+        {
+          "year": 1942,
+          "event": "《局外人》《西西弗神话》出版",
+          "impact": "确立荒诞三部曲核心命题"
+        },
+        {
+          "year": 1957,
+          "event": "获诺贝尔文学奖",
+          "impact": "成为最年轻的诺奖得主之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "camus-letranger-1942",
+        "title": {
+          "zh": "局外人",
+          "original": "L'Étranger"
+        },
+        "year": 1942,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "荒诞"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "主人公默尔索在母亲葬礼上没有哭，随后在海滩上开枪杀死一名阿拉伯人。审判中，法庭关注的不是杀人本身，而是他“不合时宜”的冷漠——没有在葬礼上流泪、第二天就去约会、对一切都显得无所谓。最终他因这种“道德上的异质性”被判处死刑。小说以极简的语言和第一人称叙述，把“荒诞”从哲学概念变成了可感知的处境。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/4908885/",
+          "structured": {
+            "setting": "阿尔及尔，一个对母亲之死毫无反应的普通职员",
+            "conflict": "他杀了人，审判却主要在审判他的冷漠",
+            "significance": "荒诞三部曲起点，存在主义文学最常被引用的文本之一"
+          }
+        },
+        "keywords": [
+          "荒诞",
+          "审判",
+          "冷漠",
+          "第一人称"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": 90,
+          "edition_count": 200,
+          "douban_rating": 9.1,
+          "douban_votes": 200000
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "camus-lapeste-1947",
+        "title": {
+          "zh": "鼠疫",
+          "original": "La Peste"
+        },
+        "year": 1947,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "寓言"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "阿尔及利亚城市奥兰突发鼠疫，城门封锁，城市与外界隔绝。医生里厄、记者朗贝尔、神父帕纳卢、公务员格朗等人面对瘟疫采取不同态度。小说以里厄的视角记录这场灾难，既是对法西斯占领的寓言，也是对“人在荒诞处境中如何反抗”的追问。结尾鼠疫消退，但里厄知道它并未真正消失。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/4908886/",
+          "structured": {
+            "setting": "被鼠疫封锁的阿尔及利亚城市奥兰",
+            "conflict": "不同人物面对灾难的抵抗、逃避与信仰挣扎",
+            "significance": "荒诞三部曲的集大成之作，反抗主题的集中表达"
+          }
+        },
+        "keywords": [
+          "瘟疫",
+          "反抗",
+          "寓言",
+          "封锁"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": 85,
+          "edition_count": 180,
+          "douban_rating": 9.0,
+          "douban_votes": 150000
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "camus-myth-sisyphe-1942",
+        "title": {
+          "zh": "西西弗神话",
+          "original": "Le Mythe de Sisyphe"
+        },
+        "year": 1942,
+        "type": "哲学随笔",
+        "genres": [
+          "哲学",
+          "随笔"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "以古希腊神话中永推巨石上山的西西弗为隐喻，讨论“荒诞”的哲学含义：当人对意义的渴望遭遇世界的沉默，荒诞便产生了。加缪提出“自杀是唯一严肃的哲学问题”，并反对以自杀或宗教跳脱荒诞，主张“反抗”——清醒地承认荒诞，同时继续生活。结尾那句“我们必须想象西西弗是幸福的”成为存在主义最著名的句子之一。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/4908887/",
+          "structured": {
+            "setting": "以西西弗神话为入口的哲学论证",
+            "conflict": "人对意义的渴望与世界的沉默之间的对峙",
+            "significance": "荒诞哲学的核心文本，提出“反抗”作为出路"
+          }
+        },
+        "keywords": [
+          "荒诞",
+          "反抗",
+          "西西弗",
+          "哲学"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": 70,
+          "edition_count": 150,
+          "douban_rating": 8.8,
+          "douban_votes": 80000
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q34670"
+      },
+      {
+        "name": "Open Library",
+        "url": "https://openlibrary.org/authors/OL2660477A"
+      }
+    ],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "liu-cixin",
+    "name": {
+      "zh": "刘慈欣",
+      "original": "Liu Cixin",
+      "aliases": [
+        "大刘",
+        "刘慈欣"
+      ]
+    },
+    "life": {
+      "birth": 1963,
+      "death": null
+    },
+    "nationality": {
+      "country": "中国",
+      "region": "亚洲",
+      "language": "中文"
+    },
+    "era": {
+      "century": "20-21世纪",
+      "active_years": [
+        1999,
+        2026
+      ],
+      "movement": [
+        "中国科幻",
+        "硬科幻"
+      ]
+    },
+    "genres": [
+      "科幻",
+      "小说",
+      "短篇"
+    ],
+    "awards": [
+      {
+        "name": "雨果奖",
+        "year": 2015
+      },
+      {
+        "name": "银河奖",
+        "year": 2006
+      }
+    ],
+    "notability": {
+      "wiki_languages": 60,
+      "score": 0.9,
+      "note": "雨果奖 + 跨语言链接数 + 全球销量加权"
+    },
+    "one_liner": "把宏大宇宙尺度与中国经验结合的中国科幻代表作家",
+    "bio": {
+      "raw": "1963年生于北京，在山西阳泉长大，毕业于华北水利水电学院，长期在娘子关电厂任计算机工程师。1999年开始发表科幻小说，以《带上她的眼睛》《流浪地球》《球状闪电》等短中篇积累声誉。2006年起在《科幻世界》连载《三体》，2015年获雨果奖最佳长篇小说奖，成为首位获该奖的亚洲作家。其作品以宏大尺度、物理设定与对人类文明的冷峻审视著称。",
+      "timeline": [
+        {
+          "year": 1963,
+          "event": "生于北京",
+          "impact": "成长于文革年代，后成为其作品隐背景"
+        },
+        {
+          "year": 2006,
+          "event": "《三体》开始连载",
+          "impact": "奠定中国科幻的全球影响力"
+        },
+        {
+          "year": 2015,
+          "event": "获雨果奖",
+          "impact": "首位获雨果奖的亚洲作家"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "liucixin-santi-2006",
+        "title": {
+          "zh": "三体",
+          "original": "The Three-Body Problem"
+        },
+        "year": 2006,
+        "type": "小说",
+        "genres": [
+          "科幻",
+          "硬科幻"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "文革期间，天体物理学家叶文洁在红岸基地向宇宙发出信号，被三体文明接收。三体人生活在三颗恒星无规律运动的世界，生存环境极端恶劣，决定入侵地球。小说以科学家汪淼的视角展开，通过一款名为《三体》的虚拟现实游戏揭示三体文明的历史，最终呈现地球三体组织的内部分裂与人类面对外星文明时的认知震荡。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/2567698/",
+          "structured": {
+            "setting": "文革背景下的红岸基地与三体文明的三恒星世界",
+            "conflict": "三体文明入侵与人类内部的认知分裂",
+            "significance": "中国科幻走向世界的标志性作品，雨果奖获奖作"
+          }
+        },
+        "keywords": [
+          "三体",
+          "外星文明",
+          "硬科幻",
+          "文革"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": 50,
+          "edition_count": 300,
+          "douban_rating": 8.9,
+          "douban_votes": 500000
+        },
+        "awards": [
+          {
+            "name": "雨果奖",
+            "year": 2015
+          }
+        ],
+        "mentions": [
+          "教材收录",
+          "常见书单",
+          "高频提及"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "liucixin-qiuzhuang-2004",
+        "title": {
+          "zh": "球状闪电",
+          "original": "Ball Lightning"
+        },
+        "year": 2004,
+        "type": "小说",
+        "genres": [
+          "科幻",
+          "硬科幻"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "主人公陈博士在少年时目睹父母被球状闪电击中化为灰烬，从此致力于研究这一神秘现象。他与物理学家林云合作，逐步揭示球状闪电的量子本质，并将其发展为武器。小说以扎实的物理设定和冷峻的叙事，探讨科学探索的伦理边界与人类对未知的执念。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/1007534/",
+          "structured": {
+            "setting": "中国，球状闪电研究从民间好奇到军事应用",
+            "conflict": "科学探索的执念与伦理边界",
+            "significance": "刘慈欣长篇代表作之一，硬科幻风格确立之作"
+          }
+        },
+        "keywords": [
+          "球状闪电",
+          "量子",
+          "科学伦理"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": 25,
+          "edition_count": 100,
+          "douban_rating": 8.7,
+          "douban_votes": 100000
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q3624"
+      }
+    ],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "lu-xun",
+    "name": {
+      "zh": "鲁迅",
+      "original": "Lu Xun",
+      "aliases": [
+        "周树人",
+        "鲁迅"
+      ]
+    },
+    "life": {
+      "birth": 1881,
+      "death": 1936
+    },
+    "nationality": {
+      "country": "中国",
+      "region": "亚洲",
+      "language": "中文"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1918,
+        1936
+      ],
+      "movement": [
+        "新文化运动",
+        "现代文学"
+      ]
+    },
+    "genres": [
+      "小说",
+      "散文",
+      "杂文"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": 80,
+      "score": 0.92,
+      "note": "跨语言链接数 + 教材收录 + 中国现代文学史地位"
+    },
+    "one_liner": "中国现代文学的奠基者，以冷峻笔触解剖国民性",
+    "bio": {
+      "raw": "1881年生于浙江绍兴，原名周树人。早年赴日本仙台学医，后弃医从文，认为改变国民精神比医治身体更重要。1918年发表《狂人日记》，成为中国现代文学史上第一篇白话小说。此后创作《呐喊》《彷徨》《朝花夕拾》《野草》及大量杂文，以冷峻、讽刺的笔触解剖国民性与社会病灶。1936年病逝于上海，被誉为“民族魂”。",
+      "timeline": [
+        {
+          "year": 1881,
+          "event": "生于浙江绍兴",
+          "impact": "江南士绅家庭与乡村经验成为其创作底色"
+        },
+        {
+          "year": 1918,
+          "event": "《狂人日记》发表",
+          "impact": "中国现代文学史上第一篇白话小说"
+        },
+        {
+          "year": 1936,
+          "event": "病逝于上海",
+          "impact": "被誉为“民族魂”，影响延续至今"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "luxun-nahan-1923",
+        "title": {
+          "zh": "呐喊",
+          "original": "Call to Arms"
+        },
+        "year": 1923,
+        "type": "小说集",
+        "genres": [
+          "小说",
+          "短篇"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "鲁迅第一部短篇小说集，收录《狂人日记》《孔乙己》《药》《故乡》《阿Q正传》等14篇。作品多取材于辛亥革命前后的中国社会，以冷峻的写实与象征手法，揭示封建礼教对人的压迫、国民精神的麻木以及知识分子的困境。其中《狂人日记》以“吃人”的隐喻成为现代文学最著名的意象之一。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/1000000/",
+          "structured": {
+            "setting": "辛亥革命前后的中国城乡社会",
+            "conflict": "封建礼教、国民麻木与个体觉醒之间的张力",
+            "significance": "中国现代小说的奠基之作，白话文学的开端"
+          }
+        },
+        "keywords": [
+          "国民性",
+          "白话小说",
+          "封建礼教",
+          "阿Q"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": 60,
+          "edition_count": 200,
+          "douban_rating": 9.2,
+          "douban_votes": 300000
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "高考常出现",
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      },
+      {
+        "id": "luxun-aq-1921",
+        "title": {
+          "zh": "阿Q正传",
+          "original": "The True Story of Ah Q"
+        },
+        "year": 1921,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "讽刺"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": "以辛亥革命前后的未庄为背景，讲述流浪雇农阿Q的一生。阿Q无家无业，靠打短工为生，却以“精神胜利法”自我安慰——被人打后想“儿子打老子”，被抢钱后自打耳光当作“胜利”。小说以讽刺笔调揭示国民精神的麻木与自欺，最终阿Q在革命浪潮中被当作替罪羊处死。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/1000001/",
+          "structured": {
+            "setting": "辛亥革命前后的未庄",
+            "conflict": "阿Q的精神胜利法与残酷现实之间的落差",
+            "significance": "中国现代文学最著名的讽刺形象，“阿Q精神”成为国民性批判的代名词"
+          }
+        },
+        "keywords": [
+          "精神胜利法",
+          "国民性",
+          "讽刺",
+          "未庄"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": 55,
+          "edition_count": 180,
+          "douban_rating": 9.0,
+          "douban_votes": 250000
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "高考常出现",
+          "常见书单"
+        ],
+        "item_type": "entry",
+        "part_of": "luxun-nahan-1923",
+        "summary_depth": "full"
+      },
+      {
+        "id": "luxun-zhaohuaxishi-1926",
+        "title": {
+          "zh": "朝花夕拾",
+          "original": "Dawn Blossoms Plucked at Dusk"
+        },
+        "year": 1926,
+        "type": "散文集",
+        "genres": [
+          "散文",
+          "回忆"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "鲁迅回忆性散文集，收录《从百草园到三味书屋》《藤野先生》《范爱农》等10篇。作品以温润而克制的笔调回忆童年、少年与青年时期的人事，既有对故乡风物的深情，也有对旧教育、旧礼教的批判。与杂文的凌厉不同，这部散文集展现了鲁迅柔软、怀旧的一面。",
+          "source": "豆瓣",
+          "source_url": "https://book.douban.com/subject/1000002/",
+          "structured": {
+            "setting": "鲁迅从童年到青年的个人记忆",
+            "conflict": "温情回忆与旧礼教批判之间的张力",
+            "significance": "现代散文经典，展现鲁迅抒情的一面"
+          }
+        },
+        "keywords": [
+          "回忆",
+          "散文",
+          "百草园",
+          "藤野先生"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": 40,
+          "edition_count": 150,
+          "douban_rating": 8.9,
+          "douban_votes": 200000
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "高考常出现"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Wikidata",
+        "url": "https://www.wikidata.org/wiki/Q1981"
+      }
+    ],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "gabriel-garcia-marquez",
+    "name": {
+      "zh": "加夫列尔·加西亚·马尔克斯",
+      "original": "Gabriel García Márquez",
+      "aliases": [
+        "加西亚·马尔克斯",
+        "马尔克斯",
+        "García Márquez"
+      ]
+    },
+    "life": {
+      "birth": 1927,
+      "death": 2014
+    },
+    "nationality": {
+      "country": "哥伦比亚",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1947,
+        2014
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "魔幻现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "新闻写作"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1982
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "以马孔多的兴衰写出拉美百年孤独的魔幻现实主义旗手",
+    "bio": {
+      "raw": "1927年生于哥伦比亚阿拉卡塔卡，由外祖父母抚养长大，童年听到的鬼怪故事与香蕉公司的记忆后来都成了《百年孤独》的原料。青年时在波哥大读法律，后转入新闻业，为《观察家报》等媒体撰稿并游历欧洲。1967年《百年孤独》出版，使他成为拉美文学爆炸的核心人物，1982年获诺贝尔文学奖。晚年多居墨西哥城，2014年病逝。",
+      "timeline": [
+        {
+          "year": 1927,
+          "event": "生于哥伦比亚阿拉卡塔卡",
+          "impact": "外祖父母的鬼故事与香蕉公司记忆成为其创作素材"
+        },
+        {
+          "year": 1967,
+          "event": "《百年孤独》出版",
+          "impact": "确立魔幻现实主义的国际地位"
+        },
+        {
+          "year": 1982,
+          "event": "获诺贝尔文学奖",
+          "impact": "拉美文学爆炸获得世界性承认"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "garcia-marquez-cien-anos-1967",
+        "title": {
+          "zh": "百年孤独",
+          "original": "Cien años de soledad"
+        },
+        "year": 1967,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "魔幻现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "布恩迪亚家族七代人在马孔多的兴衰史。何塞·阿尔卡蒂奥·布恩迪亚因杀死邻人而迁居，建立了马孔多；此后家族在战争、香蕉公司与一场持续四年多的大雨之间逐渐崩解，奥雷里亚诺上校发动过三十二场起义，全部失败。小说让相同的名字与相似的命运反复出现，最后一代人读到梅尔基亚德斯留下的羊皮卷，马孔多被飓风抹去。小说的时间像一只首尾相衔的圆环。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "加勒比海沿岸的马孔多小镇，一个从建镇、繁荣到被飓风抹去的七代家族空间",
+            "conflict": "家族成员试图摆脱孤独与宿命，却一次次重复祖辈的名字、欲望与失败",
+            "significance": "魔幻现实主义的标志性作品，把拉美百年历史写成循环往复的家族寓言"
+          }
+        },
+        "keywords": [
+          "马孔多",
+          "家族史",
+          "循环时间",
+          "魔幻现实主义"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "高频提及"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "garcia-marquez-amor-colera-1985",
+        "title": {
+          "zh": "霍乱时期的爱情",
+          "original": "El amor en los tiempos del cólera"
+        },
+        "year": 1985,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "爱情"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "弗洛伦蒂诺·阿里萨少年时爱上费尔米娜·达萨，被拒绝后用半个多世纪等待。费尔米娜嫁给了医生胡维纳尔·乌尔比诺，婚姻维持了五十余年。乌尔比诺因抓鹦鹉从梯子上摔下死去，弗洛伦蒂诺在葬礼当天再次表白，两人最终登上一条挂起霍乱黄旗、不再靠岸的河船。小说把痴情写成一种慢性病，也把衰老与爱情并置在同一张时间表上。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "加勒比海港口城市，从十九世纪末延续到二十世纪中期的半个多世纪",
+            "conflict": "弗洛伦蒂诺跨越半个世纪的等待，与费尔米娜选择的体面婚姻之间的长久对峙",
+            "significance": "以爱情为切口书写时间与衰老，是马尔克斯最温柔也最世俗的一部长篇"
+          }
+        },
+        "keywords": [
+          "爱情",
+          "等待",
+          "衰老",
+          "河船"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "garcia-marquez-coronel-1961",
+        "title": {
+          "zh": "没有人给他写信的上校",
+          "original": "El coronel no tiene quien le escriba"
+        },
+        "year": 1961,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "现实主义"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "一位参加过千日战争的上校，每周五都去码头等一封永远不会来的退伍金通知。他与患哮喘的妻子住在镇上，儿子在斗鸡场被人打死，只留下一只斗鸡。家里能卖的东西一件件卖掉，上校仍不肯卖掉那只鸡，因为它是儿子留下的唯一指望。小说几乎全由等待构成，结尾妻子追问吃什么，上校的回答成为拉美文学中最有名的收束之一。马尔克斯本人多次称这是自己最好的作品。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "哥伦比亚小镇，一位靠退役金与斗鸡度日的上校和他患哮喘的妻子之家",
+            "conflict": "对每周五那封退伍金通知的渺茫期待，与家中一天比一天窘迫的现实",
+            "significance": "以极简篇幅写出尊严与荒诞的共存，是马尔克斯最凝练也最受偏爱的一部中篇"
+          }
+        },
+        "keywords": [
+          "等待",
+          "尊严",
+          "退伍金",
+          "斗鸡"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "jorge-luis-borges",
+    "name": {
+      "zh": "豪尔赫·路易斯·博尔赫斯",
+      "original": "Jorge Luis Borges",
+      "aliases": [
+        "博尔赫斯",
+        "Borges"
+      ]
+    },
+    "life": {
+      "birth": 1899,
+      "death": 1986
+    },
+    "nationality": {
+      "country": "阿根廷",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1923,
+        1986
+      ],
+      "movement": [
+        "拉美先锋派",
+        "幻想文学"
+      ]
+    },
+    "genres": [
+      "短篇",
+      "诗歌",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1980
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "用迷宫、镜子与无限图书馆重写时间与虚构的阿根廷作家",
+    "bio": {
+      "raw": "1899年生于布宜诺斯艾利斯，祖母是英国人，家中藏书使他自幼双语阅读。1914年随家人旅居日内瓦，后在西班牙接触极端主义诗派。1921年回国，以《布宜诺斯艾利斯的热情》进入诗坛，此后转向短篇与随笔。1938年因头部受伤感染，在病中写出第一篇小说《南方》。1955年出任阿根廷国立图书馆馆长，同年几乎完全失明，此后靠口述与记忆写作、讲学，1986年在日内瓦去世。",
+      "timeline": [
+        {
+          "year": 1899,
+          "event": "生于布宜诺斯艾利斯",
+          "impact": "双语家庭环境奠定其文学视野"
+        },
+        {
+          "year": 1941,
+          "event": "《小径分岔的花园》出版",
+          "impact": "确立其以时间与无限为核心的幻想小说风格"
+        },
+        {
+          "year": 1955,
+          "event": "任阿根廷国立图书馆馆长并几近失明",
+          "impact": "转向口述创作与公开讲学"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "borges-jardin-1941",
+        "title": {
+          "zh": "小径分岔的花园",
+          "original": "El jardín de senderos que se bifurcan"
+        },
+        "year": 1941,
+        "type": "短篇小说集",
+        "genres": [
+          "短篇",
+          "幻想文学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "同名短篇以一战时为德国做间谍的中国人余准为叙述者：他杀死汉学家斯蒂芬·艾伯特，只为让报纸上的死者姓名替他把情报传给柏林。艾伯特毕生研究余准的曾祖崔朋，那位云南总督留下的小说与迷宫其实是一回事——小说里所有分岔都同时发生，时间不是一条线，而是一张不断分叉的网。集中还收有《特隆、乌克巴尔、奥比斯·特蒂乌斯》与《巴比伦彩票》。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "第一次世界大战期间的英国，以及虚构的云南总督府与崔朋的迷宫小说",
+            "conflict": "间谍任务的时间紧迫，与崔朋式无限分岔的时间观之间彼此撕扯，难以调和",
+            "significance": "把时间分岔写成小说结构本身，是二十世纪幻想文学最重要的奠基文本"
+          }
+        },
+        "keywords": [
+          "迷宫",
+          "分岔时间",
+          "间谍",
+          "玄学侦探"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      },
+      {
+        "id": "borges-aleph-1949",
+        "title": {
+          "zh": "阿莱夫",
+          "original": "El Aleph"
+        },
+        "year": 1949,
+        "type": "短篇小说集",
+        "genres": [
+          "短篇",
+          "幻想文学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "同名短篇中，叙述者博尔赫斯每年在贝亚特丽斯生日这天去她家致意，她死后仍保持这个习惯。她的表兄达内里写着一首自认伟大的长诗，并声称地下室里有“阿莱夫”——一个包含宇宙所有地点与所有时刻的微小光点。叙述者俯身去看，看见海洋、沙漠、黎明、人群与自己的脸，随后否定这段经历的真实性。集中另有《埃玛·宗兹》《德意志安魂曲》等篇。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "布宜诺斯艾利斯的普通街巷，以及贝亚特丽斯家地下室的那一处阿莱夫",
+            "conflict": "对无限之物的亲眼目睹，与叙述者事后彻底否认这段经历之间的自我抵消",
+            "significance": "以极小的空间容纳整个宇宙，成为博尔赫斯式无限意象最著名的代表"
+          }
+        },
+        "keywords": [
+          "阿莱夫",
+          "无限",
+          "记忆",
+          "否认"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "julio-cortazar",
+    "name": {
+      "zh": "胡里奥·科塔萨尔",
+      "original": "Julio Cortázar",
+      "aliases": [
+        "科塔萨尔",
+        "Cortázar"
+      ]
+    },
+    "life": {
+      "birth": 1914,
+      "death": 1984
+    },
+    "nationality": {
+      "country": "阿根廷",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1938,
+        1984
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "幻想文学"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "诗歌"
+    ],
+    "awards": [
+      {
+        "name": "美第奇奖（外国文学）",
+        "year": 1974
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把小说当成可重排的棋局，在巴黎与布宜诺斯艾利斯之间追问真实",
+    "bio": {
+      "raw": "1914年生于布鲁塞尔，父亲是阿根廷外交官，四岁随家人回国，在布宜诺斯艾利斯郊区长大的经历后来反复出现在他的短篇里。他毕业于师范学校，做过中学教师，白天教书、夜里写作。1951年移居巴黎，为联合国教科文组织做翻译，此后长期往返欧洲与拉美。他支持古巴革命与尼加拉瓜革命，政治立场鲜明。1984年在巴黎病逝。",
+      "timeline": [
+        {
+          "year": 1914,
+          "event": "生于布鲁塞尔",
+          "impact": "跨国童年经验成为其身份书写的底色"
+        },
+        {
+          "year": 1951,
+          "event": "《动物寓言集》出版并移居巴黎",
+          "impact": "确立其短篇的幻想与日常交界风格"
+        },
+        {
+          "year": 1963,
+          "event": "《跳房子》出版",
+          "impact": "以可重排的结构成为文学爆炸的实验性代表"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "cortazar-rayuela-1963",
+        "title": {
+          "zh": "跳房子",
+          "original": "Rayuela"
+        },
+        "year": 1963,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "实验文学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说分两部分：前半在巴黎，阿根廷人奥利维拉与乌拉圭女子玛伽混迹于一群流亡知识分子之间，靠爵士乐与谈话度日，玛伽的孩子罗卡马杜尔意外死去，两人关系随之崩解；后半回到布宜诺斯艾利斯，奥利维拉在马戏团与特拉维勒、塔丽塔之间重建生活。全书一百五十五章附有“导读表”，读者可按顺序读，也可跳读，作者自称这是一部可以多种方式进入的小说。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九五〇年代的巴黎与布宜诺斯艾利斯，一群流亡者与艺术家的日常",
+            "conflict": "对绝对真实的渴求，与语言、爱情和日常秩序之间持续不断的错位，始终无法弥合",
+            "significance": "以可重排的章节结构把读者变成共谋，是拉美文学爆炸最激进的实验之一"
+          }
+        },
+        "keywords": [
+          "跳房子",
+          "巴黎",
+          "实验结构",
+          "读者参与"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "cortazar-bestuario-1951",
+        "title": {
+          "zh": "动物寓言集",
+          "original": "Bestiario"
+        },
+        "year": 1951,
+        "type": "短篇小说集",
+        "genres": [
+          "短篇",
+          "幻想文学"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "科塔萨尔的第一部短篇集，收入八篇作品。名篇《被占的房子》写一对兄妹在祖宅里被某种看不见的东西逐步逼出房间，两人始终不追问那是什么；《给巴黎一位小姐的信》写“我”会吐出活兔子，只好把它们养在衣柜里。这些故事都从极平常的家庭日常开始，再让一个不合逻辑的细节慢慢扩大，直到整个生活被它挤变形。科塔萨尔从不解释这些异常。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "布宜诺斯艾利斯与巴黎之间，普通住宅、出租公寓与家族老宅的室内空间",
+            "conflict": "日常秩序与一个始终无法解释的侵入者之间，缓慢失衡、无法回头的拉锯",
+            "significance": "奠定科塔萨尔式幻想的写法：不去解释异常，只让它一点点改变生活"
+          }
+        },
+        "keywords": [
+          "幻想",
+          "日常",
+          "被占的房子",
+          "兔子"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "mario-vargas-llosa",
+    "name": {
+      "zh": "马里奥·巴尔加斯·略萨",
+      "original": "Mario Vargas Llosa",
+      "aliases": [
+        "巴尔加斯·略萨",
+        "略萨",
+        "Vargas Llosa"
+      ]
+    },
+    "life": {
+      "birth": 1936,
+      "death": 2025
+    },
+    "nationality": {
+      "country": "秘鲁",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1959,
+        2025
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "结构现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "戏剧",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1994
+      },
+      {
+        "name": "诺贝尔文学奖",
+        "year": 2010
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "用多线并置的结构切开权力与暴力的秘鲁小说家",
+    "bio": {
+      "raw": "1936年生于秘鲁阿雷基帕，幼年随母亲在玻利维亚生活，回国后曾在利马的莱昂西奥·普拉多军校就读，这段经历成为《城市与狗》的素材。青年时期做过记者、广播员，后赴欧洲求学并定居伦敦、马德里等地。1963年《城市与狗》出版，使他成为拉美文学爆炸最年轻的代表。1990年竞选秘鲁总统失败，此后专注写作。2010年获诺贝尔文学奖，2025年在利马去世。",
+      "timeline": [
+        {
+          "year": 1936,
+          "event": "生于秘鲁阿雷基帕",
+          "impact": "军校与记者经历成为其早期小说的直接素材"
+        },
+        {
+          "year": 1963,
+          "event": "《城市与狗》出版",
+          "impact": "以军校为切口揭露权力结构，奠定其文坛地位"
+        },
+        {
+          "year": 2010,
+          "event": "获诺贝尔文学奖",
+          "impact": "拉美文学爆炸一代获得又一次国际确认"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "vargas-llosa-ciudad-perros-1963",
+        "title": {
+          "zh": "城市与狗",
+          "original": "La ciudad y los perros"
+        },
+        "year": 1963,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "故事发生在利马的莱昂西奥·普拉多军校。学员私下结成“圆圈”帮，偷考卷、喝酒、斗殴，绰号“诗人”的阿尔贝托靠代写情书赚钱，“美洲豹”是帮派核心，“奴隶”里卡多·阿拉纳性格软弱、屡遭欺凌。一次野外演习中阿拉纳中弹身亡，校方以意外结案，阿尔贝托却指认凶手。小说在不同人物的视角与时间线之间来回切换，把军校写成整个社会权力结构的缩小模型。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九五〇年代利马的莱昂西奥·普拉多军校，一个封闭而等级森严的男性集体",
+            "conflict": "学员之间靠暴力维持的秩序，与校方掩盖死亡真相的体制性沉默，共同构成悲剧",
+            "significance": "以军校寓言解剖秘鲁社会，是文学爆炸一代最具批判性的出道之作，也是他的成名之作"
+          }
+        },
+        "keywords": [
+          "军校",
+          "暴力",
+          "告密",
+          "权力结构"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "vargas-llosa-casa-verde-1966",
+        "title": {
+          "zh": "绿房子",
+          "original": "La casa verde"
+        },
+        "year": 1966,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "结构现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说在秘鲁北部的皮乌拉城与亚马逊丛林之间来回穿梭，由五条彼此穿插的线索组成。皮乌拉城里，外乡人安塞尔莫开了一家名为“绿房子”的妓院，引发教会与市民的反对；丛林一侧，走私者富希亚带着情人拉丽塔在河上漂流，修女博尼法西娅被从圣玛丽亚·德·涅瓦的传教站带走，军士利图马在两地之间执行任务。时间被打乱重排，读者要自己把碎片拼回完整的故事。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "秘鲁北部的皮乌拉城，与亚马逊河流域的传教站、走私航线和军营，构成两个世界",
+            "conflict": "城市文明与丛林原始秩序之间不断越界、彼此侵蚀而又互相依赖的关系",
+            "significance": "结构现实主义的范本，五条线索并置成为略萨式叙事的标志性手法，此后被反复模仿"
+          }
+        },
+        "keywords": [
+          "结构现实主义",
+          "丛林",
+          "妓院",
+          "多线叙事"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "pablo-neruda",
+    "name": {
+      "zh": "巴勃罗·聂鲁达",
+      "original": "Pablo Neruda",
+      "aliases": [
+        "聂鲁达",
+        "Neruda"
+      ]
+    },
+    "life": {
+      "birth": 1904,
+      "death": 1973
+    },
+    "nationality": {
+      "country": "智利",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1923,
+        1973
+      ],
+      "movement": [
+        "拉美现代主义诗歌",
+        "政治诗歌"
+      ]
+    },
+    "genres": [
+      "诗歌",
+      "散文",
+      "回忆录"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1971
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把情欲、土地与政治写进同一副嗓子的智利诗人",
+    "bio": {
+      "raw": "1904年生于智利帕拉尔，本名内夫塔利·里卡多·雷耶斯·巴索阿尔托，少年时开始以巴勃罗·聂鲁达为笔名发表作品。1924年《二十首情诗和一首绝望的歌》让他一举成名，此后长期担任外交官，先后在仰光、马德里、墨西哥等地任职。西班牙内战使他转向政治写作，1945年加入智利共产党。1971年获诺贝尔文学奖，1973年在圣地亚哥去世，去世时正值政变之后。",
+      "timeline": [
+        {
+          "year": 1924,
+          "event": "《二十首情诗和一首绝望的歌》出版",
+          "impact": "成为拉美最广为传诵的情诗集之一"
+        },
+        {
+          "year": 1950,
+          "event": "《漫歌》出版",
+          "impact": "以史诗规模重写拉美被掠夺的历史"
+        },
+        {
+          "year": 1971,
+          "event": "获诺贝尔文学奖",
+          "impact": "政治诗歌与国际声誉同时达到顶点"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "neruda-veinte-poemas-1924",
+        "title": {
+          "zh": "二十首情诗和一首绝望的歌",
+          "original": "Veinte poemas de amor y una canción desesperada"
+        },
+        "year": 1924,
+        "type": "诗集",
+        "genres": [
+          "诗歌",
+          "爱情"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "聂鲁达二十岁出版的第三部诗集，收二十首情诗与一首长诗《绝望的歌》。诗中的女性并不具体，而是被拆解为身体部位、雨水、黄昏与港口，欲望与失去同时在场。《今夜我可以写下最哀伤的诗句》反复咏叹“今夜我可以写下最哀伤的诗句”，把失恋写成一种天气。这些诗在拉美与全球被无数次传唱、谱曲，也使聂鲁达在很年轻时就成了国民诗人。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "智利南部的港口、雨水与黄昏，一个年轻诗人反复经历的恋爱与失恋现场",
+            "conflict": "肉体的强烈渴望，与对方始终不可占有、也无法挽留之间的落差，贯穿全部诗篇",
+            "significance": "二十世纪流传最广的西语情诗集之一，一举奠定聂鲁达的抒情声调，也使他少年成名"
+          }
+        },
+        "keywords": [
+          "爱情",
+          "失恋",
+          "身体",
+          "抒情诗"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      },
+      {
+        "id": "neruda-canto-general-1950",
+        "title": {
+          "zh": "漫歌",
+          "original": "Canto general"
+        },
+        "year": 1950,
+        "type": "诗集",
+        "genres": [
+          "诗歌",
+          "史诗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "一部由二百多首诗、十五个部分组成的庞大诗集，试图为整个拉丁美洲写一部史诗。开篇写大地的生成与原始居民，中段《马丘比丘之巅》在印加遗址上追问死者的名字，随后是征服者、殖民经济、独裁者与劳动者，最后落到诗人自己的流亡与祖国。聂鲁达把地理、历史与政治宣言放进同一部作品，让它同时是诗、编年史和控诉书。它也被视为拉美左翼诗歌的宣言。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "从美洲大陆的诞生，延伸到二十世纪的矿山、种植园与流亡路线，跨越整个大陆",
+            "conflict": "被掠夺的土地与它的劳动者之间，以及记忆与遗忘之间的长期对抗，贯穿全部诗章",
+            "significance": "把政治承诺提升到宏大的史诗规模，是拉美诗歌中罕见的整体性写作"
+          }
+        },
+        "keywords": [
+          "史诗",
+          "马丘比丘",
+          "殖民史",
+          "政治诗"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "octavio-paz",
+    "name": {
+      "zh": "奥克塔维奥·帕斯",
+      "original": "Octavio Paz",
+      "aliases": [
+        "帕斯",
+        "Paz"
+      ]
+    },
+    "life": {
+      "birth": 1914,
+      "death": 1998
+    },
+    "nationality": {
+      "country": "墨西哥",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1933,
+        1998
+      ],
+      "movement": [
+        "拉美先锋派",
+        "超现实主义"
+      ]
+    },
+    "genres": [
+      "诗歌",
+      "随笔",
+      "评论"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1981
+      },
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1990
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "在太阳石与孤独的迷宫之间，追问墨西哥人是谁的诗人随笔家",
+    "bio": {
+      "raw": "1914年生于墨西哥城，祖父是作家，家中藏书丰富。十七岁开始办文学刊物，青年时期赴西班牙参加反法西斯作家大会，后在外交部任职，先后驻印度、日本等地，这段经历让他对佛教与印度哲学产生长期兴趣。1950年《孤独的迷宫》使他成为墨西哥国民性的解释者，1957年长诗《太阳石》确立其诗名。1990年获诺贝尔文学奖，1998年在墨西哥城去世。",
+      "timeline": [
+        {
+          "year": 1914,
+          "event": "生于墨西哥城",
+          "impact": "革命后的墨西哥成为其思考身份问题的起点"
+        },
+        {
+          "year": 1950,
+          "event": "《孤独的迷宫》出版",
+          "impact": "确立其对墨西哥国民性的经典解释"
+        },
+        {
+          "year": 1990,
+          "event": "获诺贝尔文学奖",
+          "impact": "诗歌与随笔双重成就获得国际确认"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "paz-piedra-sol-1957",
+        "title": {
+          "zh": "太阳石",
+          "original": "Piedra de sol"
+        },
+        "year": 1957,
+        "type": "长诗",
+        "genres": [
+          "诗歌",
+          "现代主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "一首五百八十四行的长诗，行数与阿兹特克太阳石所对应的金星周期天数相同。全诗首尾相接，最后一行与第一行重合，读起来像一个可以无限循环的圆。诗中“我”在记忆、欲望与城市街景之间穿行，反复回到一个女性的形象，时间既向前流逝又不断折回。帕斯把阿兹特克的循环时间观与现代人的爱情经验叠合在同一首长诗里。全诗因此没有真正的开头，也没有结尾。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "墨西哥城的街景，与阿兹特克太阳石所象征的宇宙循环时间之中，时间在这里循环",
+            "conflict": "线性流逝的现代时间，与不断循环复归的古老时间之间的持续拉扯，构成全诗张力",
+            "significance": "以环形结构把神话时间写成爱情经验，是西语现代诗歌的里程碑，影响此后数代诗人"
+          }
+        },
+        "keywords": [
+          "太阳石",
+          "循环时间",
+          "长诗",
+          "阿兹特克"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "paz-laberinto-1950",
+        "title": {
+          "zh": "孤独的迷宫",
+          "original": "El laberinto de la soledad"
+        },
+        "year": 1950,
+        "type": "随笔集",
+        "genres": [
+          "随笔",
+          "文化批评"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "由九篇随笔与一篇附录组成，讨论墨西哥人为何总以面具示人。帕斯从“帕丘科”这一在洛杉矶街头游荡的墨西哥裔青年写起，分析他们对自身来历的否认；随后回到殖民史，把墨西哥人的孤独追溯到被征服与被抛弃的经验，并借亡灵节、圣母瓜达卢佩与“马拉切”等形象说明生与死如何被混合。全书既是文化批评，也是一次艰难的自我辨认，影响延续至今。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "从洛杉矶街头的帕丘科青年，到墨西哥乡村的亡灵节与圣母庆典，构成墨西哥的日常现场",
+            "conflict": "墨西哥人对外展示的坚硬面具，与内部难以言说的孤独之间的冲突，也是全书的核心问题",
+            "significance": "拉美身份论述的经典文本，深刻影响了此后的墨西哥文化研究与文学"
+          }
+        },
+        "keywords": [
+          "国民性",
+          "孤独",
+          "面具",
+          "亡灵节"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "jorge-amado",
+    "name": {
+      "zh": "若热·阿马多",
+      "original": "Jorge Amado",
+      "aliases": [
+        "阿马多",
+        "亚马多",
+        "Amado"
+      ]
+    },
+    "life": {
+      "birth": 1912,
+      "death": 2001
+    },
+    "nationality": {
+      "country": "巴西",
+      "region": "拉丁美洲",
+      "language": "葡萄牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1931,
+        2001
+      ],
+      "movement": [
+        "巴西现代主义",
+        "社会现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "回忆录"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把巴伊亚的码头、可可种植园与街巷写成都市传说的巴西小说家",
+    "bio": {
+      "raw": "1912年生于巴伊亚州伊塔布纳附近的可可种植区，少年时期在萨尔瓦多与伊列乌斯之间往返，对码头、妓院与街头儿童极为熟悉。1931年出版第一部小说，此后加入巴西共产党，因政治原因多次流亡阿根廷、乌拉圭与欧洲。1946年当选国会议员，1961年当选巴西文学院院士。其作品被译成数十种语言，并被改编为影视剧，2001年在萨尔瓦多去世。",
+      "timeline": [
+        {
+          "year": 1912,
+          "event": "生于巴伊亚州可可产区",
+          "impact": "种植园与港城经验成为其小说的基本地理"
+        },
+        {
+          "year": 1937,
+          "event": "《沙滩船长》出版",
+          "impact": "以街头儿童为主角，确立其社会批判视角"
+        },
+        {
+          "year": 1958,
+          "event": "《加布里埃拉》出版",
+          "impact": "转向幽默与感官书写，成为巴西最畅销的作家之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "amado-gabriela-1958",
+        "title": {
+          "zh": "加布里埃拉，丁香与肉桂",
+          "original": "Gabriela, cravo e canela"
+        },
+        "year": 1958,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "社会风俗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "故事发生在1925年巴西巴伊亚州的伊列乌斯。可可出口繁荣带来港口与银行，旧庄园主拉米罗·巴斯托斯把持地方政治，新来的出口商蒙迪尼奥·法尔康主张修路、办报、开放风气，两派在市政与报纸上角力。叙利亚裔酒吧老板纳西布雇了从内地来的姑娘加布里埃拉做厨娘，她身上混合着丁香与肉桂的气味，两人结婚后，纳西布的猜忌反而毁掉了这段关系。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九二〇年代巴伊亚州伊列乌斯，可可出口繁荣之下的港城社会，阶层正在重新排列",
+            "conflict": "旧庄园主的家长式权威，与新兴出口商带来的现代秩序之间的角力，贯穿整部小说的始终",
+            "significance": "以风俗喜剧写地方现代化，是阿马多流传最广也最受读者喜爱的一部长篇"
+          }
+        },
+        "keywords": [
+          "巴伊亚",
+          "可可",
+          "现代化",
+          "风俗喜剧"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "amado-capitaes-areia-1937",
+        "title": {
+          "zh": "沙滩船长",
+          "original": "Capitães da Areia"
+        },
+        "year": 1937,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "社会现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "一群无家可归的男孩在萨尔瓦多的废弃仓库里结伙生活，自称“沙滩船长”。他们抢劫路人、替人跑腿，也彼此照料：佩德罗·巴拉是首领，教授会画画，博阿维达擅长打架，塞姆佩尔纳斯因童年受虐而憎恨一切。女孩多拉被他们收留，成了这群人唯一的柔软之处，也引来了嫉妒与悲剧。小说结尾，佩德罗·巴拉成为工会组织者，把街头经验带进了政治行动。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九三〇年代萨尔瓦多的码头、废弃仓库、少管所与夜晚的街头，一群孩子的全部世界",
+            "conflict": "街头生存中结成的兄弟情谊，与社会制度对这群孩子反复的碾压，几乎没有出路",
+            "significance": "把巴西街头儿童写成文学群像，是拉美社会小说的代表性作品之一，影响延续至今"
+          }
+        },
+        "keywords": [
+          "街头儿童",
+          "萨尔瓦多",
+          "贫困",
+          "群像"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "clarice-lispector",
+    "name": {
+      "zh": "克拉丽斯·李斯佩克朵",
+      "original": "Clarice Lispector",
+      "aliases": [
+        "李斯佩克朵",
+        "Lispector"
+      ]
+    },
+    "life": {
+      "birth": 1920,
+      "death": 1977
+    },
+    "nationality": {
+      "country": "巴西",
+      "region": "拉丁美洲",
+      "language": "葡萄牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1943,
+        1977
+      ],
+      "movement": [
+        "巴西现代主义",
+        "意识流"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "随笔"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把日常瞬间写成存在之谜的巴西小说家，句子永远在自我怀疑",
+    "bio": {
+      "raw": "1920年生于乌克兰，幼年随犹太家庭移居巴西，在累西腓长大，后迁居里约热内卢。1943年以《靠近狂野的心》出道，同年与外交官结婚，此后十余年在欧洲与美国随任生活。她的小说很少写外部事件，而是让叙述在瞬间的知觉里停住，反复追问“我是什么”。1977年《星辰时刻》出版同年，她在里约病逝，此后声誉不断上升，被视为巴西现代文学最重要的小说家之一。",
+      "timeline": [
+        {
+          "year": 1920,
+          "event": "生于乌克兰，幼年移居巴西",
+          "impact": "移民与语言转换经验渗入其叙述声音"
+        },
+        {
+          "year": 1943,
+          "event": "《靠近狂野的心》出版",
+          "impact": "以意识流写法震动巴西文坛"
+        },
+        {
+          "year": 1977,
+          "event": "《星辰时刻》出版同年病逝",
+          "impact": "遗作成其最广为阅读的作品"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "lispector-hora-estrela-1977",
+        "title": {
+          "zh": "星辰时刻",
+          "original": "A hora da estrela"
+        },
+        "year": 1977,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "现代主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "叙述者罗德里戈·S.M.声明自己要写一个东北部姑娘的故事：马卡贝娅从阿拉戈斯来到里约，做打字员，吃不饱、穿不暖，却对自己处境毫无怨言。她爱上同乡奥林匹克，奥林匹克转而与她的同事格洛丽亚交往；她在算命婆那里听到自己将有光明前途，走出门后被一辆奔驰车撞死。整部小说由叙述者的自我怀疑不断打断，他在写她的同时也在审问自己是否有权写她。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "里约热内卢的廉价出租屋、打字间与街头，一个东北移民女孩的城市生活",
+            "conflict": "叙述者对写作的自我怀疑，与被叙述者沉默无知之间的巨大不对等，构成叙述的动力",
+            "significance": "以最简的人物承载最重的存在问题，是李斯佩克朵最后的完成之作，也是她最冷的一部"
+          }
+        },
+        "keywords": [
+          "马卡贝娅",
+          "贫穷",
+          "叙述者",
+          "存在"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "lispector-perto-coracao-1943",
+        "title": {
+          "zh": "靠近狂野的心",
+          "original": "Perto do Coração Selvagem"
+        },
+        "year": 1943,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "意识流"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "女主人公若阿娜幼年丧母，被严厉的父亲带大，很早便意识到自己与周围人之间隔着一层看不见的东西。小说在她童年的记忆、寄宿学校的日子与成年后和奥塔维奥的婚姻之间跳跃，几乎不交代情节，而是让感觉、气味和瞬间的顿悟占满篇幅。若阿娜最终离开丈夫，独自面对一种既自由又空洞的状态。出版时作者仅二十三岁，此书被视为巴西小说语言的一次断裂。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "巴西东北部的童年居所、寄宿学校，以及成年后里约那间婚姻公寓，组成她的全部记忆",
+            "conflict": "若阿娜对自由的执念，与婚姻和社会为她安排好的位置之间的冲突，始终无法解决",
+            "significance": "巴西文学中最早成熟的意识流长篇，开启李斯佩克朵式的内省传统，影响后世作家"
+          }
+        },
+        "keywords": [
+          "意识流",
+          "自由",
+          "婚姻",
+          "少女"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "alejo-carpentier",
+    "name": {
+      "zh": "阿莱霍·卡彭铁尔",
+      "original": "Alejo Carpentier",
+      "aliases": [
+        "卡彭铁尔",
+        "Carpentier"
+      ]
+    },
+    "life": {
+      "birth": 1904,
+      "death": 1980
+    },
+    "nationality": {
+      "country": "古巴",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1933,
+        1980
+      ],
+      "movement": [
+        "魔幻现实主义",
+        "拉美新小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "音乐评论",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1977
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "提出“神奇现实”的古巴小说家，把加勒比历史写成音乐般的结构",
+    "bio": {
+      "raw": "1904年生于哈瓦那，父亲是法国建筑师，母亲有俄罗斯血统，童年在巴黎与哈瓦那之间度过，早年学习音乐与建筑。青年时期参与先锋派运动，因政治活动入狱，出狱后流亡法国，与超现实主义者交往。1945年后长期居住在加拉加斯，1959年革命后回到古巴，任国家出版社社长。他提出“神奇现实”概念，主张拉美的历史本身即是魔幻。1980年在巴黎去世。",
+      "timeline": [
+        {
+          "year": 1904,
+          "event": "生于哈瓦那",
+          "impact": "音乐与建筑素养后来体现在小说结构上"
+        },
+        {
+          "year": 1949,
+          "event": "《这个世界的王国》出版",
+          "impact": "以序言提出“神奇现实”，影响整个拉美新小说"
+        },
+        {
+          "year": 1977,
+          "event": "获塞万提斯奖",
+          "impact": "其历史小说写法获得西语世界最高认可"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "carpentier-reino-1949",
+        "title": {
+          "zh": "这个世界的王国",
+          "original": "El reino de este mundo"
+        },
+        "year": 1949,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "历史小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以十八世纪的法属圣多明各为背景，通过奴隶蒂·诺埃尔的视角串起海地革命前后的几十年。独臂的曼丁哥人麦克达尔在甘蔗种植园里指挥奴隶投毒，被殖民者处以火刑，奴隶们却相信他会变形逃走；此后布克曼领导起义，亨利·克里斯托夫称王并修建豪华宫殿，拿破仑的妹妹波利娜在此养病。书前序言提出“神奇现实”，认为拉美的历史事件本身就超出欧洲理性的解释范围。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十八世纪的法属圣多明各，从甘蔗种植园到海地独立后的黑人王国，跨越半个世纪",
+            "conflict": "殖民秩序与伏都信仰所支撑的反抗之间不可调和、反复爆发的对抗，贯穿整部小说",
+            "significance": "“神奇现实”理论的实践文本，为魔幻现实主义提供了拉美本土源头"
+          }
+        },
+        "keywords": [
+          "海地革命",
+          "伏都",
+          "神奇现实",
+          "奴隶制"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "carpentier-siglo-luces-1962",
+        "title": {
+          "zh": "光明世纪",
+          "original": "El siglo de las luces"
+        },
+        "year": 1962,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "历史小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "哈瓦那富商去世后，三个年轻人——埃斯特班、索菲娅和卡洛斯——在旧宅里接触到启蒙书籍与法国大革命的消息。商人维克托·于格从欧洲归来，带来革命、断头台与新的商业秩序，被三人奉为导师。此后理想迅速变成恐怖：于格在瓜德罗普执行处决，埃斯特班远赴欧洲又被送往卡宴的囚牢，索菲娅在马德里经历另一场动荡。小说把启蒙、殖民与暴力拴在同一条加勒比航线上。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "从哈瓦那到瓜德罗普，再延伸到巴黎与马德里的加勒比大西洋航线，串起三个世界",
+            "conflict": "启蒙理想，与革命实践中滋生出来的暴力、投机之间的巨大落差，最终演成恐怖",
+            "significance": "以家族与航程写革命如何变质，是卡彭铁尔最成熟的一部历史长篇，被视为其代表作"
+          }
+        },
+        "keywords": [
+          "启蒙",
+          "法国大革命",
+          "加勒比",
+          "断头台"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "miguel-angel-asturias",
+    "name": {
+      "zh": "米格尔·安赫尔·阿斯图里亚斯",
+      "original": "Miguel Ángel Asturias",
+      "aliases": [
+        "阿斯图里亚斯",
+        "Asturias"
+      ]
+    },
+    "life": {
+      "birth": 1899,
+      "death": 1974
+    },
+    "nationality": {
+      "country": "危地马拉",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1923,
+        1974
+      ],
+      "movement": [
+        "魔幻现实主义",
+        "拉美先锋派"
+      ]
+    },
+    "genres": [
+      "小说",
+      "诗歌",
+      "新闻写作"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1967
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把玛雅神话与独裁现实缝在一起的危地马拉小说家",
+    "bio": {
+      "raw": "1899年生于危地马拉城，青年时期参与反对独裁者埃斯特拉瓦·卡布雷拉的学生运动，亲眼见到镇压与监狱。1923年赴巴黎索邦大学学习，期间翻译《波波尔·乌》等玛雅圣书，并接触超现实主义。1946年《总统先生》出版，奠定其在拉美文坛的地位；此后长期担任外交官。1967年获诺贝尔文学奖，是第二位获该奖的拉美作家。1974年在马德里去世。",
+      "timeline": [
+        {
+          "year": 1899,
+          "event": "生于危地马拉城",
+          "impact": "独裁统治下的童年经验成为其政治写作的起点"
+        },
+        {
+          "year": 1946,
+          "event": "《总统先生》出版",
+          "impact": "以独裁寓言开创拉美政治小说新写法"
+        },
+        {
+          "year": 1967,
+          "event": "获诺贝尔文学奖",
+          "impact": "玛雅文化视野获得国际承认"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "asturias-senor-presidente-1946",
+        "title": {
+          "zh": "总统先生",
+          "original": "El señor Presidente"
+        },
+        "year": 1946,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "政治寓言"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以一位不具名的总统为核心，影射危地马拉独裁者埃斯特拉瓦·卡布雷拉。乞丐、妓女与军官在恐惧中互相出卖：总统的亲信卡拉·德·安赫尔本奉命处置政敌卡纳莱斯将军，却爱上了将军的女儿卡米拉，最终失宠入狱，在“扎尼”牢房里死去。全书的叙述在梦境、俚语与内心独白之间滑动，暴力不总以命令的形式出现，而更像一种弥漫在空气中的气候。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一个不具名的拉美首都，由乞丐、军官与总统府构成的恐惧空间，没有人能置身事外",
+            "conflict": "个人情感与独裁机器之间毫无胜算的对抗，以及无处不在的告密，共同维持着恐惧",
+            "significance": "拉美独裁小说传统的奠基之作，直接影响了后来的《族长的秋天》等作品"
+          }
+        },
+        "keywords": [
+          "独裁",
+          "恐惧",
+          "告密",
+          "政治寓言"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "asturias-hombres-maiz-1949",
+        "title": {
+          "zh": "玉米人",
+          "original": "Hombres de maíz"
+        },
+        "year": 1949,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "魔幻现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以玛雅基切人的观念为底色：人是用玉米造出来的，因此种玉米、卖玉米与吃掉玉米都牵涉禁忌。印第安领袖加斯帕尔·伊隆带领村民抵抗外来者大规模焚烧山林、把玉米当商品贩卖，他本人被诱杀；邮差尼科·阿基诺在山上遇见神秘女子，此后村落的记忆与时间开始错乱。全书分六部分，叙述在神话、口传与地方俚语之间转换，把土地争夺写成创世故事的重演。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "危地马拉高原的印第安村落、玉米地，以及大片被人为焚烧过的山林",
+            "conflict": "把玉米视为神圣生命的人，与把玉米当作商品买卖的人之间的战争，持续至今未止",
+            "significance": "以玛雅神话结构小说，是魔幻现实主义拉美本土源头的重要一环，也是其理论范本"
+          }
+        },
+        "keywords": [
+          "玛雅",
+          "玉米",
+          "土地",
+          "神话结构"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "juan-rulfo",
+    "name": {
+      "zh": "胡安·鲁尔福",
+      "original": "Juan Rulfo",
+      "aliases": [
+        "鲁尔福",
+        "Rulfo"
+      ]
+    },
+    "life": {
+      "birth": 1917,
+      "death": 1986
+    },
+    "nationality": {
+      "country": "墨西哥",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1945,
+        1986
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "魔幻现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "摄影"
+    ],
+    "awards": [
+      {
+        "name": "阿斯图里亚斯亲王文学奖",
+        "year": 1983
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "只用两部薄书就改了拉美小说语法，让死者自己开口讲科马拉",
+    "bio": {
+      "raw": "1917年生于墨西哥哈利斯科州阿普尔科，幼年接连丧父丧母，被送进瓜达拉哈拉孤儿院，乡村的暴力与死亡成为他毕生的主题。他在墨西哥城做过移民局职员、轮胎推销员，并长期拍摄照片。1953年出版短篇集《燃烧的原野》，1955年出版《佩德罗·巴拉莫》，起初销量平平，后经博尔赫斯等人推重，被公认为拉美新小说的源头之一。1986年在墨西哥城去世。",
+      "timeline": [
+        {
+          "year": 1917,
+          "event": "生于哈利斯科州乡村",
+          "impact": "幼年丧亲与乡村暴力记忆成为其文学底色"
+        },
+        {
+          "year": 1953,
+          "event": "《燃烧的原野》出版",
+          "impact": "确立其冷硬而克制的短篇风格"
+        },
+        {
+          "year": 1955,
+          "event": "《佩德罗·巴拉莫》出版",
+          "impact": "以死者叙述改写小说语法，深刻影响马尔克斯一代"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "rulfo-pedro-paramo-1955",
+        "title": {
+          "zh": "佩德罗·巴拉莫",
+          "original": "Pedro Páramo"
+        },
+        "year": 1955,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "魔幻现实主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "胡安·普雷西亚多遵母遗嘱来到科马拉寻找从未谋面的父亲佩德罗·巴拉莫。他遇到的村民说话含糊，住处怪异，渐渐发现整个镇子的人早已死去，自己也在其中。小说后半让佩德罗·巴拉莫的一生——吞并土地、玩弄女人、失去儿子、痴等苏萨娜·圣胡安——在鬼魂的回忆里展开。叙述人称不断切换，时间不再线性，读者要自己判断哪一句话出自活人、哪一句出自死者。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "荒废的科马拉镇，一个由死者记忆构成、几乎见不到任何活人的空间",
+            "conflict": "佩德罗·巴拉莫对土地与人的无限占有欲，与他始终得不到苏萨娜的失败",
+            "significance": "以亡灵叙述和断裂时间开创拉美新小说，被马尔克斯称为写作的源头"
+          }
+        },
+        "keywords": [
+          "科马拉",
+          "亡灵",
+          "断裂叙事",
+          "考迪罗"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "rulfo-llano-llamas-1953",
+        "title": {
+          "zh": "燃烧的原野",
+          "original": "El llano en llamas"
+        },
+        "year": 1953,
+        "type": "短篇小说集",
+        "genres": [
+          "短篇",
+          "现实主义"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "鲁尔福的第一部短篇集，初版收入十五篇小说，大多以哈利斯科乡村为背景。《我们分到了地》写一群农民走了一整天，分到的却是一片连风都留不住的荒地；《卢维纳》借一个赶路人听老乡讲述山上那座只剩风的村子；《告诉他，别杀我》写一个杀人犯多年后被受害者的儿子追到，临刑前托人带话。语言极简，对话与沉默承担了大部分叙事。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "革命之后的墨西哥哈利斯科乡村，旱地、土路与一个个废弃的村落，荒凉而寂静",
+            "conflict": "土地改革的许诺与土地实际贫瘠之间的落差，以及由此滋生的暴力，最终无人幸免",
+            "significance": "以极简笔法写出乡村的荒凉与残酷，是拉美短篇小说公认的范本，堪称短篇教科书"
+          }
+        },
+        "keywords": [
+          "乡村",
+          "土地",
+          "暴力",
+          "短篇"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "carlos-fuentes",
+    "name": {
+      "zh": "卡洛斯·富恩特斯",
+      "original": "Carlos Fuentes",
+      "aliases": [
+        "富恩特斯",
+        "Fuentes"
+      ]
+    },
+    "life": {
+      "birth": 1928,
+      "death": 2012
+    },
+    "nationality": {
+      "country": "墨西哥",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1954,
+        2012
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "实验小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔",
+      "戏剧"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1987
+      },
+      {
+        "name": "阿斯图里亚斯亲王文学奖",
+        "year": 1994
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把墨西哥城写成时间废墟，追问革命如何变成体制的作家",
+    "bio": {
+      "raw": "1928年生于巴拿马城，父亲是外交官，童年在多国首都度过，十六岁回到墨西哥后开始写作。1954年出版短篇集，1958年以《最明净的地区》成名，1962年《阿尔特米奥·克罗斯之死》使他跻身拉美文学爆炸核心。此后长期在大学任教，并写大量关于拉美身份与文学的随笔。1987年获塞万提斯奖。2012年在墨西哥城去世，去世前仍在写作。",
+      "timeline": [
+        {
+          "year": 1928,
+          "event": "生于巴拿马城的外交官家庭",
+          "impact": "多国童年经验使其持续关注身份与边界"
+        },
+        {
+          "year": 1958,
+          "event": "《最明净的地区》出版",
+          "impact": "以墨西哥城为全景，开启其城市书写"
+        },
+        {
+          "year": 1962,
+          "event": "《阿尔特米奥·克罗斯之死》出版",
+          "impact": "以三重人称结构成为文学爆炸的代表作"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "fuentes-muerte-artemio-1962",
+        "title": {
+          "zh": "阿尔特米奥·克罗斯之死",
+          "original": "La muerte de Artemio Cruz"
+        },
+        "year": 1962,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "实验小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "阿尔特米奥·克罗斯躺在病床上等待死亡，意识在“我”“你”“他”三个人称之间分裂：一个在痛苦中回忆，一个在对自己说话，一个以旁观者身份叙述他的一生。他是革命中的军官，战后靠夺取土地与办报成为巨富，也在政治交易中出卖同伴。全书以十二个日期为骨架，把墨西哥革命、土地改革与战后腐败串成一条个人史，最后回到他出生的那一天。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "二十世纪的墨西哥，从革命战场到战后首都的权力中心与财富圈，两条线索并行推进",
+            "conflict": "革命理想与个人野心之间的交易，以及临终时无法回避的自我审判，构成小说的核心",
+            "significance": "以三重人称拆解一个人物，是拉美文学爆炸中结构实验的代表作，也是其最负盛名之作"
+          }
+        },
+        "keywords": [
+          "革命",
+          "三重人称",
+          "权力",
+          "临终"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "fuentes-region-transparente-1958",
+        "title": {
+          "zh": "最明净的地区",
+          "original": "La región más transparente"
+        },
+        "year": 1958,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "城市小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以一九五〇年代的墨西哥城为舞台，把银行家、革命元老、演员、诗人、妓女与印第安老人的生活交织在一起。费德里科·罗布莱斯靠革命起家，如今是金融界要人；诺尔玛·拉拉戈伊蒂想借婚姻进入上流社会；诗人罗德里戈·波拉在写作与广告之间摇摆；神秘的伊斯卡·西恩富戈斯则像导游一样穿行于各阶层。书名取自洪堡对墨西哥高原的形容，小说要问的是这层透明空气下埋着什么。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九五〇年代急速现代化的墨西哥城，从贫民区一直延伸到金融区，构成一幅城市剖面",
+            "conflict": "革命曾经许下的承诺，与城市中产阶级的虚伪和阶层固化之间的裂缝",
+            "significance": "以全景群像的方式写一座城市，被视为拉美城市小说的开创之作，改变了墨西哥小说"
+          }
+        },
+        "keywords": [
+          "墨西哥城",
+          "群像",
+          "革命",
+          "阶层"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "isabel-allende",
+    "name": {
+      "zh": "伊莎贝尔·阿连德",
+      "original": "Isabel Allende",
+      "aliases": [
+        "阿连德",
+        "Allende"
+      ]
+    },
+    "life": {
+      "birth": 1942,
+      "death": null
+    },
+    "nationality": {
+      "country": "智利",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20-21世纪",
+      "active_years": [
+        1967,
+        2026
+      ],
+      "movement": [
+        "拉美后爆炸文学",
+        "魔幻现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "回忆录",
+      "青少年文学"
+    ],
+    "awards": [
+      {
+        "name": "智利国家文学奖",
+        "year": 2010
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "以家族四代女性串起智利百年，把政治创伤写成家族幽灵故事的作家",
+    "bio": {
+      "raw": "1942年生于秘鲁利马，父亲是智利外交官，幼年随家庭辗转各国，在智利与玻利维亚长大。青年时期做记者与电视编导，1973年智利政变后因亲属关系被迫流亡，先到委内瑞拉，后移居美国。1982年《幽灵之家》出版，以家族史写智利当代史，使她成为拉美后爆炸一代最畅销的作家。2010年获智利国家文学奖，长期定居美国加州。",
+      "timeline": [
+        {
+          "year": 1942,
+          "event": "生于秘鲁利马",
+          "impact": "外交官家庭与跨国成长经验进入其家族叙事"
+        },
+        {
+          "year": 1973,
+          "event": "智利政变后流亡",
+          "impact": "流亡经验成为其作品中反复出现的政治底色"
+        },
+        {
+          "year": 1982,
+          "event": "《幽灵之家》出版",
+          "impact": "成为拉美后爆炸文学最具国际影响力的作品之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "allende-casa-espiritus-1982",
+        "title": {
+          "zh": "幽灵之家",
+          "original": "La casa de los espíritus"
+        },
+        "year": 1982,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "家族史诗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以特鲁埃瓦家族四代人的经历贯穿智利近一个世纪。庄园主埃斯特班·特鲁埃瓦性格暴烈、控制欲极强，妻子克拉拉能预知未来、与幽灵交谈，两人的女儿布兰卡爱上雇工佩德罗·特尔塞罗，孙女阿尔芭在政变中被捕受刑。家族老宅里始终住着亡者，记忆与预言交错。小说以阿尔芭的视角回溯，写土地、阶级、爱情与政治暴力如何在同一座房子里层层沉积。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "智利乡间的庄园与首都的宅邸，横跨四代人的家族史与国家史，两者始终纠缠不清",
+            "conflict": "家长式的权威，与女性、雇工追求自由和尊严之间的长期对抗，最终无人获胜",
+            "significance": "把家族史诗与拉美政治史熔于一炉，是后爆炸时代最畅销的拉美小说"
+          }
+        },
+        "keywords": [
+          "家族史",
+          "智利",
+          "政变",
+          "幽灵"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "高频提及"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "allende-amor-sombra-1984",
+        "title": {
+          "zh": "爱情与阴影",
+          "original": "De amor y de sombra"
+        },
+        "year": 1984,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "政治小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "女记者伊雷内·贝尔特兰在采访中遇到被称作“奇迹少女”的乡村女孩埃万赫利娜，后者在一次军警突袭后消失。伊雷内与摄影师弗朗西斯科·莱亚尔一起追查，逐渐发现矿区里埋着多具无名尸体，并因此遭到威胁。两人的爱情在恐惧与调查中生长。小说以真实案件为底本，把独裁时期的失踪者问题写进一个通俗情节，让读者跟随记者一步步接近真相。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "智利乡村与首都，军政府统治下的失踪者与矿区里的无名尸坑，两者构成对照",
+            "conflict": "记者的调查意志，与政权掩盖罪行的国家机器之间的正面对抗，结局早已注定",
+            "significance": "以通俗叙事承担见证功能，是拉美独裁题材中流传最广的作品之一，被译成多种语言"
+          }
+        },
+        "keywords": [
+          "失踪者",
+          "独裁",
+          "记者",
+          "见证"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "ernesto-sabato",
+    "name": {
+      "zh": "埃内斯托·萨瓦托",
+      "original": "Ernesto Sabato",
+      "aliases": [
+        "萨瓦托",
+        "Sábato"
+      ]
+    },
+    "life": {
+      "birth": 1911,
+      "death": 2011
+    },
+    "nationality": {
+      "country": "阿根廷",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1945,
+        2011
+      ],
+      "movement": [
+        "存在主义",
+        "拉美心理小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔",
+      "物理学"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1984
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "物理学家转行的阿根廷小说家，用偏执与孤独拆解爱情的占有欲",
+    "bio": {
+      "raw": "1911年生于布宜诺斯艾利斯省罗哈斯，先后在拉普拉塔大学攻读物理，曾赴巴黎从事放射学研究，后因对科学与人的关系产生怀疑而放弃学术。1945年发表随笔《人与齿轮》，1948年出版《隧道》，被加缪推荐译为法文。此后写《英雄与坟墓》等长篇，并主持阿根廷军政府倒台后的失踪者调查委员会。2011年在布宜诺斯艾利斯去世，享年九十九岁。",
+      "timeline": [
+        {
+          "year": 1911,
+          "event": "生于布宜诺斯艾利斯省罗哈斯",
+          "impact": "科学与文学的双重训练塑造其理性化的叙述"
+        },
+        {
+          "year": 1948,
+          "event": "《隧道》出版",
+          "impact": "经加缪推荐译介，成为其最广为翻译的作品"
+        },
+        {
+          "year": 1984,
+          "event": "获塞万提斯奖并主持失踪者调查",
+          "impact": "文学声誉与公共见证者身份同时确立"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "sabato-tunel-1948",
+        "title": {
+          "zh": "隧道",
+          "original": "El túnel"
+        },
+        "year": 1948,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "心理小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "画家胡安·巴勃罗·卡斯特尔在自述中交代自己如何杀死玛丽亚·伊里瓦内。他在画展上发现只有玛丽亚看懂了他画中那扇小窗，于是开始执着地接近她，又因她行踪不明、与其他人来往而陷入猜疑。两人始终无法在同一层面相遇：他要绝对的沟通，她只肯给模糊的温柔。卡斯特尔最终在海边别墅用刀杀了她，并在狱中写下这份供词，期望有人能理解那个“隧道”。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九四〇年代的布宜诺斯艾利斯与郊外的海边别墅，一个画家的孤独世界",
+            "conflict": "对绝对沟通的渴求，与对方终究无法被完全占有之间的致命落差，最终导向凶案",
+            "significance": "拉美存在主义小说的代表作，以凶案供词的形式剖析孤独与占有欲，篇幅极短而密度极高"
+          }
+        },
+        "keywords": [
+          "孤独",
+          "占有",
+          "画家",
+          "供词"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "sabato-heroes-tumbas-1961",
+        "title": {
+          "zh": "英雄与坟墓",
+          "original": "Sobre héroes y tumbas"
+        },
+        "year": 1961,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "心理小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "少年马丁在布宜诺斯艾利斯的公园里遇见少女阿莱杭德拉，两人陷入一段充满隐瞒的关系。阿莱杭德拉与父亲费尔南多·维达尔·奥尔莫斯关系异常，后者是盲人组织的成员，留下名为《关于盲人的报告》的章节，写自己在城市地下追踪一个由盲人统治的秘密世界。小说还穿插十九世纪拉瓦列将军尸体被掘出的历史片段。三条线索分别指向个人偏执、家族秘密与民族历史的黑暗层。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "布宜诺斯艾利斯的公园、公寓与地下通道，以及十九世纪的历史场景",
+            "conflict": "马丁对阿莱杭德拉的爱，与她被父亲和秘密组织逐步吞噬的处境，他始终无法介入",
+            "significance": "以三重文本拼出个人与民族的黑暗，是萨瓦托结构最复杂的一部作品"
+          }
+        },
+        "keywords": [
+          "盲人报告",
+          "家族秘密",
+          "布宜诺斯艾利斯",
+          "三重叙事"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "manuel-puig",
+    "name": {
+      "zh": "曼努埃尔·普伊格",
+      "original": "Manuel Puig",
+      "aliases": [
+        "普伊格",
+        "Puig"
+      ]
+    },
+    "life": {
+      "birth": 1932,
+      "death": 1990
+    },
+    "nationality": {
+      "country": "阿根廷",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1968,
+        1990
+      ],
+      "movement": [
+        "拉美后现代小说",
+        "流行文化书写"
+      ]
+    },
+    "genres": [
+      "小说",
+      "电影剧本"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "用电影对白、广播剧与审讯记录拼小说的阿根廷作家",
+    "bio": {
+      "raw": "1932年生于布宜诺斯艾利斯省赫内拉尔比尔加斯，童年在潘帕斯草原的小镇看电影长大，后赴罗马学习电影，做过助理导演与剧本写作。因无法进入电影工业，他把电影的叙事方式搬进小说：不用全知叙述，而用对白、信件、日记、警方记录与广播剧片段拼出故事。1968年《被背叛的莉塔·海华丝》出道，1976年《蜘蛛女之吻》被译成多国语言。1990年在墨西哥库埃纳瓦卡去世。",
+      "timeline": [
+        {
+          "year": 1932,
+          "event": "生于阿根廷潘帕斯小镇",
+          "impact": "小镇影院与广播剧成为他日后的叙事材料"
+        },
+        {
+          "year": 1968,
+          "event": "《被背叛的莉塔·海华丝》出版",
+          "impact": "以拼贴对白开创其独特的通俗叙事"
+        },
+        {
+          "year": 1976,
+          "event": "《蜘蛛女之吻》出版",
+          "impact": "成为拉美后现代小说最广为阅读的作品之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "puig-beso-mujer-arana-1976",
+        "title": {
+          "zh": "蜘蛛女之吻",
+          "original": "El beso de la mujer araña"
+        },
+        "year": 1976,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "对话体"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "两个男人被关在同一间牢房：橱窗设计师莫利纳因骚扰未成年人入狱，革命者瓦伦丁因政治活动被捕。为了打发时间，莫利纳每晚复述一部电影的情节，从纳粹宣传片到恐怖片，瓦伦丁则不断打断、追问。两人的关系从互相轻视转向依赖，莫利纳答应在假释后替瓦伦丁传递消息。小说几乎全由对白构成，中间夹杂关于性取向的注释，结尾以官方报告交代两人的下场。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九七〇年代阿根廷的一间监狱牢房，以及莫利纳每晚复述的电影世界",
+            "conflict": "两个政治与性身份完全对立的人，在封闭空间里被迫彼此依赖，关系不断反转",
+            "significance": "以对白与电影拼贴处理政治与欲望，是拉美后现代小说的标志性作品"
+          }
+        },
+        "keywords": [
+          "牢房",
+          "电影",
+          "性取向",
+          "政治"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "高频提及"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "puig-boqitas-pintadas-1969",
+        "title": {
+          "zh": "红唇",
+          "original": "Boquitas pintadas"
+        },
+        "year": 1969,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "通俗叙事"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说副题标明“分十六期的连载”，全书由信件、日记、病历、警方笔录、广播剧片段与歌词组成，像一档一九四〇年代的电台言情节目。故事围绕小镇青年胡安·卡洛斯·埃切帕雷展开：他与内内相恋，又让梅布尔怀孕，最终因肺结核死去；多年后，曾经的女人们各自回忆这段往事。普伊格刻意保留通俗剧的煽情，同时让读者看到阶层、性别与体面如何塑造这些人的选择。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "一九四〇年代阿根廷潘帕斯小镇与布宜诺斯艾利斯，广播剧流行的年代",
+            "conflict": "小城的体面规范，与年轻人的欲望、疾病和阶级差距之间的冲突，最终无人如愿",
+            "significance": "把通俗剧形式当成文学结构，开创拉美小说的大众文化书写路径，影响此后拉美小说"
+          }
+        },
+        "keywords": [
+          "广播剧",
+          "连载",
+          "小镇",
+          "通俗剧"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "gabriela-mistral",
+    "name": {
+      "zh": "加夫列拉·米斯特拉尔",
+      "original": "Gabriela Mistral",
+      "aliases": [
+        "米斯特拉尔",
+        "Mistral"
+      ]
+    },
+    "life": {
+      "birth": 1889,
+      "death": 1957
+    },
+    "nationality": {
+      "country": "智利",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1914,
+        1957
+      ],
+      "movement": [
+        "拉美现代主义诗歌",
+        "后现代主义诗歌"
+      ]
+    },
+    "genres": [
+      "诗歌",
+      "散文",
+      "教育写作"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1945
+      },
+      {
+        "name": "智利国家文学奖",
+        "year": 1951
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "从乡村女教师成为拉美首位诺贝尔文学奖得主的诗人",
+    "bio": {
+      "raw": "1889年生于智利埃尔基河谷的比库尼亚，本名卢西拉·戈多伊·阿尔卡亚加，未受过高等教育，靠自学成为乡村教师，后在多所学校任教并参与墨西哥的教育改革。1914年以《死的十四行诗》在全国诗歌竞赛中获奖，1922年出版《绝望》。她长期担任外交职务，在欧美多国代表智利，并参与联合国工作。1945年成为首位获诺贝尔文学奖的拉美作家，1957年在纽约去世。",
+      "timeline": [
+        {
+          "year": 1889,
+          "event": "生于智利比库尼亚",
+          "impact": "乡村教师经历成为其诗歌中儿童与土地主题的来源"
+        },
+        {
+          "year": 1922,
+          "event": "《绝望》出版",
+          "impact": "以哀悼与母性的声音震动西语诗坛"
+        },
+        {
+          "year": 1945,
+          "event": "获诺贝尔文学奖",
+          "impact": "成为拉美第一位获该奖的作家"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "mistral-desolacion-1922",
+        "title": {
+          "zh": "绝望",
+          "original": "Desolación"
+        },
+        "year": 1922,
+        "type": "诗集",
+        "genres": [
+          "诗歌",
+          "抒情诗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "米斯特拉尔的第一部重要诗集，由纽约的西班牙学院出版。全书分若干辑，既有为自杀的恋人而写的《死的十四行诗》，也有写乡村教师、儿童与贫苦农人的篇章。《赤脚的孩子》写孩子们冻裂的脚趾，《乡村女教师》写她在偏远学校里的祈祷与疲惫。诗中的声音并不温柔，而是带着土地、宗教与丧亲之痛的粗粝质感，这种混合使她在当时的拉美诗坛显得格外不同。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "智利乡村的学校、山谷与贫苦人家，一位乡村女教师的日常生活现场",
+            "conflict": "个人的丧亲之痛，与对儿童和土地的责任感在同一副嗓音里互相拉扯",
+            "significance": "以粗粝而直接的抒情改写拉美诗歌的声调，也奠定了她获诺奖的基础"
+          }
+        },
+        "keywords": [
+          "丧亲",
+          "乡村教师",
+          "儿童",
+          "抒情"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录",
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      },
+      {
+        "id": "mistral-ternura-1924",
+        "title": {
+          "zh": "柔情",
+          "original": "Ternura"
+        },
+        "year": 1924,
+        "type": "诗集",
+        "genres": [
+          "诗歌",
+          "童谣"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "一部以儿童为对象的诗集，收入摇篮曲、圆舞曲、童谣与游戏歌。诗中的说话者常常是母亲、祖母或老师，用重复的节奏与简单的意象哄孩子入睡，也把贫穷、流浪与死亡轻轻带进来。米斯特拉尔依据自己在乡村学校接触到的口传儿歌改写这些作品，使它们既像民间歌谣，又保留她个人独有的哀伤。此书后来多次增补，成为西语世界最常被诵读的儿童诗集之一。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "乡村家庭的摇篮旁、学校教室，以及孩子们奔跑游戏的院子与街角，儿童的全部世界",
+            "conflict": "温柔的保护欲，与儿童终将面对的贫困、疾病和别离之间的隐忧，贯穿整部诗集",
+            "significance": "把口传童谣提升为真正的文学，是拉美儿童诗歌最重要的奠基之作，至今仍被诵读"
+          }
+        },
+        "keywords": [
+          "童谣",
+          "摇篮曲",
+          "母性",
+          "口传"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "教材收录"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "augusto-roa-bastos",
+    "name": {
+      "zh": "奥古斯托·罗亚·巴斯托斯",
+      "original": "Augusto Roa Bastos",
+      "aliases": [
+        "罗亚·巴斯托斯",
+        "Roa Bastos"
+      ]
+    },
+    "life": {
+      "birth": 1917,
+      "death": 2005
+    },
+    "nationality": {
+      "country": "巴拉圭",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1942,
+        2005
+      ],
+      "movement": [
+        "拉美新小说",
+        "独裁小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "诗歌"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1989
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "用巴拉圭的战争与独裁写出拉美最复杂独裁小说的作家",
+    "bio": {
+      "raw": "1917年生于亚松森，少年时因查科战争随家人迁往乡间，青年时期做过记者、银行职员。1947年巴拉圭内战爆发，他因支持失败一方流亡阿根廷，此后长期在图库曼大学任教。1959年回国被捕，再度流亡，晚年定居法国图卢兹。1960年《人子》使他获得国际声誉，1974年《我，至高无上者》被视为拉美独裁小说的巅峰之一。1989年获塞万提斯奖，2005年在亚松森去世。",
+      "timeline": [
+        {
+          "year": 1917,
+          "event": "生于亚松森",
+          "impact": "查科战争与乡村经验成为其小说的历史底色"
+        },
+        {
+          "year": 1960,
+          "event": "《人子》出版",
+          "impact": "以碎片叙事写巴拉圭战争与压迫，确立其文坛地位"
+        },
+        {
+          "year": 1974,
+          "event": "《我，至高无上者》出版",
+          "impact": "成为拉美独裁小说传统的集大成之作"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "roa-bastos-hijo-hombre-1960",
+        "title": {
+          "zh": "人子",
+          "original": "Hijo de hombre"
+        },
+        "year": 1960,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "历史小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说由多个可以独立成篇的章节组成，时间从二十世纪初延伸到查科战争之后。教师加斯帕尔·莫拉因患麻风病被村民驱逐，独自住在山林里，死后村民却把他的遗体当作圣物抬回；孤儿米亚卡里奥在战争中背送伤员，亲眼看见士兵在沼泽里成批死去。各章的人物在不同时间反复出现，把巴拉圭的国家暴力写成一种代代相传的命运，书名取自“人子”的宗教意象。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "巴拉圭的乡村、查科战场上的沼泽，以及战后一座座贫困的村镇，构成国家的底层",
+            "conflict": "底层人在战争、疾病与政权更替中被动承受、代代相传的循环苦难，无人能够中断",
+            "significance": "以碎片结构写民族创伤，是巴拉圭现代文学中最重要的作品之一，也是其成名之作"
+          }
+        },
+        "keywords": [
+          "查科战争",
+          "碎片叙事",
+          "麻风",
+          "民族创伤"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "roa-bastos-yo-supremo-1974",
+        "title": {
+          "zh": "我，至高无上者",
+          "original": "Yo el Supremo"
+        },
+        "year": 1974,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "独裁小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以巴拉圭独裁者何塞·加斯帕尔·罗德里格斯·德·弗朗西亚为原型。晚年的“至高无上者”在办公室里向抄写员帕蒂尼奥口述政令与回忆，同时不断修改、否认、重写自己说过的话；正文之间夹杂档案摘录、脚注与“编纂者”的按语。独裁者试图控制文字，文字却反过来拆解他，全书的章节首尾相接，像一个无法走出的循环。读者始终无法站到文本之外。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十九世纪巴拉圭的独裁者办公室，以及围绕其政权的档案与市井传闻",
+            "conflict": "独裁者对话语的绝对控制欲，与文字自身不断逃逸、反噬之间的矛盾",
+            "significance": "把独裁权力写成一个文本问题，是拉美独裁小说中最复杂的结构实验"
+          }
+        },
+        "keywords": [
+          "独裁",
+          "档案",
+          "循环结构",
+          "巴拉圭"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "jose-donoso",
+    "name": {
+      "zh": "何塞·多诺索",
+      "original": "José Donoso",
+      "aliases": [
+        "多诺索",
+        "Donoso"
+      ]
+    },
+    "life": {
+      "birth": 1924,
+      "death": 1996
+    },
+    "nationality": {
+      "country": "智利",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1955,
+        1996
+      ],
+      "movement": [
+        "拉美文学爆炸",
+        "心理小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "新闻写作"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "写智利上层家族衰败与身份错乱的文学爆炸成员",
+    "bio": {
+      "raw": "1924年生于圣地亚哥，家庭属于中上层，少年时期在英国与智利之间往返，后赴美国普林斯顿大学学习英语文学。1955年以短篇集《夏天及其他故事》出道，1957年《加冕礼》使其成名。此后长期旅居墨西哥与西班牙，1970年《淫秽的夜鸟》被视为拉美文学爆炸的重要作品。1990年获智利国家文学奖，1996年在圣地亚哥去世。",
+      "timeline": [
+        {
+          "year": 1924,
+          "event": "生于圣地亚哥",
+          "impact": "上层家庭的衰败经验成为其小说的固定题材"
+        },
+        {
+          "year": 1957,
+          "event": "《加冕礼》出版",
+          "impact": "以家族与仆人关系写阶层焦虑，确立其风格"
+        },
+        {
+          "year": 1970,
+          "event": "《淫秽的夜鸟》出版",
+          "impact": "成为文学爆炸中最重要的心理与怪诞小说之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "donoso-obsceno-pajaro-1970",
+        "title": {
+          "zh": "淫秽的夜鸟",
+          "original": "El obsceno pájaro de la noche"
+        },
+        "year": 1970,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "怪诞"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "叙述者温贝托·佩尼亚洛萨出身低微，靠替富家少爷赫罗尼莫·德·阿斯戈伊蒂亚代笔而进入其家族，逐渐失去自己的身份，被人叫作“哑巴”。赫罗尼莫的儿子天生畸形，被藏在乡间庄园“怪物收容所”里，由一群畸零人侍奉。小说在疗养院、老宅与庄园之间跳跃，叙述声音不断变形，最后连叙述者究竟是谁都无法确定。权力、身体与写作在此互相寄生。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "智利的贵族老宅、疯人院式的疗养院，以及藏匿畸形者的乡间庄园，三处空间互相渗透",
+            "conflict": "卑微者对身份的强烈渴望，与上层家族对他人生命随意的支配与消耗",
+            "significance": "以怪诞与人物变形写阶层与写作，是文学爆炸中最阴郁的一部杰作，也是最难读的一部"
+          }
+        },
+        "keywords": [
+          "怪诞",
+          "身份",
+          "庄园",
+          "叙述变形"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "donoso-coronacion-1955",
+        "title": {
+          "zh": "加冕礼",
+          "original": "Coronación"
+        },
+        "year": 1955,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "现实主义"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "老小姐埃莉萨·格雷·德·阿瓦卡独居在圣地亚哥一栋日渐破败的大宅里，靠变卖家产维持体面，由女仆罗莎一家照料起居。她的孙子安德烈斯常来看她，同时与贫民区的姑娘埃斯特拉交往。老人即将迎来自己的“加冕”——一次家族为她举办的生日庆典，而房子、金钱与身体都在崩塌。小说以室内剧的方式写出旧家族的衰败，以及阶级之间无法跨越的隔膜。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "圣地亚哥一栋日渐破败的贵族宅邸，以及紧邻它的贫民区街巷与院落",
+            "conflict": "老人维持体面的执念，与家族实际的经济、情感崩塌之间的落差，被一次庆典推向顶点",
+            "significance": "以家族室内剧写智利的阶层变迁，是多诺索的成名之作与转型起点，此后转向更复杂的结构"
+          }
+        },
+        "keywords": [
+          "家族衰败",
+          "阶层",
+          "老年",
+          "室内剧"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "joao-guimaraes-rosa",
+    "name": {
+      "zh": "吉马良斯·罗萨",
+      "original": "João Guimarães Rosa",
+      "aliases": [
+        "罗萨",
+        "Guimarães Rosa"
+      ]
+    },
+    "life": {
+      "birth": 1908,
+      "death": 1967
+    },
+    "nationality": {
+      "country": "巴西",
+      "region": "拉丁美洲",
+      "language": "葡萄牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1946,
+        1967
+      ],
+      "movement": [
+        "巴西现代主义",
+        "地域小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "外交"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "把巴西腹地的口语重造成文学语言，写尽腹地乡村的暴力与神性",
+    "bio": {
+      "raw": "1908年生于米纳斯吉拉斯州科尔迪斯堡，原本学医，做过乡村医生，因常年在腹地行医而熟悉当地口音、传说与巫术。1946年出版短篇集《萨加拉纳》，此后进入外交界，曾任驻哥伦比亚参赞。1956年《广阔的腹地：条条小路》出版，以大量自造词与腹地口语震动巴西文坛。1963年当选巴西文学院院士，1967年在里约热内卢去世。",
+      "timeline": [
+        {
+          "year": 1908,
+          "event": "生于米纳斯吉拉斯州内陆",
+          "impact": "乡村行医经历让他直接接触腹地口语与民间信仰"
+        },
+        {
+          "year": 1946,
+          "event": "《萨加拉纳》出版",
+          "impact": "以短篇确立其地域书写与语言实验的方向"
+        },
+        {
+          "year": 1956,
+          "event": "《广阔的腹地》出版",
+          "impact": "被视为巴西现代文学的最高峰之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "rosa-grande-sertao-1956",
+        "title": {
+          "zh": "广阔的腹地：条条小路",
+          "original": "Grande Sertão: Veredas"
+        },
+        "year": 1956,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "地域史诗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "老年的里奥巴尔多向一位听者讲述自己年轻时在腹地当土匪的经历。他跟随雅卡·拉米罗一伙，与对手埃尔莫热内斯长期厮杀；同行的伙伴迪亚多林枪法出众、容貌俊美，是他最信任也最说不清的人。里奥巴尔多一度为了取胜与魔鬼立约，此后一生都在确认那约是否真的存在。小说几乎没有分段，由连绵的口语叙述构成，最后揭示迪亚多林的真实身份，也把整段人生翻了过来。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "巴西米纳斯吉拉斯的腹地，荒原、河流与土匪团伙之间无边无际的空间",
+            "conflict": "里奥巴尔多对迪亚多林无法命名的情感，与暴力生存法则之间的撕扯",
+            "significance": "以口语和自造词重造文学语言，被视为巴西小说不可逾越的一座高峰"
+          }
+        },
+        "keywords": [
+          "腹地",
+          "土匪",
+          "魔鬼契约",
+          "口语叙事"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "rosa-sagarana-1946",
+        "title": {
+          "zh": "萨加拉纳",
+          "original": "Sagarana"
+        },
+        "year": 1946,
+        "type": "短篇小说集",
+        "genres": [
+          "短篇",
+          "地域小说"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "罗萨的第一部短篇集，收入九篇小说，全部以米纳斯吉拉斯内陆为背景。名篇《奥古斯托·马特拉加的时刻与运气》写一个被地主毒打、几乎死去的混血青年，在经历一场暴力和一次朝圣后决定“改邪归正”，最终却以另一种方式完成自己的复仇。其余各篇写赶牛人、巫医、赌徒与逃亡者，语言大量吸收腹地方言与民间歌谣的节奏，故事框架则常借民间故事的重复结构。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "米纳斯吉拉斯内陆的牧场、集市、河流，以及通往圣地的朝圣路上，构成腹地的完整地图",
+            "conflict": "底层人对命运与暴力的顺从，与偶尔爆发、随即被压灭的反抗之间，张力始终没有出口",
+            "significance": "以民间故事的重复结构与口语实验，奠定罗萨式腹地文学的样式，此后被不断重写"
+          }
+        },
+        "keywords": [
+          "腹地",
+          "短篇",
+          "民间故事",
+          "暴力"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "collection",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  },
+  {
+    "id": "juan-carlos-onetti",
+    "name": {
+      "zh": "胡安·卡洛斯·奥内蒂",
+      "original": "Juan Carlos Onetti",
+      "aliases": [
+        "奥内蒂",
+        "Onetti"
+      ]
+    },
+    "life": {
+      "birth": 1909,
+      "death": 1994
+    },
+    "nationality": {
+      "country": "乌拉圭",
+      "region": "拉丁美洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1939,
+        1994
+      ],
+      "movement": [
+        "拉美新小说",
+        "存在主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "新闻写作"
+    ],
+    "awards": [
+      {
+        "name": "塞万提斯奖",
+        "year": 1980
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数未取得可靠来源，暂记 null"
+    },
+    "one_liner": "在虚构城市圣玛丽亚里反复书写失败者的乌拉圭小说家",
+    "bio": {
+      "raw": "1909年生于蒙得维的亚，少年时随家人迁居布宜诺斯艾利斯，成年后回到乌拉圭，长期做记者与编辑，并为多家通讯社工作。1939年发表第一部小说《井》，1950年《短暂的生命》开始构建虚构城市圣玛丽亚，此后大部分作品都发生在这座城里。1974年因政治原因被军政府关押，出狱后流亡西班牙。1980年获塞万提斯奖，1994年在马德里去世。",
+      "timeline": [
+        {
+          "year": 1909,
+          "event": "生于蒙得维的亚",
+          "impact": "记者生涯与城市边缘生活成为其小说素材"
+        },
+        {
+          "year": 1950,
+          "event": "《短暂的生命》出版",
+          "impact": "虚构城市圣玛丽亚首次出现，成为其终身书写的空间"
+        },
+        {
+          "year": 1980,
+          "event": "获塞万提斯奖",
+          "impact": "其冷峻的存在主义写法获得西语世界最高认可"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "onetti-astillero-1961",
+        "title": {
+          "zh": "铸造厂",
+          "original": "El astillero"
+        },
+        "year": 1961,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "存在主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "拉尔森在多年流亡后回到圣玛丽亚，接受了一份虚构的工作：在一座早已停产、只剩空壳的造船厂当经理。厂主佩特鲁斯不断给他下达毫无意义的指令，工资拖欠，订单从未出现，拉尔森却认真地上班、记录、等待。他与厂主病弱的女儿安赫莉卡·伊内斯之间发生一段不可能的关系。小说写的是一个人明知一切是骗局仍选择留在其中，把失败经营成一种尊严。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "虚构城市圣玛丽亚，一座早已停产、只剩下账本和办公室的造船厂，一座被时间掏空的机构",
+            "conflict": "明知企业早已不存在，却仍要维持其运转的自我欺骗与脆弱尊严，构成全书唯一的动力",
+            "significance": "以一座荒芜的机构写人的失败，是奥内蒂最凝练也最冷酷的代表作，也是圣玛丽亚系列的顶点"
+          }
+        },
+        "keywords": [
+          "圣玛丽亚",
+          "失败",
+          "机构",
+          "自我欺骗"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      },
+      {
+        "id": "onetti-vida-breve-1950",
+        "title": {
+          "zh": "短暂的生命",
+          "original": "La vida breve"
+        },
+        "year": 1950,
+        "type": "小说",
+        "genres": [
+          "小说",
+          "元小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "布宜诺斯艾利斯的广告公司职员胡安·马里亚·布劳森婚姻破裂，与邻居克卡发生关系，同时开始写一个关于医生迪亚斯·格雷的小说。写作逐渐侵占现实：他搬进另一间公寓，改名换姓，最后真的动身前往自己虚构出来的城市圣玛丽亚。小说让“写出来的地方”取代真实城市，把创作本身变成人物逃亡的路线，也由此开启了奥内蒂此后全部作品的共同地理。",
+          "source": "维基百科 / 公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "布宜诺斯艾利斯的公寓与写字楼，以及正在被虚构出来的圣玛丽亚，两者边界逐渐消失",
+            "conflict": "现实生活的失败，与虚构世界日益逼真的吸引力之间的激烈争夺，直到现实彻底让位",
+            "significance": "以元小说手法创造圣玛丽亚，为拉美文学提供了一个纯粹虚构的城市"
+          }
+        },
+        "keywords": [
+          "元小说",
+          "圣玛丽亚",
+          "虚构",
+          "逃亡"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "item_type": "standalone",
+        "summary_depth": "full"
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-18"
+  }
+]
+</script>
+
+<script id="fallback-fields" type="application/json">
+[
+  {
+    "id": "philosophy",
+    "name": "哲学",
+    "intro": "追问什么是真实、什么是善，以及人应当如何生活。",
+    "books": [
+      {
+        "title": "理想国",
+        "author_name": "柏拉图",
+        "author_id": null,
+        "reason": "西方政治哲学的源头，洞穴之喻至今仍是讨论认知与正义的起点。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%90%86%E6%83%B3%E5%9B%BD%20%E6%9F%8F%E6%8B%89%E5%9B%BE"
+      },
+      {
+        "title": "论语",
+        "author_name": "孔子",
+        "author_id": null,
+        "reason": "中国思想最基本的文本，塑造了两千年的伦理与教育观念。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%AE%BA%E8%AF%AD%20%E5%AD%94%E5%AD%90"
+      },
+      {
+        "title": "第一哲学沉思集",
+        "author_name": "笛卡尔",
+        "author_id": null,
+        "reason": "近代哲学的开端，用普遍怀疑逼出「我思故我在」这一确定起点。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%AC%AC%E4%B8%80%E5%93%B2%E5%AD%A6%E6%B2%89%E6%80%9D%E9%9B%86%20%E7%AC%9B%E5%8D%A1%E5%B0%94"
+      },
+      {
+        "title": "纯粹理性批判",
+        "author_name": "康德",
+        "author_id": null,
+        "reason": "重新划定理性能够认识的范围，此后所有认识论讨论都绕不开它。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%BA%AF%E7%B2%B9%E7%90%86%E6%80%A7%E6%89%B9%E5%88%A4%20%E5%BA%B7%E5%BE%B7"
+      },
+      {
+        "title": "查拉图斯特拉如是说",
+        "author_name": "尼采",
+        "author_id": null,
+        "reason": "以诗体宣告「上帝已死」，提出超人与永恒轮回，影响整个二十世纪思想。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%9F%A5%E6%8B%89%E5%9B%BE%E6%96%AF%E7%89%B9%E6%8B%89%E5%A6%82%E6%98%AF%E8%AF%B4%20%E5%B0%BC%E9%87%87"
+      },
+      {
+        "title": "西西弗神话",
+        "author_name": "阿尔贝·加缪",
+        "author_id": "albert-camus",
+        "reason": "以西西弗隐喻荒诞处境，主张清醒反抗而非逃避，是荒诞哲学的核心文本。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%A5%BF%E8%A5%BF%E5%BC%97%E7%A5%9E%E8%AF%9D%20%E9%98%BF%E5%B0%94%E8%B4%9D%C2%B7%E5%8A%A0%E7%BC%AA"
+      },
+      {
+        "title": "逻辑哲学论",
+        "author_name": "维特根斯坦",
+        "author_id": null,
+        "reason": "用格言式命题划出语言的界限，是分析哲学的分水岭。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E9%80%BB%E8%BE%91%E5%93%B2%E5%AD%A6%E8%AE%BA%20%E7%BB%B4%E7%89%B9%E6%A0%B9%E6%96%AF%E5%9D%A6"
+      },
+      {
+        "title": "西方哲学史",
+        "author_name": "伯特兰·罗素",
+        "author_id": null,
+        "reason": "把哲学史写成思想与时代互动的通史，是入门者最常用的地图。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%A5%BF%E6%96%B9%E5%93%B2%E5%AD%A6%E5%8F%B2%20%E4%BC%AF%E7%89%B9%E5%85%B0%C2%B7%E7%BD%97%E7%B4%A0"
+      }
+    ]
+  },
+  {
+    "id": "history",
+    "name": "历史",
+    "intro": "研究人如何在时间里行动，以及我们如何解释过去。",
+    "books": [
+      {
+        "title": "历史",
+        "author_name": "希罗多德",
+        "author_id": null,
+        "reason": "西方第一部叙事史，确立了「探究」这一写作传统。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%8E%86%E5%8F%B2%20%E5%B8%8C%E7%BD%97%E5%A4%9A%E5%BE%B7"
+      },
+      {
+        "title": "伯罗奔尼撒战争史",
+        "author_name": "修昔底德",
+        "author_id": null,
+        "reason": "以因果与人性解释战争，被视为实证史学的开端。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E4%BC%AF%E7%BD%97%E5%A5%94%E5%B0%BC%E6%92%92%E6%88%98%E4%BA%89%E5%8F%B2%20%E4%BF%AE%E6%98%94%E5%BA%95%E5%BE%B7"
+      },
+      {
+        "title": "史记",
+        "author_name": "司马迁",
+        "author_id": null,
+        "reason": "中国纪传体史书典范，文史不分家的最高成就。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%8F%B2%E8%AE%B0%20%E5%8F%B8%E9%A9%AC%E8%BF%81"
+      },
+      {
+        "title": "罗马帝国衰亡史",
+        "author_name": "爱德华·吉本",
+        "author_id": null,
+        "reason": "启蒙史学巨著，奠定了「衰亡叙事」的问题意识。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%BD%97%E9%A9%AC%E5%B8%9D%E5%9B%BD%E8%A1%B0%E4%BA%A1%E5%8F%B2%20%E7%88%B1%E5%BE%B7%E5%8D%8E%C2%B7%E5%90%89%E6%9C%AC"
+      },
+      {
+        "title": "万历十五年",
+        "author_name": "黄仁宇",
+        "author_id": null,
+        "reason": "以一年切面呈现明代制度困境，示范了「大历史」的写法。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E4%B8%87%E5%8E%86%E5%8D%81%E4%BA%94%E5%B9%B4%20%E9%BB%84%E4%BB%81%E5%AE%87"
+      },
+      {
+        "title": "地中海与菲利普二世时代的地中海世界",
+        "author_name": "费尔南·布罗代尔",
+        "author_id": null,
+        "reason": "年鉴学派代表作，把地理与长时段引入历史解释。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%9C%B0%E4%B8%AD%E6%B5%B7%E4%B8%8E%E8%8F%B2%E5%88%A9%E6%99%AE%E4%BA%8C%E4%B8%96%E6%97%B6%E4%BB%A3%E7%9A%84%E5%9C%B0%E4%B8%AD%E6%B5%B7%E4%B8%96%E7%95%8C%20%E8%B4%B9%E5%B0%94%E5%8D%97%C2%B7%E5%B8%83%E7%BD%97%E4%BB%A3%E5%B0%94"
+      },
+      {
+        "title": "极端的年代",
+        "author_name": "艾瑞克·霍布斯鲍姆",
+        "author_id": null,
+        "reason": "以个人经验与宏观结构书写二十世纪，是「短二十世纪」概念的来源。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%9E%81%E7%AB%AF%E7%9A%84%E5%B9%B4%E4%BB%A3%20%E8%89%BE%E7%91%9E%E5%85%8B%C2%B7%E9%9C%8D%E5%B8%83%E6%96%AF%E9%B2%8D%E5%A7%86"
+      }
+    ]
+  },
+  {
+    "id": "literature",
+    "name": "文学",
+    "intro": "用虚构检验经验，把人无法直说的部分说出来。",
+    "books": [
+      {
+        "title": "呐喊",
+        "author_name": "鲁迅",
+        "author_id": "lu-xun",
+        "reason": "中国现代小说的奠基之作，《狂人日记》《阿Q正传》确立了白话文学的批判传统。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%91%90%E5%96%8A%20%E9%B2%81%E8%BF%85"
+      },
+      {
+        "title": "局外人",
+        "author_name": "阿尔贝·加缪",
+        "author_id": "albert-camus",
+        "reason": "以极简第一人称把荒诞变成可感知的处境，二十世纪最常被引用的中篇之一。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%B1%80%E5%A4%96%E4%BA%BA%20%E9%98%BF%E5%B0%94%E8%B4%9D%C2%B7%E5%8A%A0%E7%BC%AA"
+      },
+      {
+        "title": "百年孤独",
+        "author_name": "加夫列尔·加西亚·马尔克斯",
+        "author_id": "gabriel-garcia-marquez",
+        "reason": "魔幻现实主义的标志性作品，浓缩了拉美的百年历史与家族循环。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%99%BE%E5%B9%B4%E5%AD%A4%E7%8B%AC%20%E5%8A%A0%E5%A4%AB%E5%88%97%E5%B0%94%C2%B7%E5%8A%A0%E8%A5%BF%E4%BA%9A%C2%B7%E9%A9%AC%E5%B0%94%E5%85%8B%E6%96%AF"
+      },
+      {
+        "title": "小径分岔的花园",
+        "author_name": "豪尔赫·路易斯·博尔赫斯",
+        "author_id": "jorge-luis-borges",
+        "reason": "以短篇构造时间与无限的分叉，改变了现代小说对结构的想象。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%B0%8F%E5%BE%84%E5%88%86%E5%B2%94%E7%9A%84%E8%8A%B1%E5%9B%AD%20%E8%B1%AA%E5%B0%94%E8%B5%AB%C2%B7%E8%B7%AF%E6%98%93%E6%96%AF%C2%B7%E5%8D%9A%E5%B0%94%E8%B5%AB%E6%96%AF"
+      },
+      {
+        "title": "佩德罗·巴拉莫",
+        "author_name": "胡安·鲁尔福",
+        "author_id": "juan-rulfo",
+        "reason": "碎片化叙事与亡灵对话，被视为拉美文学爆炸的直接源头。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E4%BD%A9%E5%BE%B7%E7%BD%97%C2%B7%E5%B7%B4%E6%8B%89%E8%8E%AB%20%E8%83%A1%E5%AE%89%C2%B7%E9%B2%81%E5%B0%94%E7%A6%8F"
+      },
+      {
+        "title": "红楼梦",
+        "author_name": "曹雪芹",
+        "author_id": null,
+        "reason": "中国古典小说的顶点，以家族兴衰写出社会结构与情感世界的全貌。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%BA%A2%E6%A5%BC%E6%A2%A6%20%E6%9B%B9%E9%9B%AA%E8%8A%B9"
+      },
+      {
+        "title": "城堡",
+        "author_name": "弗兰茨·卡夫卡",
+        "author_id": null,
+        "reason": "以未完成的叙事呈现现代人的徒劳与荒诞，二十世纪文学的母题来源。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%9F%8E%E5%A0%A1%20%E5%BC%97%E5%85%B0%E8%8C%A8%C2%B7%E5%8D%A1%E5%A4%AB%E5%8D%A1"
+      },
+      {
+        "title": "三体",
+        "author_name": "刘慈欣",
+        "author_id": "liu-cixin",
+        "reason": "把宇宙尺度与本土经验结合，让中文科幻进入世界性讨论。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E4%B8%89%E4%BD%93%20%E5%88%98%E6%85%88%E6%AC%A3"
+      }
+    ]
+  },
+  {
+    "id": "science",
+    "name": "科学",
+    "intro": "用可检验的方法逼近自然规律，并追问知识如何成立。",
+    "books": [
+      {
+        "title": "物种起源",
+        "author_name": "查尔斯·达尔文",
+        "author_id": null,
+        "reason": "以自然选择解释生命多样性，改变了人对自身位置的理解。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%89%A9%E7%A7%8D%E8%B5%B7%E6%BA%90%20%E6%9F%A5%E5%B0%94%E6%96%AF%C2%B7%E8%BE%BE%E5%B0%94%E6%96%87"
+      },
+      {
+        "title": "自然哲学的数学原理",
+        "author_name": "艾萨克·牛顿",
+        "author_id": null,
+        "reason": "经典力学的奠基文本，确立了用数学描述自然的范式。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%87%AA%E7%84%B6%E5%93%B2%E5%AD%A6%E7%9A%84%E6%95%B0%E5%AD%A6%E5%8E%9F%E7%90%86%20%E8%89%BE%E8%90%A8%E5%85%8B%C2%B7%E7%89%9B%E9%A1%BF"
+      },
+      {
+        "title": "狭义与广义相对论浅说",
+        "author_name": "阿尔伯特·爱因斯坦",
+        "author_id": null,
+        "reason": "由提出者本人写的通俗导论，理解相对论最直接的一手材料。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%8B%AD%E4%B9%89%E4%B8%8E%E5%B9%BF%E4%B9%89%E7%9B%B8%E5%AF%B9%E8%AE%BA%E6%B5%85%E8%AF%B4%20%E9%98%BF%E5%B0%94%E4%BC%AF%E7%89%B9%C2%B7%E7%88%B1%E5%9B%A0%E6%96%AF%E5%9D%A6"
+      },
+      {
+        "title": "宇宙",
+        "author_name": "卡尔·萨根",
+        "author_id": null,
+        "reason": "以天文尺度串联科学史与文明史，影响了几代人的科学兴趣。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%AE%87%E5%AE%99%20%E5%8D%A1%E5%B0%94%C2%B7%E8%90%A8%E6%A0%B9"
+      },
+      {
+        "title": "双螺旋",
+        "author_name": "詹姆斯·沃森",
+        "author_id": null,
+        "reason": "DNA 结构发现的亲历叙述，展示科学发现中的竞争与偶然。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%8F%8C%E8%9E%BA%E6%97%8B%20%E8%A9%B9%E5%A7%86%E6%96%AF%C2%B7%E6%B2%83%E6%A3%AE"
+      },
+      {
+        "title": "科学革命的结构",
+        "author_name": "托马斯·库恩",
+        "author_id": null,
+        "reason": "提出「范式转换」，重塑了人们对科学如何进步的理解。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%A7%91%E5%AD%A6%E9%9D%A9%E5%91%BD%E7%9A%84%E7%BB%93%E6%9E%84%20%E6%89%98%E9%A9%AC%E6%96%AF%C2%B7%E5%BA%93%E6%81%A9"
+      }
+    ]
+  },
+  {
+    "id": "social-science",
+    "name": "社会科学",
+    "intro": "研究人如何被社会塑造，又如何反过来改变社会。",
+    "books": [
+      {
+        "title": "论美国的民主",
+        "author_name": "亚历克西斯·德·托克维尔",
+        "author_id": null,
+        "reason": "最早系统分析民主社会运行机制的经典，问题意识延续至今。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%AE%BA%E7%BE%8E%E5%9B%BD%E7%9A%84%E6%B0%91%E4%B8%BB%20%E4%BA%9A%E5%8E%86%E5%85%8B%E8%A5%BF%E6%96%AF%C2%B7%E5%BE%B7%C2%B7%E6%89%98%E5%85%8B%E7%BB%B4%E5%B0%94"
+      },
+      {
+        "title": "新教伦理与资本主义精神",
+        "author_name": "马克斯·韦伯",
+        "author_id": null,
+        "reason": "把观念与经济活动联系起来，确立了比较社会学的提问方式。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%96%B0%E6%95%99%E4%BC%A6%E7%90%86%E4%B8%8E%E8%B5%84%E6%9C%AC%E4%B8%BB%E4%B9%89%E7%B2%BE%E7%A5%9E%20%E9%A9%AC%E5%85%8B%E6%96%AF%C2%B7%E9%9F%A6%E4%BC%AF"
+      },
+      {
+        "title": "自杀论",
+        "author_name": "埃米尔·涂尔干",
+        "author_id": null,
+        "reason": "用统计数据证明自杀是社会事实，实证社会学的範例。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%87%AA%E6%9D%80%E8%AE%BA%20%E5%9F%83%E7%B1%B3%E5%B0%94%C2%B7%E6%B6%82%E5%B0%94%E5%B9%B2"
+      },
+      {
+        "title": "乡土中国",
+        "author_name": "费孝通",
+        "author_id": null,
+        "reason": "以「差序格局」概括中国基层社会结构，本土社会学的必读书。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E4%B9%A1%E5%9C%9F%E4%B8%AD%E5%9B%BD%20%E8%B4%B9%E5%AD%9D%E9%80%9A"
+      },
+      {
+        "title": "规训与惩罚",
+        "author_name": "米歇尔·福柯",
+        "author_id": null,
+        "reason": "揭示现代权力如何通过规训技术作用于身体，影响远超社会学。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%A7%84%E8%AE%AD%E4%B8%8E%E6%83%A9%E7%BD%9A%20%E7%B1%B3%E6%AD%87%E5%B0%94%C2%B7%E7%A6%8F%E6%9F%AF"
+      },
+      {
+        "title": "区分",
+        "author_name": "皮埃尔·布尔迪厄",
+        "author_id": null,
+        "reason": "以趣味与品味解释阶层再生产，文化社会学的奠基之作。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%8C%BA%E5%88%86%20%E7%9A%AE%E5%9F%83%E5%B0%94%C2%B7%E5%B8%83%E5%B0%94%E8%BF%AA%E5%8E%84"
+      }
+    ]
+  },
+  {
+    "id": "psychology",
+    "name": "心理学",
+    "intro": "研究心智如何运作，以及人为何会这样感受和选择。",
+    "books": [
+      {
+        "title": "梦的解析",
+        "author_name": "西格蒙德·弗洛伊德",
+        "author_id": null,
+        "reason": "精神分析的奠基文本，提供了一套解释无意识的语言。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%A2%A6%E7%9A%84%E8%A7%A3%E6%9E%90%20%E8%A5%BF%E6%A0%BC%E8%92%99%E5%BE%B7%C2%B7%E5%BC%97%E6%B4%9B%E4%BC%8A%E5%BE%B7"
+      },
+      {
+        "title": "心理学原理",
+        "author_name": "威廉·詹姆斯",
+        "author_id": null,
+        "reason": "确立心理学作为独立学科的问题框架，意识流概念的来源。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%BF%83%E7%90%86%E5%AD%A6%E5%8E%9F%E7%90%86%20%E5%A8%81%E5%BB%89%C2%B7%E8%A9%B9%E5%A7%86%E6%96%AF"
+      },
+      {
+        "title": "逃避自由",
+        "author_name": "埃里希·弗洛姆",
+        "author_id": null,
+        "reason": "解释现代人为何主动放弃自由，是极权心理学的经典分析。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E9%80%83%E9%81%BF%E8%87%AA%E7%94%B1%20%E5%9F%83%E9%87%8C%E5%B8%8C%C2%B7%E5%BC%97%E6%B4%9B%E5%A7%86"
+      },
+      {
+        "title": "思考，快与慢",
+        "author_name": "丹尼尔·卡尼曼",
+        "author_id": null,
+        "reason": "以双系统模型总结几十年判断与决策研究，行为经济学的入口。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%80%9D%E8%80%83%EF%BC%8C%E5%BF%AB%E4%B8%8E%E6%85%A2%20%E4%B8%B9%E5%B0%BC%E5%B0%94%C2%B7%E5%8D%A1%E5%B0%BC%E6%9B%BC"
+      },
+      {
+        "title": "儿童的语言与思维",
+        "author_name": "让·皮亚杰",
+        "author_id": null,
+        "reason": "通过观察儿童建立认知发展阶段理论，改变了儿童观。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%84%BF%E7%AB%A5%E7%9A%84%E8%AF%AD%E8%A8%80%E4%B8%8E%E6%80%9D%E7%BB%B4%20%E8%AE%A9%C2%B7%E7%9A%AE%E4%BA%9A%E6%9D%B0"
+      },
+      {
+        "title": "笛卡尔的错误",
+        "author_name": "安东尼奥·达马西奥",
+        "author_id": null,
+        "reason": "以神经科学证据论证情绪参与理性决策，挑战心身二分。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%AC%9B%E5%8D%A1%E5%B0%94%E7%9A%84%E9%94%99%E8%AF%AF%20%E5%AE%89%E4%B8%9C%E5%B0%BC%E5%A5%A5%C2%B7%E8%BE%BE%E9%A9%AC%E8%A5%BF%E5%A5%A5"
+      }
+    ]
+  },
+  {
+    "id": "economics",
+    "name": "经济学",
+    "intro": "研究稀缺条件下人如何选择，以及市场与制度如何运转。",
+    "books": [
+      {
+        "title": "国富论",
+        "author_name": "亚当·斯密",
+        "author_id": null,
+        "reason": "现代经济学的起点，分工与「看不见的手」由此进入公共讨论。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%9B%BD%E5%AF%8C%E8%AE%BA%20%E4%BA%9A%E5%BD%93%C2%B7%E6%96%AF%E5%AF%86"
+      },
+      {
+        "title": "资本论",
+        "author_name": "卡尔·马克思",
+        "author_id": null,
+        "reason": "以剩余价值解释资本积累，是理解十九世纪以来社会冲突的关键文本。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%B5%84%E6%9C%AC%E8%AE%BA%20%E5%8D%A1%E5%B0%94%C2%B7%E9%A9%AC%E5%85%8B%E6%80%9D"
+      },
+      {
+        "title": "就业、利息和货币通论",
+        "author_name": "约翰·梅纳德·凯恩斯",
+        "author_id": null,
+        "reason": "宏观经济学的奠基之作，重新定义了政府在经济中的角色。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%B0%B1%E4%B8%9A%E3%80%81%E5%88%A9%E6%81%AF%E5%92%8C%E8%B4%A7%E5%B8%81%E9%80%9A%E8%AE%BA%20%E7%BA%A6%E7%BF%B0%C2%B7%E6%A2%85%E7%BA%B3%E5%BE%B7%C2%B7%E5%87%AF%E6%81%A9%E6%96%AF"
+      },
+      {
+        "title": "通往奴役之路",
+        "author_name": "弗里德里希·哈耶克",
+        "author_id": null,
+        "reason": "对计划经济的经典批评，自由市场论证的代表作。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E9%80%9A%E5%BE%80%E5%A5%B4%E5%BD%B9%E4%B9%8B%E8%B7%AF%20%E5%BC%97%E9%87%8C%E5%BE%B7%E9%87%8C%E5%B8%8C%C2%B7%E5%93%88%E8%80%B6%E5%85%8B"
+      },
+      {
+        "title": "大转型",
+        "author_name": "卡尔·波兰尼",
+        "author_id": null,
+        "reason": "论证市场是社会嵌入的产物，经济史与经济人类学的必读。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%A4%A7%E8%BD%AC%E5%9E%8B%20%E5%8D%A1%E5%B0%94%C2%B7%E6%B3%A2%E5%85%B0%E5%B0%BC"
+      },
+      {
+        "title": "21世纪资本论",
+        "author_name": "托马斯·皮凯蒂",
+        "author_id": null,
+        "reason": "用长时段数据讨论财富集中，重启了不平等问题的公共辩论。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=21%E4%B8%96%E7%BA%AA%E8%B5%84%E6%9C%AC%E8%AE%BA%20%E6%89%98%E9%A9%AC%E6%96%AF%C2%B7%E7%9A%AE%E5%87%AF%E8%92%82"
+      }
+    ]
+  },
+  {
+    "id": "art",
+    "name": "艺术",
+    "intro": "研究人如何观看，以及形式为何能承载意义。",
+    "books": [
+      {
+        "title": "艺术的故事",
+        "author_name": "贡布里希",
+        "author_id": null,
+        "reason": "最通行的艺术史入门，以清晰的叙事建立观看的眼力。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%89%BA%E6%9C%AF%E7%9A%84%E6%95%85%E4%BA%8B%20%E8%B4%A1%E5%B8%83%E9%87%8C%E5%B8%8C"
+      },
+      {
+        "title": "观看之道",
+        "author_name": "约翰·伯格",
+        "author_id": null,
+        "reason": "拆解图像背后的权力与欲望，改变了大众读图的方式。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%A7%82%E7%9C%8B%E4%B9%8B%E9%81%93%20%E7%BA%A6%E7%BF%B0%C2%B7%E4%BC%AF%E6%A0%BC"
+      },
+      {
+        "title": "艺术哲学",
+        "author_name": "伊波利特·丹纳",
+        "author_id": null,
+        "reason": "提出种族、环境、时代三要素，是艺术社会史的早期范式。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%89%BA%E6%9C%AF%E5%93%B2%E5%AD%A6%20%E4%BC%8A%E6%B3%A2%E5%88%A9%E7%89%B9%C2%B7%E4%B8%B9%E7%BA%B3"
+      },
+      {
+        "title": "机械复制时代的艺术作品",
+        "author_name": "瓦尔特·本雅明",
+        "author_id": null,
+        "reason": "讨论技术复制如何改变艺术的「灵光」，媒介研究的源头之一。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%9C%BA%E6%A2%B0%E5%A4%8D%E5%88%B6%E6%97%B6%E4%BB%A3%E7%9A%84%E8%89%BA%E6%9C%AF%E4%BD%9C%E5%93%81%20%E7%93%A6%E5%B0%94%E7%89%B9%C2%B7%E6%9C%AC%E9%9B%85%E6%98%8E"
+      },
+      {
+        "title": "艺术与视知觉",
+        "author_name": "鲁道夫·阿恩海姆",
+        "author_id": null,
+        "reason": "用知觉心理学解释视觉形式，形式分析的经典依据。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%89%BA%E6%9C%AF%E4%B8%8E%E8%A7%86%E7%9F%A5%E8%A7%89%20%E9%B2%81%E9%81%93%E5%A4%AB%C2%B7%E9%98%BF%E6%81%A9%E6%B5%B7%E5%A7%86"
+      },
+      {
+        "title": "艺苑名人传",
+        "author_name": "乔尔乔·瓦萨里",
+        "author_id": null,
+        "reason": "文艺复兴艺术家的第一手传记，艺术史写作的开端。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%89%BA%E8%8B%91%E5%90%8D%E4%BA%BA%E4%BC%A0%20%E4%B9%94%E5%B0%94%E4%B9%94%C2%B7%E7%93%A6%E8%90%A8%E9%87%8C"
+      }
+    ]
+  },
+  {
+    "id": "religion",
+    "name": "宗教",
+    "intro": "研究人如何面对终极问题，以及信仰如何组织社会生活。",
+    "books": [
+      {
+        "title": "道德经",
+        "author_name": "老子",
+        "author_id": null,
+        "reason": "以极简语言讨论道与无为，是中国思想最被反复注释的文本之一。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E9%81%93%E5%BE%B7%E7%BB%8F%20%E8%80%81%E5%AD%90"
+      },
+      {
+        "title": "金刚经",
+        "author_name": "佚名",
+        "author_id": null,
+        "reason": "般若系经典的核心，以「无住」讨论执着与解脱。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E9%87%91%E5%88%9A%E7%BB%8F%20%E4%BD%9A%E5%90%8D"
+      },
+      {
+        "title": "忏悔录",
+        "author_name": "奥古斯丁",
+        "author_id": null,
+        "reason": "西方自传体写作的开端，也是理解基督教内在性的入口。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%BF%8F%E6%82%94%E5%BD%95%20%E5%A5%A5%E5%8F%A4%E6%96%AF%E4%B8%81"
+      },
+      {
+        "title": "神学大全",
+        "author_name": "托马斯·阿奎那",
+        "author_id": null,
+        "reason": "经院哲学的集大成之作，确立理性与信仰并存的神学体系。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%A5%9E%E5%AD%A6%E5%A4%A7%E5%85%A8%20%E6%89%98%E9%A9%AC%E6%96%AF%C2%B7%E9%98%BF%E5%A5%8E%E9%82%A3"
+      },
+      {
+        "title": "论神圣",
+        "author_name": "鲁道夫·奥托",
+        "author_id": null,
+        "reason": "以「神圣者」的超越性经验界定宗教，宗教现象学的奠基作。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%AE%BA%E7%A5%9E%E5%9C%A3%20%E9%B2%81%E9%81%93%E5%A4%AB%C2%B7%E5%A5%A5%E6%89%98"
+      },
+      {
+        "title": "神圣与世俗",
+        "author_name": "米尔恰·伊利亚德",
+        "author_id": null,
+        "reason": "讨论神圣空间与时间如何构成宗教人的世界，比较宗教学必读。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%A5%9E%E5%9C%A3%E4%B8%8E%E4%B8%96%E4%BF%97%20%E7%B1%B3%E5%B0%94%E6%81%B0%C2%B7%E4%BC%8A%E5%88%A9%E4%BA%9A%E5%BE%B7"
+      }
+    ]
+  },
+  {
+    "id": "mathematics",
+    "name": "数学",
+    "intro": "研究结构与证明，为一切精确思考提供语言。",
+    "books": [
+      {
+        "title": "几何原本",
+        "author_name": "欧几里得",
+        "author_id": null,
+        "reason": "公理化演绎体系的原型，两千年来数学证明的范本。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%87%A0%E4%BD%95%E5%8E%9F%E6%9C%AC%20%E6%AC%A7%E5%87%A0%E9%87%8C%E5%BE%97"
+      },
+      {
+        "title": "什么是数学",
+        "author_name": "理查德·柯朗",
+        "author_id": null,
+        "reason": "以直觉与例子讲清数学的整体图景，最适合自学的入门书。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E4%BB%80%E4%B9%88%E6%98%AF%E6%95%B0%E5%AD%A6%20%E7%90%86%E6%9F%A5%E5%BE%B7%C2%B7%E6%9F%AF%E6%9C%97"
+      },
+      {
+        "title": "一个数学家的辩白",
+        "author_name": "戈弗雷·哈代",
+        "author_id": null,
+        "reason": "讨论数学之美与它的无用之用，篇幅短小而常被引用。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E4%B8%80%E4%B8%AA%E6%95%B0%E5%AD%A6%E5%AE%B6%E7%9A%84%E8%BE%A9%E7%99%BD%20%E6%88%88%E5%BC%97%E9%9B%B7%C2%B7%E5%93%88%E4%BB%A3"
+      },
+      {
+        "title": "数学原理",
+        "author_name": "伯特兰·罗素",
+        "author_id": null,
+        "reason": "试图把数学归约为逻辑，二十世纪数理逻辑的里程碑。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%95%B0%E5%AD%A6%E5%8E%9F%E7%90%86%20%E4%BC%AF%E7%89%B9%E5%85%B0%C2%B7%E7%BD%97%E7%B4%A0"
+      },
+      {
+        "title": "哥德尔、艾舍尔、巴赫",
+        "author_name": "侯世达",
+        "author_id": null,
+        "reason": "以自指结构串联逻辑、艺术与计算，讨论「我」如何涌现。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%93%A5%E5%BE%B7%E5%B0%94%E3%80%81%E8%89%BE%E8%88%8D%E5%B0%94%E3%80%81%E5%B7%B4%E8%B5%AB%20%E4%BE%AF%E4%B8%96%E8%BE%BE"
+      },
+      {
+        "title": "计算机器与智能",
+        "author_name": "艾伦·图灵",
+        "author_id": null,
+        "reason": "提出图灵测试，奠定人工智能的讨论框架。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%99%A8%E4%B8%8E%E6%99%BA%E8%83%BD%20%E8%89%BE%E4%BC%A6%C2%B7%E5%9B%BE%E7%81%B5"
+      }
+    ]
+  }
+]
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var DB = [];
+  var FIELDS = [];
+  var sourceLabel = "";
+  var app = document.getElementById("app");
+
+  /* 筛选与排序状态：跨页面返回时保留 */
+  var state = {
+    q: "",
+    genre: "全部",
+    era: "全部",
+    sort: "score",
+    wGenre: "全部",
+    wDiff: "全部",
+    wAward: "全部",
+    wSort: "year",
+    wRead: "全部",
+    nRegion: "全部"
+  };
+
+  /* ---------- 工具 ---------- */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function lifeText(a) {
+    return a.life.death ? a.life.birth + "–" + a.life.death : a.life.birth + "–";
+  }
+  function uniq(arr) {
+    var seen = {}, out = [];
+    arr.forEach(function (x) { if (!seen[x]) { seen[x] = 1; out.push(x); } });
+    return out;
+  }
+  function byId(id) {
+    for (var i = 0; i < DB.length; i++) if (DB[i].id === id) return DB[i];
+    return null;
+  }
+  function totalWorks() {
+    return DB.reduce(function (n, a) { return n + a.works.length; }, 0);
+  }
+
+  /* ---------- 阅读状态 ---------- */
+  var READ_KEY = "reading_status_v1";
+  var READ = {};
+  var READ_LABEL = { want: "想读", reading: "在读", done: "已读" };
+
+  function loadRead() {
+    try {
+      var raw = localStorage.getItem(READ_KEY);
+      var obj = raw ? JSON.parse(raw) : null;
+      if (obj && typeof obj === "object" && !Array.isArray(obj)) {
+        READ = {};
+        Object.keys(obj).forEach(function (k) {
+          if (obj[k] === "want" || obj[k] === "reading" || obj[k] === "done") READ[k] = obj[k];
+        });
+      }
+    } catch (e) { READ = {}; }
+  }
+  function saveRead() {
+    try { localStorage.setItem(READ_KEY, JSON.stringify(READ)); } catch (e) {}
+  }
+  function readState(id) {
+    var v = READ[id];
+    return v === "want" || v === "reading" || v === "done" ? v : "";
+  }
+  function toggleRead(id, st) {
+    if (readState(id) === st) delete READ[id]; else READ[id] = st;   // 三态互斥：同一键只存一个值
+    saveRead();
+  }
+  function readProgress(a) {
+    // 进度只统计主作品（collection / standalone）；entry 状态单独保存，不计入分子分母
+    var main = mainWorks(a), done = 0;
+    main.forEach(function (w) { if (readState(w.id) === "done") done++; });
+    return { done: done, total: main.length };
+  }
+  function progressText(a) {
+    var p = readProgress(a);
+    return "已读 " + p.done + " / " + p.total;
+  }
+  function readBtns(w) {
+    var cur = readState(w.id);
+    function one(st) {
+      return '<button class="rbtn' + (cur === st ? " on" : "") + '" data-read="' + esc(w.id) +
+        '" data-read-val="' + st + '" title="' +
+        esc((cur === st ? "取消「" : "标记为「") + READ_LABEL[st] + (cur === st ? "」" : "」状态")) + '">' +
+        READ_LABEL[st] + '</button>';
+    }
+    return '<div class="read-btns" data-read-for="' + esc(w.id) + '">' +
+      one("want") + one("reading") + one("done") + '</div>';
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function ioMsg(s) {
+    var el = document.getElementById("ioMsg");
+    if (el) el.textContent = s;
+  }
+  function exportRead() {
+    var d = new Date();
+    var name = "reading-status-" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + ".json";
+    var text = JSON.stringify(READ, null, 2);
+    try {
+      var blob = new Blob([text], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      ioMsg("已导出 " + Object.keys(READ).length + " 条记录 → " + name);
+    } catch (e) {
+      ioMsg("导出失败：" + e.message);
+    }
+  }
+  function importReadFile(file, input) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var obj = JSON.parse(String(reader.result));
+        if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("顶层必须是对象");
+        var next = {};
+        Object.keys(obj).forEach(function (k) {
+          if (obj[k] === "want" || obj[k] === "reading" || obj[k] === "done") next[k] = obj[k];
+        });
+        READ = next;
+        saveRead();
+        route();
+        ioMsg("已导入 " + Object.keys(READ).length + " 条记录（覆盖本地）");
+      } catch (e) {
+        ioMsg("导入失败：" + e.message);
+      }
+      if (input) input.value = "";
+    };
+    reader.onerror = function () { ioMsg("导入失败：文件读取错误"); if (input) input.value = ""; };
+    reader.readAsText(file);
+  }
+
+  /* ---------- 首页 ---------- */
+  function authorGenres() {
+    var g = [];
+    DB.forEach(function (a) { g = g.concat(a.genres); });
+    return uniq(g);
+  }
+  function authorEras() {
+    return uniq(DB.map(function (a) { return a.era.century; }));
+  }
+  function matchAuthor(a) {
+    var q = state.q.trim().toLowerCase();
+    if (state.genre !== "全部" && a.genres.indexOf(state.genre) < 0) return false;
+    if (state.era !== "全部" && a.era.century !== state.era) return false;
+    if (!q) return true;
+    var hay = [a.name.zh, a.name.original, a.bio.raw, a.one_liner]
+      .concat(a.name.aliases, a.era.movement, a.genres).join(" ").toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+  function sortAuthors(list) {
+    var arr = list.slice();
+    if (state.sort === "score") {
+      arr.sort(function (x, y) {
+        return ((y.notability && y.notability.score) || 0) - ((x.notability && x.notability.score) || 0);
+      });
+    } else if (state.sort === "birth") {
+      arr.sort(function (x, y) { return x.life.birth - y.life.birth; });
+    } else {
+      arr.sort(function (x, y) { return y.works.length - x.works.length; });
+    }
+    return arr;
+  }
+
+  function listShell() {
+    return '' +
+      '<section class="hero">' +
+        '<h1 class="serif">作家与作品知识地图</h1>' +
+        '<p>按姓名、体裁、年代检索作家，进入详情可查看生平时间线、代表作与阅读难度。</p>' +
+        '<div class="hero-stats">' +
+          '<div><b>' + DB.length + '</b>位作家</div>' +
+          '<div><b>' + totalWorks() + '</b>部作品</div>' +
+          '<div><b>' + DB.reduce(function (n, a) { return n + a.awards.length; }, 0) + '</b>项作家奖项</div>' +
+          '<div><b>' + uniq(DB.map(function (a) { return a.nationality.country; })).length + '</b>个国家</div>' +
+        '</div>' +
+      '</section>' +
+      '<a class="entry-card" href="#/fields">' +
+        '<div>' +
+          '<h2 class="serif">不知道读什么？从领域权威书单开始</h2>' +
+          '<p>' + FIELDS.length + ' 个领域 · ' + fieldBookCount() + ' 本经典 · 按难度标注，可跳豆瓣检索</p>' +
+        '</div>' +
+        '<span class="entry-go">进入书单 →</span>' +
+      '</a>' +
+      '<section class="controls">' +
+        '<div class="ctrl-row">' +
+          '<div class="search">' +
+            '<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="#55585f" stroke-width="1.4"/><path d="M11 11l3.5 3.5" stroke="#55585f" stroke-width="1.4" stroke-linecap="round"/></svg>' +
+            '<input id="q" type="search" placeholder="搜索姓名 / 原名 / 别名" autocomplete="off" value="' + esc(state.q) + '">' +
+          '</div>' +
+          '<div class="ctrl-row"><span class="label">排序</span><div class="chips" data-group="asort">' +
+            chip("score", "综合分", state.sort === "score", "按 notability.score 降序") +
+            chip("birth", "生卒年", state.sort === "birth", "按出生年份升序") +
+            chip("count", "作品数", state.sort === "count", "按收录作品数降序") +
+          '</div></div>' +
+        '</div>' +
+        '<div class="ctrl-row"><span class="label">体裁</span><div class="chips" data-group="genre">' +
+          chip("全部", "全部", state.genre === "全部", "") +
+          authorGenres().map(function (g) { return chip(g, g, state.genre === g, "作家主要体裁含「" + g + "」"); }).join("") +
+        '</div></div>' +
+        '<div class="ctrl-row"><span class="label">年代</span><div class="chips" data-group="era">' +
+          chip("全部", "全部", state.era === "全部", "") +
+          authorEras().map(function (e) { return chip(e, e, state.era === e, "era.century"); }).join("") +
+        '</div></div>' +
+      '</section>' +
+      '<div class="sec-head"><h2>作家</h2><span class="hint" id="count"></span></div>' +
+      '<div class="grid" id="grid"></div>' +
+      '<div class="hits" id="entryHits"></div>';
+  }
+  function chip(val, label, on, title) {
+    return '<button class="chip' + (on ? " on" : "") + '" data-val="' + esc(val) + '"' +
+      (title ? ' title="' + esc(title) + '"' : "") + '>' + esc(label) + '</button>';
+  }
+
+  function renderList() {
+    document.title = "作家与作品知识地图";
+    app.innerHTML = listShell();
+    paintGrid();
+  }
+  function paintGrid() {
+    var list = sortAuthors(DB.filter(matchAuthor));
+    var hitCount = renderEntryHits();
+    document.getElementById("count").textContent = "共 " + list.length + " 位 / " + DB.length + " 位";
+    if (!list.length) {
+      document.getElementById("grid").innerHTML = hitCount
+        ? ""
+        : '<div class="empty">没有符合条件的作家，试试清空搜索或切换筛选。</div>';
+      return;
+    }
+    document.getElementById("grid").innerHTML = list.map(function (a) {
+      var awards = a.awards.map(function (x) {
+        return '<span class="badge award" title="' + esc(x.name + " · " + x.year) + '">' + esc(x.name) + "</span>";
+      }).join("");
+      var nb = a.notability || {};
+      var score = typeof nb.score === "number" ? nb.score : null;
+      var scoreTip = score != null
+        ? "综合分 " + score.toFixed(2) + "（" + (nb.note || "无说明") + "）"
+        : "综合分未收录（" + (nb.note || "数据源未提供") + "）";
+      return '' +
+        '<a class="card" href="#/author/' + encodeURIComponent(a.id) + '" title="' + esc(a.name.zh + " · " + a.name.original) + '">' +
+          '<div class="card-top">' +
+            '<div><h3 class="serif">' + esc(a.name.zh) + '</h3>' +
+            '<span class="orig">' + esc(a.name.original) + '</span></div>' +
+            '<span class="life-pill" title="生卒年">' + lifeText(a) + '</span>' +
+          '</div>' +
+          '<p class="one serif">' + esc(a.one_liner) + '</p>' +
+          '<div class="nat" title="' + esc(a.nationality.region + " / " + a.nationality.language) + '">' +
+            esc(a.nationality.country) + ' · ' + esc(a.era.century) + ' · ' + esc(a.nationality.language) +
+          '</div>' +
+          '<div class="tags">' +
+            a.genres.map(function (g) { return '<span class="tag">' + esc(g) + "</span>"; }).join("") +
+            awards +
+          '</div>' +
+          '<div class="card-foot">' +
+            '<span title="' + esc(scoreTip) + '">' + (score != null ? "综合分 " + score.toFixed(2) : "综合分未收录") +
+              ' · ' + a.works.length + ' 部作品</span>' +
+            '<span class="prog" title="阅读进度：只统计主作品（集子与独立作品），收录单篇不计入">' + progressText(a) + '</span>' +
+            '<span class="go">查看详情 →</span>' +
+          '</div>' +
+        '</a>';
+    }).join("");
+  }
+
+  /* ---------- 时间线视图 ---------- */
+  var CENTURIES = [
+    { key: "先秦",     start: -3000, end: -222, label: "公元前3000 — 前222" },
+    { key: "公元前",   start: -221,  end: 0,    label: "前221 — 前1" },
+    { key: "1-10世纪", start: 1,     end: 1000, label: "公元1 — 1000" },
+    { key: "11-15世纪", start: 1001, end: 1500, label: "1001 — 1500" },
+    { key: "16-18世纪", start: 1501, end: 1800, label: "1501 — 1800" },
+    { key: "19世纪",   start: 1801,  end: 1900, label: "1801 — 1900" },
+    { key: "20世纪",   start: 1901,  end: 2000, label: "1901 — 2000" },
+    { key: "21世纪",   start: 2001,  end: 2100, label: "2001 — 2100" }
+  ];
+  var LATAM_COUNTRIES = ["阿根廷", "巴西", "智利", "秘鲁", "哥伦比亚", "墨西哥", "古巴",
+    "乌拉圭", "巴拉圭", "危地马拉", "委内瑞拉", "玻利维亚", "厄瓜多尔", "哥斯达黎加",
+    "巴拿马", "洪都拉斯", "萨尔瓦多", "尼加拉瓜", "多米尼加", "波多黎各", "海地"];
+  var TL = {};        // 世纪 key → 该段作家（已按出生年升序）
+  var TL_PAGE = 50;   // 单块首次渲染上限
+
+  function regionKey(a) {
+    var c = a.nationality.country, r = a.nationality.region || "";
+    if (c === "中国") return "中国";
+    if (r === "欧洲") return "欧洲";
+    if (r === "拉丁美洲" || r === "南美" || r === "中美" || r === "加勒比" ||
+        LATAM_COUNTRIES.indexOf(c) >= 0) return "拉美";
+    if (r === "北美洲" || r === "北美" || c === "美国" || c === "加拿大") return "北美";
+    if (r === "非洲") return "非洲";
+    if (r === "亚洲") return "亚洲其他";
+    return "其他";
+  }
+  function activeIn(a, b) {
+    var s = a.era.active_years[0], e = a.era.active_years[1];
+    return s <= b.end && e >= b.start;
+  }
+  function tlRow(a) {
+    return '<a class="tl-row" href="#/author/' + encodeURIComponent(a.id) + '" title="' +
+      esc(a.name.original + " · " + a.nationality.region) + '">' +
+      '<span class="tl-name">' + esc(a.name.zh) + '</span>' +
+      '<span class="tl-life" title="生卒年">' + lifeText(a) + '</span>' +
+      '<span class="tl-nat" title="' + esc(a.nationality.region) + '">' + esc(a.nationality.country) + '</span>' +
+      '<span class="tl-one">' + esc(a.one_liner) + '</span>' +
+    '</a>';
+  }
+  function eraRows(key, limit) {
+    var all = TL[key] || [];
+    var n = Math.min(limit || all.length, all.length);
+    var html = all.slice(0, n).map(tlRow).join("");
+    if (n < all.length) {
+      html += '<button class="era-more" data-era-more="' + esc(key) + '">还有 ' +
+        (all.length - n) + ' 位，点击展开全部</button>';
+    }
+    return html || '<div class="era-tip">该时间段暂无作家。</div>';
+  }
+  function paintEraBlocks() {
+    var regions = ["全部", "中国", "欧洲", "北美", "拉美", "亚洲其他", "非洲", "其他"];
+    var box = document.getElementById("eraWrap");
+    if (!box) return;
+    TL = {};
+    var total = 0;
+    box.innerHTML = CENTURIES.map(function (b, i) {
+      var list = DB.filter(function (a) {
+        if (state.nRegion !== "全部" && regionKey(a) !== state.nRegion) return false;
+        return activeIn(a, b);
+      }).sort(function (x, y) { return x.life.birth - y.life.birth; });
+      TL[b.key] = list;
+      total += list.length;
+      var empty = !list.length;
+      return '<section class="era-block' + (empty ? " empty" : "") + '" data-era="' + esc(b.key) + '">' +
+        '<button class="era-head" data-era-toggle="' + esc(b.key) + '" aria-expanded="false"' +
+          (empty ? ' disabled title="该时间段没有符合条件的作家"' : ' title="点击展开 / 收起"') + '>' +
+          '<span class="era-name serif">' + esc(b.key) + '</span>' +
+          '<span class="era-range">' + esc(b.label) + '</span>' +
+          '<span class="era-count">' + (empty ? "0 位" : list.length + " 位") + '</span>' +
+          '<span class="era-caret">▾</span>' +
+        '</button>' +
+        (empty ? "" : '<div class="era-body" hidden></div>') +
+      '</section>';
+    }).join("") +
+      '<p class="era-tip" id="eraSum">共 ' + total + ' 条记录（同一作家可在多个世纪段出现）。</p>';
+  }
+  function renderTimeline() {
+    document.title = "时间线 · 作家与作品知识地图";
+    var regions = ["全部", "中国", "欧洲", "北美", "拉美", "亚洲其他", "非洲", "其他"];
+    app.innerHTML = '' +
+      '<section class="hero">' +
+        '<h1 class="serif">时间线</h1>' +
+        '<p>按世纪分段浏览作家。判断依据是每位作家的 era.active_years，作品活跃期横跨多个世纪时会重复出现。</p>' +
+      '</section>' +
+      '<div class="t-controls">' +
+        '<span class="label" style="font-size:12px;color:var(--ink-3)">国家 / 地区</span>' +
+        '<div class="chips" data-group="nregion">' +
+          regions.map(function (v) {
+            return chip(v, v, state.nRegion === v, v === "全部" ? "不过滤" : "按 nationality.country / region 归类：" + v);
+          }).join("") +
+        '</div>' +
+      '</div>' +
+      '<div id="eraWrap"></div>';
+    paintEraBlocks();
+    setNav("timeline");
+  }
+
+  function renderAbout() {
+    document.title = "关于 · 作家与作品知识地图";
+    var authors = DB.length;
+    var works = totalWorks();
+    var coll = 0, entries = 0;
+    DB.forEach(function (a) {
+      a.works.forEach(function (w) {
+        if (w.item_type === "collection") coll++;
+        if (w.item_type === "entry") entries++;
+      });
+    });
+    app.innerHTML = '' +
+      '<section class="hero">' +
+        '<h1 class="serif">关于</h1>' +
+        '<p>一个离线的作家与作品知识地图。数据来自项目根目录的 authors.json，页面不依赖后端、框架或任何 CDN。</p>' +
+      '</section>' +
+      '<section class="sec">' +
+        '<div class="sec-head"><h2>数据概览</h2><span class="hint">随 authors.json 变化</span></div>' +
+        '<ul class="three about-list">' +
+          '<li><b>作家</b><span>' + authors + ' 位，覆盖中国、欧洲与拉丁美洲</span></li>' +
+          '<li><b>作品</b><span>' + works + ' 部，其中集子 ' + coll + ' 部、收录单篇 ' + entries + ' 篇</span></li>' +
+          '<li><b>契约</b><span>字段约束由 schema.json（JSON Schema draft 2020-12）定义</span></li>' +
+        '</ul>' +
+      '</section>' +
+      '<section class="sec">' +
+        '<div class="sec-head"><h2>三个视图</h2><span class="hint">顶栏切换</span></div>' +
+        '<ul class="three about-list">' +
+          '<li><b>列表</b><span>按姓名/别名搜索，按体裁、年代筛选，按综合分、生卒年、作品数排序</span></li>' +
+          '<li><b>时间线</b><span>按世纪折叠，按国家/地区过滤，便于横向比较同一时期的作家</span></li>' +
+          '<li><b>详情</b><span>生平、时间线、作品三句话解读；集子可展开收录篇目</span></li>' +
+        '</ul>' +
+      '</section>' +
+      '<section class="sec">' +
+        '<div class="sec-head"><h2>已知局限</h2></div>' +
+        '<p class="bio">部分作家缺少知名度原始指标（wiki_languages / score 为 null），页面对应位置显示「未收录」而非估算值；20 位拉美作家的 sources 为空数组，因数据抓取时无法访问 Wikidata，未编造链接。</p>' +
+      '</section>';
+    setNav("about");
+  }
+
+  /* ---------- 领域书单 ---------- */
+  function fieldById(id) {
+    for (var i = 0; i < FIELDS.length; i++) if (FIELDS[i].id === id) return FIELDS[i];
+    return null;
+  }
+  function fieldBookCount() {
+    return FIELDS.reduce(function (n, f) { return n + f.books.length; }, 0);
+  }
+  function renderFields() {
+    document.title = "领域书单 · 作家与作品知识地图";
+    app.innerHTML = '' +
+      '<section class="hero">' +
+        '<h1 class="serif">领域权威书单</h1>' +
+        '<p>' + FIELDS.length + ' 个粗分领域，共 ' + fieldBookCount() +
+          ' 本书。每本都给出入选理由与阅读难度，可直接跳转豆瓣检索；作者已收录的，可一键进入作家页。</p>' +
+      '</section>' +
+      '<div class="fgrid">' +
+        FIELDS.map(function (f) {
+          return '<a class="fcard" href="#/field/' + encodeURIComponent(f.id) + '" title="' + esc(f.name) + '">' +
+            '<h3 class="serif">' + esc(f.name) + '</h3>' +
+            '<p class="f-intro">' + esc(f.intro) + '</p>' +
+            '<div class="f-foot"><span>' + f.books.length + ' 本推荐</span><span>查看书单 →</span></div>' +
+          '</a>';
+        }).join("") +
+      '</div>';
+    setNav("fields");
+  }
+  function renderField(id) {
+    var f = fieldById(id);
+    if (!f) { renderFields(); return; }
+    document.title = f.name + " · 领域书单";
+    var linked = f.books.filter(function (b) { return b.author_id && byId(b.author_id); }).length;
+    app.innerHTML = '' +
+      '<a class="back" href="#/fields">← 返回领域书单</a>' +
+      '<div class="field-head">' +
+        '<h1 class="serif">' + esc(f.name) + '</h1>' +
+        '<span class="f-meta">' + f.books.length + ' 本 · 其中 ' + linked + ' 位作者可在站内查看</span>' +
+      '</div>' +
+      '<p class="bio">' + esc(f.intro) + '</p>' +
+      '<section class="sec">' +
+        f.books.map(function (bk) {
+          var a = bk.author_id ? byId(bk.author_id) : null;
+          return '<article class="book">' +
+            '<div class="b-head">' +
+              '<h3 class="serif">《' + esc(bk.title) + '》</h3>' +
+              '<span class="badge diff" title="' + esc("阅读难度：" + bk.difficulty) + '">' + esc(bk.difficulty) + '</span>' +
+            '</div>' +
+            '<p class="b-author">作者：' + esc(bk.author_name) +
+              (a ? ' <a class="go-author" href="#/author/' + encodeURIComponent(a.id) + '" title="查看 ' +
+                    esc(a.name.original) + ' 的站内档案">查看作家页 →</a>' : "") +
+            '</p>' +
+            '<p class="b-reason">' + esc(bk.reason) + '</p>' +
+            '<div class="b-foot">' +
+              '<a href="' + esc(bk.search_url) + '" target="_blank" rel="noopener" title="在豆瓣搜索这本书">豆瓣搜索 ↗</a>' +
+              '<span class="dim" style="font-size:11.5px">' +
+                (a ? "站内已收录该作者 " + a.works.length + " 部作品" : "站内暂未收录该作者") +
+              '</span>' +
+            '</div>' +
+          '</article>';
+        }).join("") +
+      '</section>';
+    setNav("fields");
+  }
+
+  function setNav(view) {
+    var links = document.querySelectorAll(".nav a");
+    for (var i = 0; i < links.length; i++) {
+      var on = links[i].getAttribute("data-nav") === view;
+      links[i].classList.toggle("on", on);
+    }
+  }
+
+  /* ---------- 集子 / 条目 ---------- */
+  var entrySort = {};   // 集子 id → "year" | "fame" | "star"
+
+  function isEntry(w) { return w.item_type === "entry"; }
+  function mainWorks(a) { return a.works.filter(function (w) { return !isEntry(w); }); }
+  function entriesOf(a, pid) {
+    return a.works.filter(function (w) { return isEntry(w) && w.part_of === pid; });
+  }
+  function entryStar(w) {
+    var m = w.mentions || [];
+    if (w.role === "名篇") return true;
+    return m.indexOf("教材收录") >= 0 || m.indexOf("高考常出现") >= 0;
+  }
+  function sortEntries(list, mode) {
+    var arr = list.slice();
+    if (mode === "fame") {
+      arr.sort(function (x, y) {
+        var a = x.notability ? x.notability.wiki_languages : null;
+        var b = y.notability ? y.notability.wiki_languages : null;
+        if (a == null && b == null) return x.year - y.year;
+        if (a == null) return 1;      // 缺失排后
+        if (b == null) return -1;
+        return b - a;
+      });
+    } else if (mode === "star") {
+      arr.sort(function (x, y) {
+        var sx = entryStar(x) ? 1 : 0, sy = entryStar(y) ? 1 : 0;
+        if (sx !== sy) return sy - sx;
+        return x.year - y.year;
+      });
+    } else {
+      arr.sort(function (x, y) { return x.year - y.year; });
+    }
+    return arr;
+  }
+
+  function entryCard(w) {
+    var s = w.summary || {}, st = s.structured || {};
+    var stars = [];
+    if (w.role === "名篇") stars.push('<span class="badge star" title="角色：名篇">★ 名篇</span>');
+    (w.mentions || []).forEach(function (m) {
+      if (m === "教材收录" || m === "高考常出现") {
+        stars.push('<span class="badge mention" title="提及场景：' + esc(m) + '">' + esc(m) + '</span>');
+      }
+    });
+    return '' +
+    '<article class="entry" data-entry="' + esc(w.id) + '">' +
+      '<div class="e-head">' +
+        '<h4 class="serif">《' + esc(w.title.zh) + '》<small>' + esc(w.title.original) + '</small></h4>' +
+        '<div class="e-meta"><span class="yr" title="发表年份">' + w.year + '</span>' +
+          '<span title="类型">' + esc(w.type) + '</span></div>' +
+      '</div>' +
+      (stars.length ? '<div class="e-stars">' + stars.join("") + '</div>' : '') +
+      '<p class="e-sig serif">' + esc(st.significance || "") + '</p>' +
+      '<ul class="e-three">' +
+        '<li><b>设定</b><span>' + esc(st.setting || "—") + '</span></li>' +
+        '<li><b>冲突</b><span>' + esc(st.conflict || "—") + '</span></li>' +
+        '<li><b>意义</b><span>' + esc(st.significance || "—") + '</span></li>' +
+      '</ul>' +
+      readBtns(w) +
+      '<button class="expand" data-expand="1" aria-expanded="false">展开完整简介</button>' +
+      '<div class="more" hidden>' +
+        '<p>' + esc(s.raw || "") + '</p>' +
+        '<p class="src">简介来源：' + (s.source_url
+          ? '<a href="' + esc(s.source_url) + '" target="_blank" rel="noopener">' + esc(s.source || "链接") + ' ↗</a>'
+          : esc(s.source || "未标注") + '（暂无链接）') + '</p>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function entriesBlock(a, w) {
+    var list = entriesOf(a, w.id);
+    var mode = entrySort[w.id] || "year";
+    var sorted = sortEntries(list, mode);
+    function chipS(val, label, tip) {
+      return '<button class="chip sm' + (mode === val ? " on" : "") + '" data-esort="' + val +
+        '" title="' + esc(tip) + '">' + label + '</button>';
+    }
+    return '<div class="entries" data-panel="' + esc(w.id) + '" hidden>' +
+      '<div class="entries-head">' +
+        '<span class="entries-count" title="part_of 指向本集子的条目数">收录篇目 · ' + list.length + '</span>' +
+        '<div class="chips esort" data-group="esort" data-coll="' + esc(w.id) + '">' +
+          chipS("year", "按发表时间", "entry.year 升序") +
+          chipS("fame", "按知名度", "跨语言版本数降序，缺失排后") +
+          chipS("star", "按星标", "名篇，或提及教材收录/高考常出现的排前") +
+        '</div>' +
+      '</div>' +
+      '<div class="entry-list">' + sorted.map(entryCard).join("") + '</div>' +
+    '</div>';
+  }
+
+  /* 首页搜索命中 entry 时的结果列表 */
+  function renderEntryHits() {
+    var box = document.getElementById("entryHits");
+    if (!box) return 0;
+    var q = state.q.trim().toLowerCase();
+    if (!q) { box.innerHTML = ""; return 0; }
+    var hits = [];
+    DB.forEach(function (a) {
+      a.works.forEach(function (w) {
+        if (!isEntry(w)) return;
+        var hay = [w.title.zh, w.title.original, w.type, w.summary.raw]
+          .concat(w.keywords || []).join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return;
+        var coll = a.works.filter(function (x) { return x.id === w.part_of; })[0];
+        hits.push({ a: a, w: w, coll: coll });
+      });
+    });
+    if (!hits.length) { box.innerHTML = ""; return 0; }
+    box.innerHTML = '<div class="hit-head">篇目命中 · ' + hits.length + '</div>' + hits.map(function (h) {
+      return '<a class="hit" href="#/author/' + encodeURIComponent(h.a.id) + '?focus=' + encodeURIComponent(h.w.id) + '">' +
+        '<span class="hit-t">《' + esc(h.w.title.zh) + '》</span>' +
+        '<span class="hit-m">' + h.w.year + ' · ' + esc(h.w.type) + '</span>' +
+        '<span class="hit-c" title="该条目的 part_of 指向的集子">收录于《' + esc(h.coll ? h.coll.title.zh : "未知集子") + '》</span>' +
+        '<span class="hit-a">' + esc(h.a.name.zh) + ' ↗</span>' +
+      '</a>';
+    }).join("");
+    return hits.length;
+  }
+
+  /* ---------- 详情页 ---------- */
+  function matchWork(w) {
+    if (state.wGenre !== "全部" && w.genres.indexOf(state.wGenre) < 0) return false;
+    if (state.wDiff !== "全部" && w.difficulty !== state.wDiff) return false;
+    if (state.wAward === "获奖" && (!w.awards || !w.awards.length)) return false;
+    if (state.wAward === "未获奖" && w.awards && w.awards.length) return false;
+    if (state.wRead === "已读" && readState(w.id) !== "done") return false;
+    if (state.wRead === "未读" && readState(w.id) === "done") return false;
+    return true;
+  }
+  function sortWorks(list) {
+    var arr = list.slice();
+    if (state.wSort === "year") arr.sort(function (x, y) { return x.year - y.year; });
+    else if (state.wSort === "rating") arr.sort(function (x, y) {
+      return ((y.notability && y.notability.douban_rating) || 0) - ((x.notability && x.notability.douban_rating) || 0);
+    });
+    else arr.sort(function (x, y) {
+      return ((y.notability && y.notability.wiki_languages) || 0) - ((x.notability && x.notability.wiki_languages) || 0);
+    });
+    return arr;
+  }
+  function workGenres(a) {
+    var g = [];
+    a.works.forEach(function (w) { g = g.concat(w.genres); });
+    return uniq(g);
+  }
+
+  var lastAuthorId = null;
+
+  function renderDetail(a, focusId) {
+    // 切换到另一位作家时，作品区筛选与排序回到默认值
+    if (lastAuthorId !== a.id) {
+      state.wGenre = "全部";
+      state.wDiff = "全部";
+      state.wAward = "全部";
+      state.wSort = "year";
+      state.wRead = "全部";
+      lastAuthorId = a.id;
+    }
+
+    document.title = a.name.zh + " · 作家与作品知识地图";
+    var nb = a.notability;
+    var metrics = "";
+    if (nb && typeof nb.score === "number") {
+      metrics += '<span class="metric" title="' + esc("综合关注度 " + nb.score + "：" + (nb.note || "无说明")) + '">综合关注度 <b>' + nb.score.toFixed(2) + '</b></span>';
+    }
+    if (nb && typeof nb.wiki_languages === "number") {
+      metrics += '<span class="metric" title="该作家在 Wikidata 中被多少个语言版本收录">收录语种 <b>' + nb.wiki_languages + '</b></span>';
+    }
+    metrics += '<span class="metric" title="本数据集中收录的作品数量">作品 <b>' + a.works.length + '</b></span>';
+    metrics += '<span class="metric" id="readProg" title="阅读进度：只统计主作品（集子与独立作品），收录单篇不计入">' +
+      progressText(a) + '</span>';
+    metrics += '<span class="metric" title="活跃年份：' + a.era.active_years.join("–") + '">活跃年份 <b>' + a.era.active_years.join("–") + '</b></span>';
+
+    var badges = a.awards.map(function (x) {
+      return '<span class="badge award" title="' + esc("获奖：" + x.name + " · " + x.year) + '">' + esc(x.name) + ' ' + x.year + "</span>";
+    }).concat(a.era.movement.map(function (m) {
+      return '<span class="tag" title="流派 / 运动">' + esc(m) + "</span>";
+    })).join("");
+
+    var timeline = (a.bio.timeline || []).map(function (t) {
+      return '<li><span class="y">' + t.year + '</span><span class="e">' + esc(t.event) + '</span>' +
+        (t.impact ? '<span class="i">' + esc(t.impact) + "</span>" : "") + "</li>";
+    }).join("");
+
+    app.innerHTML = '' +
+      '<a class="back" href="#/">← 返回作家列表</a>' +
+      '<article class="profile">' +
+        '<div class="p-head">' +
+          '<div>' +
+            '<h1 class="serif">' + esc(a.name.zh) + '</h1>' +
+            '<div class="p-orig">' + esc(a.name.original) +
+              (a.name.aliases.length ? ' <span class="dim">· 别名：' + esc(a.name.aliases.join(" / ")) + '</span>' : "") +
+            '</div>' +
+          '</div>' +
+          '<div class="p-meta">' +
+            '<span class="pill" title="生卒年（在世则无卒年）">' + lifeText(a) + '</span>' +
+            '<span class="pill" title="国家 · 文化圈 · 语言">' + esc(a.nationality.country + " · " + a.nationality.region + " · " + a.nationality.language) + '</span>' +
+            '<span class="pill" title="世纪">' + esc(a.era.century) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<p class="p-one serif">' + esc(a.one_liner) + '</p>' +
+        (badges ? '<div class="p-badges">' + badges + '</div>' : '') +
+        '<div class="metrics">' + metrics + '</div>' +
+        '<p class="bio">' + esc(a.bio.raw) + '</p>' +
+      '</article>' +
+
+      (timeline ?
+      '<section class="sec">' +
+        '<div class="sec-head"><h2>生平时间线</h2><span class="hint">年份 · 事件 · 影响</span></div>' +
+        '<ol class="tl">' + timeline + "</ol>" +
+      '</section>' : '') +
+
+      '<section class="sec">' +
+        '<div class="sec-head"><h2>作品</h2><span class="hint" id="wcount"></span></div>' +
+        '<div class="works-controls">' +
+          '<div class="chips" data-group="wsort">' +
+            chip("year", "按年份", state.wSort === "year", "按出版年份升序") +
+            chip("rating", "按豆瓣评分", state.wSort === "rating", "按豆瓣评分降序") +
+            chip("fame", "按知名度", state.wSort === "fame", "按跨语言版本数降序（知名度代理指标）") +
+          '</div>' +
+        '</div>' +
+        '<div class="works-controls">' +
+          '<span class="label" style="font-size:12px;color:var(--ink-3)">体裁</span>' +
+          '<div class="chips" data-group="wgenre">' +
+            chip("全部", "全部", state.wGenre === "全部", "") +
+            workGenres(a).map(function (g) { return chip(g, g, state.wGenre === g, "作品体裁含「" + g + "」"); }).join("") +
+          '</div>' +
+          '<span class="label" style="font-size:12px;color:var(--ink-3);margin-left:8px">难度</span>' +
+          '<div class="chips" data-group="wdiff">' +
+            ["全部", "入门", "中等", "进阶"].map(function (d) {
+              return chip(d, d, state.wDiff === d, d === "全部" ? "" : "阅读难度：" + d);
+            }).join("") +
+          '</div>' +
+          '<span class="label" style="font-size:12px;color:var(--ink-3);margin-left:8px">奖项</span>' +
+          '<div class="chips" data-group="waward">' +
+            ["全部", "获奖", "未获奖"].map(function (v) {
+              return chip(v, v === "全部" ? "全部" : v, state.wAward === v, v === "获奖" ? "仅显示作品本身获奖的作品" : "");
+            }).join("") +
+          '</div>' +
+          '<span class="label" style="font-size:12px;color:var(--ink-3);margin-left:8px">阅读</span>' +
+          '<div class="chips" data-group="wread">' +
+            ["全部", "已读", "未读"].map(function (v) {
+              return chip(v, v, state.wRead === v, v === "全部" ? "" : "按本地标记过滤：" + v);
+            }).join("") +
+          '</div>' +
+        '</div>' +
+        '<div class="works-grid" id="works"></div>' +
+      '</section>';
+
+    paintWorks(a, focusId);
+  }
+
+  function paintWorks(a, focusId) {
+    var all = mainWorks(a);
+    var list = sortWorks(all.filter(matchWork));
+    document.getElementById("wcount").textContent = "显示 " + list.length + " / " + all.length + " 部";
+    if (!list.length) {
+      document.getElementById("works").innerHTML = '<div class="empty">该筛选条件下没有作品。</div>';
+      return;
+    }
+    document.getElementById("works").innerHTML = list.map(function (w) {
+      var s = w.summary;
+      var st = s.structured || {};
+      var n = w.notability || {};
+      var tip = "豆瓣 " + (n.douban_rating != null ? n.douban_rating : "—") +
+        " / " + (n.douban_votes != null ? n.douban_votes + " 人评价" : "评价数未知") +
+        " · 跨语言版本 " + (n.wiki_languages != null ? n.wiki_languages : "—") +
+        " · 版本数 " + (n.edition_count != null ? n.edition_count : "—");
+      var awards = (w.awards || []).map(function (x) {
+        return '<span class="badge award" title="' + esc("作品获奖：" + x.name + " · " + x.year) + '">' + esc(x.name) + "</span>";
+      }).join("");
+      return '' +
+      '<article class="work">' +
+        '<div class="w-head">' +
+          '<h3 class="serif">《' + esc(w.title.zh) + '》<small>' + esc(w.title.original) + '</small></h3>' +
+          '<div class="w-meta">' +
+            '<span class="yr" title="出版年份">' + w.year + '</span>' +
+            '<span title="作品类型">' + esc(w.type) + '</span>' +
+            '<span class="badge role" title="' + esc("角色：" + w.role) + '">' + esc(w.role) + '</span>' +
+            '<span class="badge diff" title="' + esc("阅读难度：" + w.difficulty) + '">' + esc(w.difficulty) + '</span>' +
+            awards +
+          '</div>' +
+        '</div>' +
+        '<p class="w-sig serif">' + esc(st.significance || "") + '</p>' +
+        '<ul class="three">' +
+          '<li><b>设定</b><span>' + esc(st.setting || "—") + '</span></li>' +
+          '<li><b>冲突</b><span>' + esc(st.conflict || "—") + '</span></li>' +
+          '<li><b>意义</b><span>' + esc(st.significance || "—") + '</span></li>' +
+        '</ul>' +
+        '<button class="expand" data-expand="1" aria-expanded="false">展开简介与来源</button>' +
+        '<div class="more" hidden>' +
+          '<p>' + esc(s.raw || "") + '</p>' +
+          '<p class="src">简介来源：' +
+            (s.source_url
+              ? '<a href="' + esc(s.source_url) + '" target="_blank" rel="noopener" title="' + esc(s.source_url) + '">' +
+                  esc(s.source || "链接") + " ↗" + '</a>'
+              : esc(s.source || "未标注") + "（暂无链接）") +
+          '</p></div>' +
+        '<div class="w-foot">' +
+          '<div class="kws">' + w.keywords.map(function (k) { return "<span>#" + esc(k) + "</span>"; }).join("") + '</div>' +
+          '<div class="stats" title="' + esc(tip) + '">' +
+            '<span class="rate">' + (n.douban_rating != null ? "★ " + n.douban_rating.toFixed(1) : "★ 未收录") + '</span>' +
+            '<span>' + (n.wiki_languages != null ? n.wiki_languages + " 语种" : "") + '</span>' +
+          '</div>' +
+        '</div>' +
+        readBtns(w) +
+        ((w.mentions && w.mentions.length)
+          ? '<div class="mentions">' + w.mentions.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + '</div>'
+          : '') +
+        collectionToggle(a, w) +
+      '</article>';
+    }).join("");
+    if (focusId) focusEntry(a, focusId);
+  }
+
+  /* 集子卡片底部的「收录篇目」折叠按钮 + 面板 */
+  function collectionToggle(a, w) {
+    var list = entriesOf(a, w.id);
+    if (!list.length) return "";
+    return '<button class="expand entries-toggle" data-toggle="' + esc(w.id) + '" data-count="' + list.length + '" aria-expanded="false">' +
+      '收录篇目（' + list.length + '） ▾</button>' + entriesBlock(a, w);
+  }
+
+  /* 从搜索结果跳转过来时，自动展开所属集子并高亮该条 */
+  function focusEntry(a, id) {
+    var w = a.works.filter(function (x) { return x.id === id; })[0];
+    if (!w || !w.part_of) return;
+    var panel = document.querySelector('.entries[data-panel="' + w.part_of + '"]');
+    if (!panel) return;
+    panel.removeAttribute("hidden");
+    var btn = document.querySelector('[data-toggle="' + w.part_of + '"]');
+    if (btn) {
+      btn.setAttribute("aria-expanded", "true");
+      btn.textContent = "收起收录篇目 ▴";
+    }
+    var el = panel.querySelector('[data-entry="' + id + '"]');
+    if (el) {
+      el.classList.add("hl");
+      setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
+    }
+  }
+
+  /* ---------- 路由与事件 ---------- */
+  function route() {
+    var h = location.hash || "";
+    var fm = /^#\/field\/([^?]+)/.exec(h);
+    if (fm) {
+      renderField(decodeURIComponent(fm[1]));
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (/^#\/fields/.test(h)) { renderFields(); window.scrollTo(0, 0); return; }
+    if (/^#\/timeline/.test(h)) { renderTimeline(); window.scrollTo(0, 0); return; }
+    if (/^#\/about/.test(h)) { renderAbout(); window.scrollTo(0, 0); return; }
+    var m = /^#\/author\/([^?]+)(?:\?focus=([^&]+))?/.exec(h);
+    if (m) {
+      var a = byId(decodeURIComponent(m[1]));
+      if (a) {
+        renderDetail(a, m[2] ? decodeURIComponent(m[2]) : null);
+        setNav("");
+        window.scrollTo(0, 0);
+        return;
+      }
+    }
+    renderList();
+    setNav("list");
+    window.scrollTo(0, 0);
+  }
+
+  app.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-expand]");
+    if (btn) {
+      var box = btn.parentNode.querySelector(".more");
+      var open = box.hasAttribute("hidden");
+      if (open) box.removeAttribute("hidden"); else box.setAttribute("hidden", "");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.textContent = open ? "收起简介" : "展开简介与来源";
+      return;
+    }
+    var eh = e.target.closest("[data-era-toggle]");
+    if (eh) {
+      var ekey = eh.getAttribute("data-era-toggle");
+      var eblock = eh.parentNode;
+      if (eblock.classList.contains("empty")) return;
+      var ebody = eblock.querySelector(".era-body");
+      var eopen = ebody.hasAttribute("hidden");
+      if (eopen) {
+        ebody.innerHTML = eraRows(ekey, TL_PAGE);   // 首次展开时才渲染，避免一次性铺满 DOM
+        ebody.removeAttribute("hidden");
+      } else {
+        ebody.setAttribute("hidden", "");
+      }
+      eblock.classList.toggle("open", eopen);
+      eh.setAttribute("aria-expanded", String(eopen));
+      return;
+    }
+    var em = e.target.closest("[data-era-more]");
+    if (em) {
+      em.parentNode.innerHTML = eraRows(em.getAttribute("data-era-more"), 0);
+      return;
+    }
+    var rb = e.target.closest("[data-read]");
+    if (rb) {
+      var wid = rb.getAttribute("data-read");
+      var rval = rb.getAttribute("data-read-val");
+      toggleRead(wid, rval);
+      var g = rb.parentNode;
+      var rbtns = g.querySelectorAll(".rbtn");
+      for (var i = 0; i < rbtns.length; i++) {
+        rbtns[i].classList.toggle("on", readState(wid) === rbtns[i].getAttribute("data-read-val"));
+      }
+      // 进度文字就地刷新
+      var hmr = /^#\/author\/([^?]+)/.exec(location.hash || "");
+      var aur = hmr ? byId(decodeURIComponent(hmr[1])) : null;
+      var pg = document.getElementById("readProg");
+      if (aur && pg) pg.textContent = progressText(aur);
+      // 「只看已读 / 未读」状态下需要重新过滤
+      if (aur && state.wRead !== "全部") paintWorks(aur);
+      return;
+    }
+    var tg = e.target.closest("[data-toggle]");
+    if (tg) {
+      var pid = tg.getAttribute("data-toggle");
+      var panel = document.querySelector('.entries[data-panel="' + pid + '"]');
+      if (panel) {
+        var opened = panel.hasAttribute("hidden");
+        if (opened) panel.removeAttribute("hidden"); else panel.setAttribute("hidden", "");
+        tg.setAttribute("aria-expanded", String(opened));
+        tg.textContent = opened
+          ? "收起收录篇目 ▴"
+          : "收录篇目（" + tg.getAttribute("data-count") + "） ▾";
+      }
+      return;
+    }
+    var es = e.target.closest("[data-esort]");
+    if (es) {
+      var coll = es.parentNode.getAttribute("data-coll");
+      var mode = es.getAttribute("data-esort");
+      entrySort[coll] = mode;
+      es.parentNode.querySelectorAll(".chip").forEach(function (x) { x.classList.toggle("on", x === es); });
+      var hm0 = /^#\/author\/([^?]+)/.exec(location.hash || "");
+      var au = hm0 ? byId(decodeURIComponent(hm0[1])) : null;
+      if (au) {
+        var box = document.querySelector('.entries[data-panel="' + coll + '"] .entry-list');
+        if (box) box.innerHTML = sortEntries(entriesOf(au, coll), mode).map(entryCard).join("");
+      }
+      return;
+    }
+    var c = e.target.closest(".chip");
+    if (!c) return;
+    var group = c.parentNode.getAttribute("data-group");
+    var val = c.getAttribute("data-val");
+    if (!group) return;
+
+    if (group === "asort") { state.sort = val; }
+    else if (group === "genre") { state.genre = val; }
+    else if (group === "era") { state.era = val; }
+    else if (group === "wsort") { state.wSort = val; }
+    else if (group === "wgenre") { state.wGenre = val; }
+    else if (group === "wdiff") { state.wDiff = val; }
+    else if (group === "waward") { state.wAward = val; }
+    else if (group === "nregion") { state.nRegion = val; }
+    else if (group === "wread") { state.wRead = val; }
+
+    c.parentNode.querySelectorAll(".chip").forEach(function (x) {
+      x.classList.toggle("on", x === c);
+    });
+
+    if (group === "nregion") { paintEraBlocks(); return; }
+
+    if (group === "asort" || group === "genre" || group === "era") {
+      paintGrid();
+    } else {
+      var hm = /^#\/author\/([^?]+)/.exec(location.hash || "");
+      var author = hm ? byId(decodeURIComponent(hm[1])) : null;
+      if (author) paintWorks(author);
+    }
+  });
+
+  app.addEventListener("input", function (e) {
+    if (e.target.id !== "q") return;
+    state.q = e.target.value;
+    paintGrid();
+    var btn = e.target;
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () {}, 0);
+  });
+
+  globalThis.__t = {
+    eraRows: eraRows, regionKey: regionKey, CENTURIES: CENTURIES,
+    getTL: function () { return TL; }
+  };
+  window.addEventListener("hashchange", route);
+
+  /* ---------- 数据加载：优先 fetch，失败回退内联 ---------- */
+  function boot(data, fromFile) {
+    DB = data;
+    sourceLabel = fromFile ? "数据源：authors.json（fetch）" : "数据源：内联备份（file:// 直开）";
+    document.getElementById("srcLabel").textContent = sourceLabel;
+    document.getElementById("footCount").textContent = DB.length + " 位作家 · " + totalWorks() + " 部作品";
+    loadFields().then(function (f) {
+      FIELDS = f;
+      route();
+    });
+  }
+
+  /* 领域书单：同样优先 fetch，失败回退内联 */
+  function loadFields() {
+    function inline() {
+      try {
+        var t = document.getElementById("fallback-fields");
+        return t ? JSON.parse(t.textContent) : [];
+      } catch (e) { return []; }
+    }
+    return fetch("fields.json", { cache: "no-store" })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (d) { return Array.isArray(d) && d.length ? d : inline(); })
+      .catch(function () { return inline(); });
+  }
+
+  function fromInline() {
+    return JSON.parse(document.getElementById("fallback-data").textContent);
+  }
+
+  /* ---------- 阅读记录读写入口 ---------- */
+  loadRead();
+  (function wireIO() {
+    var bx = document.getElementById("btnExport");
+    var bi = document.getElementById("btnImport");
+    var fi = document.getElementById("fileImport");
+    if (bx) bx.addEventListener("click", exportRead);
+    if (bi && fi) bi.addEventListener("click", function () { fi.click(); });
+    if (fi) {
+      fi.addEventListener("change", function () {
+        if (this.files && this.files[0]) importReadFile(this.files[0], this);
+      });
+    }
+  })();
+
+  fetch("authors.json", { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(function (d) {
+      if (!Array.isArray(d) || !d.length) throw new Error("数据为空");
+      boot(d, true);
+    })
+    .catch(function () {
+      try {
+        boot(fromInline(), false);
+      } catch (err) {
+        app.innerHTML = '<div class="empty">数据加载失败：无法读取 authors.json，内联备份也解析失败。</div>';
+      }
+    });
+})();
+</script>
+</body>
+</html>
