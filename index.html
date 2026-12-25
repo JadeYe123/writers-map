@@ -350,6 +350,20 @@
   .rbtn.on[data-read-val="want"]{background:#fdf3e6;border-color:#e9cfa8;color:#a9743a;}
   .rbtn.on[data-read-val="reading"]{background:#eef3f7;border-color:#c3d5e2;color:#42677f;}
   .rbtn.on[data-read-val="done"]{background:#eef4ec;border-color:#c9dcc4;color:#4c7a45;}
+  .sbtn{
+    border:1px dashed var(--line);background:#fbfaf8;color:var(--ink-3);
+    border-radius:20px;padding:2px 10px;font-size:11.5px;cursor:pointer;font:inherit;line-height:1.6;
+  }
+  .sbtn:hover{color:var(--ink);border-color:var(--ink-3);background:#fff;}
+  .sbtn.on{background:#f2f0fa;border-style:solid;border-color:#cfc8e4;color:#5b5185;}
+  .wc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:11.5px;}
+  .wc-lb{color:var(--ink-3);}
+  .wc{
+    font-size:11.5px;color:var(--ink-3);text-decoration:none;border-bottom:1px dashed var(--line);
+  }
+  .wc:hover{color:var(--accent);border-color:var(--accent);}
+  .wc-sep{color:var(--line);}
+  .wc-intl{opacity:.8;}
   .prog{font-size:11.5px;color:var(--ink-3);white-space:nowrap;}
   .foot-io{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .mini{
@@ -506,11 +520,33 @@
         },
         "awards": [],
         "mentions": [
-          "教材收录",
+          "中国统编教材收录",
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "camus-lapeste-1947",
@@ -553,7 +589,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "camus-myth-sisyphe-1942",
@@ -596,7 +644,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [
@@ -726,12 +786,44 @@
           }
         ],
         "mentions": [
-          "教材收录",
+          "中国统编教材收录",
           "常见书单",
           "高频提及"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "高频提及",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "unverified",
+            "year": null,
+            "note": "高频提及，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "liucixin-qiuzhuang-2004",
@@ -773,7 +865,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [
@@ -885,12 +989,44 @@
         },
         "awards": [],
         "mentions": [
-          "教材收录",
-          "高考常出现",
+          "中国统编教材收录",
+          "中国高考高频",
           "常见书单"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "中国高考高频",
+            "dimension": "education",
+            "system": "中国高考",
+            "region": "中国大陆",
+            "stage": "高中",
+            "authority": "unverified",
+            "year": null,
+            "note": "考试高频属经验统计，具体年份与地区待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "luxun-aq-1921",
@@ -930,13 +1066,45 @@
         },
         "awards": [],
         "mentions": [
-          "教材收录",
-          "高考常出现",
+          "中国统编教材收录",
+          "中国高考高频",
           "常见书单"
         ],
         "item_type": "entry",
         "part_of": "luxun-nahan-1923",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "中国高考高频",
+            "dimension": "education",
+            "system": "中国高考",
+            "region": "中国大陆",
+            "stage": "高中",
+            "authority": "unverified",
+            "year": null,
+            "note": "考试高频属经验统计，具体年份与地区待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "luxun-zhaohuaxishi-1926",
@@ -976,11 +1144,33 @@
         },
         "awards": [],
         "mentions": [
-          "教材收录",
-          "高考常出现"
+          "中国统编教材收录",
+          "中国高考高频"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "中国高考高频",
+            "dimension": "education",
+            "system": "中国高考",
+            "region": "中国大陆",
+            "stage": "高中",
+            "authority": "unverified",
+            "year": null,
+            "note": "考试高频属经验统计，具体年份与地区待核验"
+          }
+        ]
       }
     ],
     "sources": [
@@ -1102,7 +1292,29 @@
           "高频提及"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "高频提及",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "unverified",
+            "year": null,
+            "note": "高频提及，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "garcia-marquez-amor-colera-1985",
@@ -1145,7 +1357,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "garcia-marquez-coronel-1961",
@@ -1188,7 +1412,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -1300,11 +1536,33 @@
         },
         "awards": [],
         "mentions": [
-          "教材收录",
+          "中国统编教材收录",
           "常见书单"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "borges-aleph-1949",
@@ -1347,7 +1605,19 @@
           "常见书单"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -1462,7 +1732,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "cortazar-bestuario-1951",
@@ -1505,7 +1787,19 @@
           "常见书单"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -1625,7 +1919,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "vargas-llosa-casa-verde-1966",
@@ -1668,7 +1974,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -1780,11 +2098,33 @@
         },
         "awards": [],
         "mentions": [
-          "教材收录",
+          "中国统编教材收录",
           "常见书单"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "neruda-canto-general-1950",
@@ -1827,7 +2167,19 @@
           "常见书单"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -1946,7 +2298,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "paz-laberinto-1950",
@@ -1989,7 +2353,19 @@
           "常见书单"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -2100,7 +2476,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "amado-capitaes-areia-1937",
@@ -2143,7 +2531,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -2253,7 +2653,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "lispector-perto-coracao-1943",
@@ -2296,7 +2708,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -2411,7 +2835,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "carpentier-siglo-luces-1962",
@@ -2454,7 +2890,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -2569,7 +3017,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "asturias-hombres-maiz-1949",
@@ -2612,7 +3072,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -2724,11 +3196,33 @@
         },
         "awards": [],
         "mentions": [
-          "教材收录",
+          "中国统编教材收录",
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "rulfo-llano-llamas-1953",
@@ -2768,11 +3262,33 @@
         },
         "awards": [],
         "mentions": [
-          "教材收录",
+          "中国统编教材收录",
           "常见书单"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -2891,7 +3407,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "fuentes-region-transparente-1958",
@@ -2934,7 +3462,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -3050,7 +3590,29 @@
           "高频提及"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "高频提及",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "unverified",
+            "year": null,
+            "note": "高频提及，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "allende-amor-sombra-1984",
@@ -3093,7 +3655,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -3208,7 +3782,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "sabato-heroes-tumbas-1961",
@@ -3251,7 +3837,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -3361,7 +3959,29 @@
           "高频提及"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "高频提及",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "unverified",
+            "year": null,
+            "note": "高频提及，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "puig-boqitas-pintadas-1969",
@@ -3404,7 +4024,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -3520,11 +4152,33 @@
         },
         "awards": [],
         "mentions": [
-          "教材收录",
+          "中国统编教材收录",
           "常见书单"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "mistral-ternura-1924",
@@ -3564,10 +4218,22 @@
         },
         "awards": [],
         "mentions": [
-          "教材收录"
+          "中国统编教材收录"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -3682,7 +4348,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "roa-bastos-yo-supremo-1974",
@@ -3725,7 +4403,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -3835,7 +4525,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "donoso-coronacion-1955",
@@ -3878,7 +4580,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -3988,7 +4702,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "rosa-sagarana-1946",
@@ -4031,7 +4757,19 @@
           "常见书单"
         ],
         "item_type": "collection",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
@@ -4146,7 +4884,19 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       },
       {
         "id": "onetti-vida-breve-1950",
@@ -4189,11 +4939,3647 @@
           "常见书单"
         ],
         "item_type": "standalone",
-        "summary_depth": "full"
+        "summary_depth": "full",
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
       }
     ],
     "sources": [],
     "updated_at": "2026-12-18"
+  },
+  {
+    "id": "friedrich-nietzsche",
+    "name": {
+      "zh": "弗里德里希·尼采",
+      "original": "Friedrich Nietzsche",
+      "aliases": [
+        "尼采"
+      ]
+    },
+    "life": {
+      "birth": 1844,
+      "death": 1900
+    },
+    "nationality": {
+      "country": "德国",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1869,
+        1900
+      ],
+      "movement": [
+        "唯意志论",
+        "生命哲学"
+      ]
+    },
+    "genres": [
+      "哲学",
+      "散文",
+      "格言"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "宣告上帝已死、以格言体重估一切价值的德国哲学家",
+    "bio": {
+      "raw": "1844年生于普鲁士萨克森的一个牧师家庭，24岁即受聘巴塞尔大学古典语文学教授。1872年《悲剧的诞生》以酒神与日神解释希腊艺术，引发学界争议。此后健康状况恶化，1879年辞去教职，辗转意大利、瑞士之间写作。1880年代进入创作高峰，《查拉图斯特拉如是说》《善恶的彼岸》《论道德的谱系》相继完成，提出权力意志、永恒轮回与超人等概念。1889年在都灵精神崩溃，此后十一年由母亲与妹妹照料，1900年去世。其思想在20世纪被广泛误读与征用，也深刻影响了存在主义与后现代哲学。",
+      "timeline": [
+        {
+          "year": 1869,
+          "event": "任巴塞尔大学古典语文学教授",
+          "impact": "以语文学方法进入哲学，形成格言式写作风格"
+        },
+        {
+          "year": 1883,
+          "event": "《查拉图斯特拉如是说》开始出版",
+          "impact": "提出超人、永恒轮回等核心概念"
+        },
+        {
+          "year": 1889,
+          "event": "在都灵精神崩溃",
+          "impact": "创作终止，手稿由他人整理出版"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "nietzsche-zarathustra-1883",
+        "title": {
+          "zh": "查拉图斯特拉如是说",
+          "original": "Also sprach Zarathustra"
+        },
+        "year": 1883,
+        "type": "哲学散文",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "哲学",
+          "散文"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书以先知查拉图斯特拉下山布道为线索，用诗体与寓言讲述他对人类的认识：上帝已死，人必须自己为价值立法。他提出「超人」作为人应当超越自身的目标，以「永恒轮回」作为检验生命态度的思想实验，并以「末人」讽刺满足于安逸平庸的现代人。书中没有体系化的论证，而是借箴言、讽喻与反讽展开，语言高度文学化。它在德语散文中独树一帜，也被视为尼采思想最集中的文学表达，对20世纪的文学、神学与政治思想都产生了难以估量的影响。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "先知查拉图斯特拉在山上独居十年后下山，向市集人群宣讲他的教义",
+            "conflict": "人渴望意义却安于平庸，旧的宗教价值崩塌后新的价值尚未建立",
+            "significance": "以文学方式提出超人、永恒轮回与价值重估，是尼采思想最著名的入口"
+          }
+        },
+        "keywords": [
+          "超人",
+          "永恒轮回",
+          "上帝已死",
+          "箴言体"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "nietzsche-beyond-good-evil-1886",
+        "title": {
+          "zh": "善恶的彼岸",
+          "original": "Jenseits von Gut und Böse"
+        },
+        "year": 1886,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "哲学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      },
+      {
+        "id": "nietzsche-genealogy-morality-1887",
+        "title": {
+          "zh": "论道德的谱系",
+          "original": "Zur Genealogie der Moral"
+        },
+        "year": 1887,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "哲学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "ludwig-wittgenstein",
+    "name": {
+      "zh": "路德维希·维特根斯坦",
+      "original": "Ludwig Wittgenstein",
+      "aliases": [
+        "维特根斯坦"
+      ]
+    },
+    "life": {
+      "birth": 1889,
+      "death": 1951
+    },
+    "nationality": {
+      "country": "奥地利",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1911,
+        1951
+      ],
+      "movement": [
+        "分析哲学",
+        "语言哲学"
+      ]
+    },
+    "genres": [
+      "哲学",
+      "逻辑"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "把哲学问题归结为语言问题的分析哲学双峰人物",
+    "bio": {
+      "raw": "1889年生于维也纳一个富裕的工业家家庭。早年赴英国学习航空工程，因对数学基础的兴趣转向逻辑，1911年师从罗素。一战期间在军中完成《逻辑哲学论》初稿，1921年出版，认为语言与世界共享逻辑结构，凡不可言说者应保持沉默。此后他一度离开哲学去乡村教书、为姐姐设计住宅。1929年重返剑桥，思想发生转向，转向日常语言的实际用法，形成后期哲学。《哲学研究》在他去世后于1953年出版。他一生著述不多，却两次重塑了分析哲学的问题框架。",
+      "timeline": [
+        {
+          "year": 1921,
+          "event": "《逻辑哲学论》出版",
+          "impact": "以语言图像论划定可说与不可说的界限"
+        },
+        {
+          "year": 1929,
+          "event": "重返剑桥",
+          "impact": "思想转向日常语言分析"
+        },
+        {
+          "year": 1953,
+          "event": "《哲学研究》遗著出版",
+          "impact": "提出语言游戏与家族相似，影响后期分析哲学"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "wittgenstein-tractatus-1921",
+        "title": {
+          "zh": "逻辑哲学论",
+          "original": "Logisch-philosophische Abhandlung"
+        },
+        "year": 1921,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "哲学",
+          "逻辑"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书由编号排列的短命题构成，试图说明语言与世界的关系：命题是现实的图像，语言的逻辑形式与世界的事实结构相对应，因此可说的东西有明确边界。凡超出这一边界的——伦理、美学、宗教与哲学命题本身——都不能被言说，只能被显示。全书最后一句话「对于不可言说之物，必须保持沉默」成为20世纪哲学最著名的句子之一。它的极简形式与彻底结论影响了维也纳学派，也迫使后来的分析哲学重新思考语言与意义的关系。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "以逻辑分析和命题编号的方式，考察语言如何描绘世界的事实",
+            "conflict": "可被言说的逻辑事实与只能被显示的伦理、意义之间的界限",
+            "significance": "奠定语言图像论，划定哲学言说的边界，是分析哲学的分水岭"
+          }
+        },
+        "keywords": [
+          "语言图像论",
+          "可说与不可说",
+          "逻辑",
+          "分析哲学"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "wittgenstein-philosophical-investigations-1953",
+        "title": {
+          "zh": "哲学研究",
+          "original": "Philosophische Untersuchungen"
+        },
+        "year": 1953,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "哲学",
+          "语言哲学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "bertrand-russell",
+    "name": {
+      "zh": "伯特兰·罗素",
+      "original": "Bertrand Russell",
+      "aliases": [
+        "罗素"
+      ]
+    },
+    "life": {
+      "birth": 1872,
+      "death": 1970
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1900,
+        1970
+      ],
+      "movement": [
+        "分析哲学",
+        "逻辑主义"
+      ]
+    },
+    "genres": [
+      "哲学",
+      "数学",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1950
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以一己之力把哲学写成通史、把逻辑写成数学基础的英国思想家",
+    "bio": {
+      "raw": "1872年生于英国贵族家庭，在剑桥三一学院学习数学与哲学。1900年前后受皮亚诺影响转向数理逻辑，与怀特海合著《数学原理》，试图把数学还原为逻辑。他提出的罗素悖论动摇了朴素集合论，也推动了20世纪逻辑学的重建。一战期间因反战被剑桥解职并入狱。此后他转向哲学普及与社会评论，《西方哲学史》《哲学问题》拥有广泛读者。1950年获诺贝尔文学奖，晚年积极参与反核运动。他一生写作跨越数理逻辑、认识论、教育与政治评论，是少见的兼具技术深度与公共影响力的哲学家。",
+      "timeline": [
+        {
+          "year": 1910,
+          "event": "《数学原理》第一卷出版",
+          "impact": "以逻辑主义纲领重建数学基础"
+        },
+        {
+          "year": 1945,
+          "event": "《西方哲学史》出版",
+          "impact": "成为英语世界最畅销的哲学通史之一"
+        },
+        {
+          "year": 1950,
+          "event": "获诺贝尔文学奖",
+          "impact": "表彰其思想写作的公共影响"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "russell-history-western-philosophy-1945",
+        "title": {
+          "zh": "西方哲学史",
+          "original": "A History of Western Philosophy"
+        },
+        "year": 1945,
+        "type": "哲学史",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "哲学",
+          "历史"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书从古希腊自然哲学写起，经中世纪经院哲学、文艺复兴与近代唯理论、经验论，直至20世纪初的分析哲学与实用主义。罗素把每位哲学家的学说放进他所处的政治与社会处境中解释，认为哲学既是个人对世界的看法，也是时代冲突的产物。行文带有强烈的个人判断与英式讽刺，对柏拉图、亚里士多德、经院哲学与尼采都有直率的批评。它不以技术细节取胜，而以脉络清晰、可读性强著称，长期被当作进入西方哲学史的入门地图。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "从古希腊到20世纪初，按时代与政治社会背景梳理西方哲学的全过程",
+            "conflict": "哲学家的思辨体系与其所处时代的社会政治冲突相互塑造",
+            "significance": "以通史方式普及哲学，是英语世界流传最广的哲学史入门读物之一"
+          }
+        },
+        "keywords": [
+          "哲学史",
+          "通史",
+          "社会背景",
+          "英式随笔"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "russell-principia-mathematica-1910",
+        "title": {
+          "zh": "数学原理",
+          "original": "Principia Mathematica"
+        },
+        "year": 1910,
+        "type": "数学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "数学",
+          "逻辑"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      },
+      {
+        "id": "russell-problems-of-philosophy-1912",
+        "title": {
+          "zh": "哲学问题",
+          "original": "The Problems of Philosophy"
+        },
+        "year": 1912,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "哲学"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "max-weber",
+    "name": {
+      "zh": "马克斯·韦伯",
+      "original": "Max Weber",
+      "aliases": [
+        "韦伯"
+      ]
+    },
+    "life": {
+      "birth": 1864,
+      "death": 1920
+    },
+    "nationality": {
+      "country": "德国",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "19-20世纪",
+      "active_years": [
+        1888,
+        1920
+      ],
+      "movement": [
+        "古典社会学",
+        "理解社会学"
+      ]
+    },
+    "genres": [
+      "社会学",
+      "历史",
+      "政论"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "用理性化与官僚制解释现代社会的古典社会学奠基者",
+    "bio": {
+      "raw": "1864年生于德国埃尔福特一个法律与政治世家，先后在海德堡、柏林学习法律与经济史。1890年代任教于弗赖堡与海德堡，因精神疾病一度中断学术工作。1904年赴美国考察，随后发表《新教伦理与资本主义精神》，讨论宗教观念与经济活动的关系。他提出理想类型方法，分析支配的三种正当性、官僚制与理性化进程，并写下大量关于宗教、政治与方法的论文。一战中参与医院管理，战后参与魏玛宪法起草。1920年因肺炎去世，《经济与社会》未及定稿即由其遗孀整理出版。",
+      "timeline": [
+        {
+          "year": 1905,
+          "event": "《新教伦理与资本主义精神》发表",
+          "impact": "确立宗教观念与经济活动关系的经典论题"
+        },
+        {
+          "year": 1919,
+          "event": "发表《学术与政治》两篇演讲",
+          "impact": "提出价值中立与责任伦理，影响现代学术规范"
+        },
+        {
+          "year": 1920,
+          "event": "去世，《经济与社会》遗稿整理出版",
+          "impact": "奠定理解社会学与支配社会学的框架"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "weber-protestant-ethic-1905",
+        "title": {
+          "zh": "新教伦理与资本主义精神",
+          "original": "Die protestantische Ethik und der Geist des Kapitalismus"
+        },
+        "year": 1905,
+        "type": "社会学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "社会学",
+          "宗教"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "本书要回答的问题是：为什么近代资本主义首先在西方、并且在新教地区发展起来。韦伯并不认为宗教直接产生了资本主义，而是指出加尔文宗的预定论带来一种心理后果——信徒无法确知自己是否得救，只能通过对世俗职业的勤勉与禁欲来确认恩典，由此形成一种系统化的生活伦理。这种伦理与追逐利润的行为在无意中契合，推动了资本的持续积累。书末韦伯提醒，资本主义一旦确立便不再需要这种精神支撑，反而变成了「铁笼」。全书把观念、制度与经济行为放在同一框架中考察，是理解社会学最常被引用的文本。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "16至18世纪的西欧，新教各派信徒在世俗职业中寻求得救的确证",
+            "conflict": "禁欲的宗教伦理与无止境的资本积累之间意外的相互推动",
+            "significance": "提出观念如何影响经济行为的经典论证，奠定宗教社会学的基本问题"
+          }
+        },
+        "keywords": [
+          "新教伦理",
+          "理性化",
+          "资本主义",
+          "禁欲"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "weber-science-politics-1919",
+        "title": {
+          "zh": "学术与政治",
+          "original": "Wissenschaft als Beruf / Politik als Beruf"
+        },
+        "year": 1919,
+        "type": "演讲集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "社会学",
+          "政论"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "emile-durkheim",
+    "name": {
+      "zh": "埃米尔·涂尔干",
+      "original": "Émile Durkheim",
+      "aliases": [
+        "涂尔干",
+        "迪尔凯姆"
+      ]
+    },
+    "life": {
+      "birth": 1858,
+      "death": 1917
+    },
+    "nationality": {
+      "country": "法国",
+      "region": "欧洲",
+      "language": "法语"
+    },
+    "era": {
+      "century": "19-20世纪",
+      "active_years": [
+        1887,
+        1917
+      ],
+      "movement": [
+        "古典社会学",
+        "实证主义"
+      ]
+    },
+    "genres": [
+      "社会学",
+      "方法论"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "主张用社会事实解释社会的法国社会学奠基人",
+    "bio": {
+      "raw": "1858年生于法国洛林一个犹太教拉比家庭，先后就读于巴黎高等师范学校。1887年起在波尔多大学讲授教育学与社会学，是法国第一位正式开设社会学课程的学者。1893年以《社会分工论》获博士学位，1897年出版《自杀论》，以统计材料证明自杀率受社会整合与规范程度影响，确立了社会学独立于心理学的解释路径。1898年创办《社会学年鉴》，形成影响深远的学术群体。1912年《宗教生活的基本形式》以澳大利亚原住民图腾制度讨论集体表象。一战中儿子阵亡，他于1917年去世。",
+      "timeline": [
+        {
+          "year": 1893,
+          "event": "《社会分工论》出版",
+          "impact": "提出机械团结与有机团结，确立社会事实的研究对象"
+        },
+        {
+          "year": 1897,
+          "event": "《自杀论》出版",
+          "impact": "以实证方法证明社会因素对个体行为的约束"
+        },
+        {
+          "year": 1912,
+          "event": "《宗教生活的基本形式》出版",
+          "impact": "提出集体表象与神圣／凡俗的二分"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "durkheim-suicide-1897",
+        "title": {
+          "zh": "自杀论",
+          "original": "Le Suicide"
+        },
+        "year": 1897,
+        "type": "社会学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "社会学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "本书用欧洲多国的自杀统计资料，反驳自杀纯属个人心理问题的常识。涂尔干发现自杀率在一年四季、不同国家与宗教群体中呈现稳定差异，说明它受社会条件约束。他据此区分四种类型：利己型源于个人与社会联结过弱，利他型源于过度融入群体，失范型源于规范崩解，宿命型源于过度压抑。全书示范了如何用社会事实解释社会现象，把统计相关转化为社会学解释，也确立了「社会整合」与「规范」这两个此后长期使用的分析概念。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "19世纪欧洲各国，用官方统计资料比较不同群体的自杀率差异",
+            "conflict": "看似最私人的自杀行为，实则被社会整合与规范强弱系统性地塑造",
+            "significance": "以实证方法确立社会学的解释范式，是学科方法论的奠基之作"
+          }
+        },
+        "keywords": [
+          "社会事实",
+          "自杀率",
+          "失范",
+          "社会整合"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "durkheim-division-labour-1893",
+        "title": {
+          "zh": "社会分工论",
+          "original": "De la division du travail social"
+        },
+        "year": 1893,
+        "type": "社会学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "社会学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      },
+      {
+        "id": "durkheim-elementary-forms-1912",
+        "title": {
+          "zh": "宗教生活的基本形式",
+          "original": "Les Formes élémentaires de la vie religieuse"
+        },
+        "year": 1912,
+        "type": "社会学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "社会学",
+          "宗教"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "michel-foucault",
+    "name": {
+      "zh": "米歇尔·福柯",
+      "original": "Michel Foucault",
+      "aliases": [
+        "福柯"
+      ]
+    },
+    "life": {
+      "birth": 1926,
+      "death": 1984
+    },
+    "nationality": {
+      "country": "法国",
+      "region": "欧洲",
+      "language": "法语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1954,
+        1984
+      ],
+      "movement": [
+        "结构主义",
+        "后结构主义"
+      ]
+    },
+    "genres": [
+      "哲学",
+      "思想史",
+      "评论"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以知识—权力视角重写疯癫、监狱与性史的法国思想家",
+    "bio": {
+      "raw": "1926年生于法国普瓦捷，就读于巴黎高等师范学校，师从阿尔都塞等人，早年学习哲学与心理学。1961年以《疯癫史》获博士学位，随后出版《临床医学的诞生》《词与物》，以考古学方法考察不同时代知识得以成立的条件。1970年代转向系谱学，研究权力如何通过制度、话语与身体技术运作，《规训与惩罚》与《性史》第一卷是这一阶段的代表。他长期在法兰西学院讲授思想体系史，并参与监狱信息小组等公共行动。1984年因艾滋病去世，未完成的《性史》后两卷在去世前刚出版。",
+      "timeline": [
+        {
+          "year": 1961,
+          "event": "《疯癫史》出版",
+          "impact": "以知识考古学方法重写理性与非理性的分界"
+        },
+        {
+          "year": 1975,
+          "event": "《规训与惩罚》出版",
+          "impact": "提出规训社会与全景敞视的权力分析框架"
+        },
+        {
+          "year": 1976,
+          "event": "《性史》第一卷出版",
+          "impact": "把性作为权力与话语生产的对象来考察"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "foucault-discipline-punish-1975",
+        "title": {
+          "zh": "规训与惩罚",
+          "original": "Surveiller et punir"
+        },
+        "year": 1975,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "哲学",
+          "社会学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书从1757年对弑君者的公开酷刑开场，对照19世纪监狱的作息时间表，追问惩罚方式为何从展示身体痛苦转向隐秘的规训。福柯指出，监狱、学校、军营、医院共享同一套技术：时间表、等级监视、考核与档案，其目标是生产驯顺而有用的身体。他借用边沁的全景敞视监狱说明看不见的注视如何让人自我约束。书中提出「规训社会」与「生命权力」等概念，把权力理解为弥散于日常安排中的关系网络，深刻影响了社会学、犯罪学与文化研究。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "从18世纪公开酷刑到19世纪监狱、学校、军营的日常时间表与监视技术",
+            "conflict": "惩罚的人道化背后，是权力更精细地进入身体与行为的每个细节",
+            "significance": "提出规训社会与全景敞视概念，重塑了现代权力研究的提问方式"
+          }
+        },
+        "keywords": [
+          "规训",
+          "全景敞视",
+          "权力",
+          "监狱"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "foucault-history-of-sexuality-1976",
+        "title": {
+          "zh": "性史（第一卷）",
+          "original": "Histoire de la sexualité I: La Volonté de savoir"
+        },
+        "year": 1976,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "哲学",
+          "思想史"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "sigmund-freud",
+    "name": {
+      "zh": "西格蒙德·弗洛伊德",
+      "original": "Sigmund Freud",
+      "aliases": [
+        "弗洛伊德"
+      ]
+    },
+    "life": {
+      "birth": 1856,
+      "death": 1939
+    },
+    "nationality": {
+      "country": "奥地利",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "19-20世纪",
+      "active_years": [
+        1886,
+        1939
+      ],
+      "movement": [
+        "精神分析"
+      ]
+    },
+    "genres": [
+      "心理学",
+      "临床理论",
+      "文化评论"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以无意识与梦打开现代人内心结构的精神分析创始人",
+    "bio": {
+      "raw": "1856年生于摩拉维亚的弗赖堡，四岁随家迁居维也纳。在维也纳大学学医，专攻神经生理学，后转向临床神经症治疗。1885年赴巴黎师从沙可，接触催眠与癔症研究。1890年代与布罗伊尔合作，逐步发展出自由联想与释梦的方法，1900年出版《梦的解析》，提出梦是被压抑愿望的伪装满足。此后建立精神分析的组织与训练体系，并把理论扩展到文化、宗教与艺术。1938年纳粹吞并奥地利后流亡伦敦，次年去世。他的许多具体结论已被修正，但无意识、移情与童年经验等概念已进入日常语言。",
+      "timeline": [
+        {
+          "year": 1900,
+          "event": "《梦的解析》出版",
+          "impact": "确立释梦方法与无意识理论"
+        },
+        {
+          "year": 1917,
+          "event": "《精神分析引论》出版",
+          "impact": "系统整理精神分析的基本概念与临床经验"
+        },
+        {
+          "year": 1938,
+          "event": "流亡伦敦",
+          "impact": "晚年写作转向文明与攻击性的批判"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "freud-interpretation-dreams-1900",
+        "title": {
+          "zh": "梦的解析",
+          "original": "Die Traumdeutung"
+        },
+        "year": 1900,
+        "type": "心理学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "心理学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "本书主张梦并非无意义的生理噪声，而是被压抑愿望经过审查后以伪装形式得到的满足。弗洛伊德区分梦的显意与隐意，提出凝缩、移置、象征与二次修饰等运作机制，并以大量临床与自述梦境为例演示解析方法。书中还讨论梦与童年经验、神经症症状之间的关系，把梦视为通往无意识的「王道」。尽管其象征解释与普遍性主张后来受到诸多质疑，本书仍确立了无意识作为研究对象，并改变了现代文学与艺术对内心世界的描绘方式。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "19世纪末维也纳，作者以自身与病人的梦境为材料展开分析",
+            "conflict": "被压抑的愿望要寻求满足，而心理审查机制要求它伪装后才能通过",
+            "significance": "确立无意识与释梦方法，是精神分析理论的奠基文本"
+          }
+        },
+        "keywords": [
+          "无意识",
+          "梦的审查",
+          "凝缩",
+          "移置"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "freud-civilization-discontents-1930",
+        "title": {
+          "zh": "文明及其不满",
+          "original": "Das Unbehagen in der Kultur"
+        },
+        "year": 1930,
+        "type": "文化评论",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "心理学",
+          "文化评论"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "karl-marx",
+    "name": {
+      "zh": "卡尔·马克思",
+      "original": "Karl Marx",
+      "aliases": [
+        "马克思"
+      ]
+    },
+    "life": {
+      "birth": 1818,
+      "death": 1883
+    },
+    "nationality": {
+      "country": "德国",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1842,
+        1883
+      ],
+      "movement": [
+        "马克思主义",
+        "政治经济学批判"
+      ]
+    },
+    "genres": [
+      "政治经济学",
+      "哲学",
+      "政论"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以资本运动规律解剖现代社会的政治经济学批判者",
+    "bio": {
+      "raw": "1818年生于普鲁士特里尔，先后在波恩与柏林学习法律与哲学，受黑格尔哲学影响。1842年任《莱茵报》主编，因批评普鲁士 书报检查 被迫离职，次年迁居巴黎，与恩格斯结识并转向共产主义立场。1848年与恩格斯发表《共产党宣言》。此后流亡伦敦，在大英博物馆阅览室研究政治经济学，1867年出版《资本论》第一卷。他参与第一国际的组织工作，晚年健康恶化，1883年在伦敦去世。《资本论》后两卷由恩格斯整理出版。他的商品、剩余价值与阶级分析至今仍是社会科学的重要资源。",
+      "timeline": [
+        {
+          "year": 1848,
+          "event": "与恩格斯发表《共产党宣言》",
+          "impact": "确立阶级斗争与历史唯物主义的纲领表述"
+        },
+        {
+          "year": 1867,
+          "event": "《资本论》第一卷出版",
+          "impact": "以剩余价值理论解剖资本主义生产方式"
+        },
+        {
+          "year": 1883,
+          "event": "在伦敦去世",
+          "impact": "遗稿由恩格斯整理，形成《资本论》全三卷"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "marx-capital-1867",
+        "title": {
+          "zh": "资本论（第一卷）",
+          "original": "Das Kapital. Kritik der politischen Ökonomie"
+        },
+        "year": 1867,
+        "type": "政治经济学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "政治经济学",
+          "哲学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "本卷从商品与价值形式入手，说明商品交换如何掩盖了生产过程中的社会关系。马克思提出劳动力成为商品是资本主义的前提，劳动日中被支付的部分与创造的价值之间存在差额，即剩余价值，资本积累由此获得动力。他进一步分析分工、机器与大工业如何重塑劳动过程，并把资本积累的趋势与利润率下降、产业后备军等现象联系起来。全书以抽象范畴展开，却始终指向工厂立法、工时斗争等具体经验，是19世纪政治经济学批判最系统的著作。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "19世纪英国等工业化国家，工厂制度下的商品生产与雇佣劳动",
+            "conflict": "等价交换的表面平等与劳动创造价值被无偿占有的实质之间",
+            "significance": "以剩余价值理论系统批判资本主义，奠定马克思主义政治经济学基础"
+          }
+        },
+        "keywords": [
+          "剩余价值",
+          "商品拜物教",
+          "资本积累",
+          "雇佣劳动"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "marx-engels-manifesto-1848",
+        "title": {
+          "zh": "共产党宣言",
+          "original": "Manifest der Kommunistischen Partei"
+        },
+        "year": 1848,
+        "type": "政论",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "政论",
+          "哲学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "john-maynard-keynes",
+    "name": {
+      "zh": "约翰·梅纳德·凯恩斯",
+      "original": "John Maynard Keynes",
+      "aliases": [
+        "凯恩斯"
+      ]
+    },
+    "life": {
+      "birth": 1883,
+      "death": 1946
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1908,
+        1946
+      ],
+      "movement": [
+        "凯恩斯主义",
+        "宏观经济学"
+      ]
+    },
+    "genres": [
+      "经济学",
+      "政论"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "把有效需求写进国家政策的现代宏观经济学开创者",
+    "bio": {
+      "raw": "1883年生于剑桥一个经济学世家，父亲是逻辑学家与经济学家。在伊顿与剑桥国王学院学习数学与哲学，曾加入布鲁姆斯伯里团体。1913年出版《印度的通货与金融》，一战期间任职财政部。1919年作为英国代表参加巴黎和会，因反对赔款条款辞职并写成《和约的经济后果》，一举成名。此后在剑桥任教、从事投资与新闻写作。1936年出版《就业、利息和货币通论》，提出有效需求不足导致非自愿失业，主张财政政策介入。二战中参与布雷顿森林体系设计，1946年去世。",
+      "timeline": [
+        {
+          "year": 1919,
+          "event": "《和约的经济后果》出版",
+          "impact": "指出赔款条款将摧毁欧洲经济，奠定公共影响力"
+        },
+        {
+          "year": 1936,
+          "event": "《就业、利息和货币通论》出版",
+          "impact": "创立宏观经济学，改变国家干预的理论依据"
+        },
+        {
+          "year": 1944,
+          "event": "参与布雷顿森林会议",
+          "impact": "推动战后国际货币体系的建立"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "keynes-general-theory-1936",
+        "title": {
+          "zh": "就业、利息和货币通论",
+          "original": "The General Theory of Employment, Interest and Money"
+        },
+        "year": 1936,
+        "type": "经济学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "经济学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "本书针对大萧条中古典经济学的失灵而写。凯恩斯否定「供给自动创造需求」的萨伊定律，指出总需求由消费与投资构成，而边际消费倾向递减、资本边际效率波动与流动性偏好会使有效需求不足，导致非自愿失业长期存在。因此工资与价格的灵活调整未必恢复充分就业，财政支出可以填补需求缺口。书中提出乘数、流动性偏好与动物精神等概念，并把预期与不确定性引入经济分析，为战后宏观经济学与需求管理政策提供了理论框架。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "1930年代大萧条中的英国与美国，失业高企而传统理论无法解释",
+            "conflict": "市场自动恢复充分就业的信念与有效需求长期不足的现实之间",
+            "significance": "创立宏观经济学，为财政与货币干预提供理论依据"
+          }
+        },
+        "keywords": [
+          "有效需求",
+          "乘数",
+          "流动性偏好",
+          "非自愿失业"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "keynes-economic-consequences-1919",
+        "title": {
+          "zh": "和约的经济后果",
+          "original": "The Economic Consequences of the Peace"
+        },
+        "year": 1919,
+        "type": "政论",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "经济学",
+          "政论"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "charles-darwin",
+    "name": {
+      "zh": "查尔斯·达尔文",
+      "original": "Charles Darwin",
+      "aliases": [
+        "达尔文"
+      ]
+    },
+    "life": {
+      "birth": 1809,
+      "death": 1882
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1831,
+        1882
+      ],
+      "movement": [
+        "进化论"
+      ]
+    },
+    "genres": [
+      "科学",
+      "博物学"
+    ],
+    "awards": [
+      {
+        "name": "皇家学会科普利奖章",
+        "year": 1864
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "用自然选择解释物种起源、重塑生命观的英国博物学家",
+    "bio": {
+      "raw": "1809年生于英国什鲁斯伯里一个医生家庭，先后在爱丁堡学医、剑桥学神学，并结识植物学家亨斯洛。1831年以随船博物学家身份登上小猎犬号，五年间考察南美、加拉帕戈斯群岛与澳洲，采集大量标本。回国后整理资料，逐步形成物种可变与自然选择的思路，却迟迟未发表。1858年收到华莱士的论文后，两人成果于次年共同宣读。1859年《物种起源》出版，首印当日售罄，引发持续数十年的争论。此后他继续研究兰花、藤壶与人类演化，1882年葬于威斯敏斯特教堂。",
+      "timeline": [
+        {
+          "year": 1831,
+          "event": "随小猎犬号出航",
+          "impact": "五年环球考察提供进化论的经验基础"
+        },
+        {
+          "year": 1859,
+          "event": "《物种起源》出版",
+          "impact": "以自然选择解释物种演化，改变生命科学的基本框架"
+        },
+        {
+          "year": 1871,
+          "event": "《人类的由来》出版",
+          "impact": "把人类纳入同一演化谱系，引发持续争论"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "darwin-origin-of-species-1859",
+        "title": {
+          "zh": "物种起源",
+          "original": "On the Origin of Species"
+        },
+        "year": 1859,
+        "type": "科学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "科学",
+          "生物学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "本书论证物种并非分别创造、固定不变，而是在变异、遗传与生存斗争的作用下逐渐演化。达尔文以人工选择为类比，提出自然选择：个体间的微小差异影响生存与繁殖机会，有利变异在世代间累积，久而久之形成新物种。他大量引用育种、地质分布、胚胎相似与退化器官等证据，并坦率列出可能反驳自己的难点。全书语气审慎、证据密集，首次把生命多样性纳入统一的自然解释，成为现代生物学的基石，也深刻改变了人类对自身位置的理解。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "从人工育种到全球地理分布，以博物学证据考察物种的形成与变迁",
+            "conflict": "物种固定不变的旧观念与大量显示渐变与共同祖先的证据之间",
+            "significance": "以自然选择解释演化，奠定现代生物学并重塑人类的自我理解"
+          }
+        },
+        "keywords": [
+          "自然选择",
+          "变异",
+          "共同祖先",
+          "生存斗争"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "中国统编教材收录",
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "darwin-descent-of-man-1871",
+        "title": {
+          "zh": "人类的由来",
+          "original": "The Descent of Man"
+        },
+        "year": 1871,
+        "type": "科学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "科学",
+          "生物学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "albert-einstein",
+    "name": {
+      "zh": "阿尔伯特·爱因斯坦",
+      "original": "Albert Einstein",
+      "aliases": [
+        "爱因斯坦"
+      ]
+    },
+    "life": {
+      "birth": 1879,
+      "death": 1955
+    },
+    "nationality": {
+      "country": "德国",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1905,
+        1955
+      ],
+      "movement": [
+        "相对论",
+        "现代物理学"
+      ]
+    },
+    "genres": [
+      "物理学",
+      "科普",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔物理学奖",
+        "year": 1921
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以相对论重写时间与空间、改变现代物理图景的理论物理学家",
+    "bio": {
+      "raw": "1879年生于德国乌尔姆，在慕尼黑长大，后就读苏黎世联邦理工学院。1902年进入伯尔尼专利局任职，业余时间完成一系列论文。1905年接连发表关于光电效应、布朗运动与狭义相对论的文章，次年给出质能等价公式。1915年完成广义相对论，把引力解释为时空弯曲。1919年日食观测证实光线偏折，使他成为公众人物。1921年获诺贝尔物理学奖。1933年因纳粹上台移居美国，任职普林斯顿高等研究院，晚年致力于统一场论与和平运动，1955年去世。",
+      "timeline": [
+        {
+          "year": 1905,
+          "event": "发表狭义相对论等论文",
+          "impact": "重建时间与空间的概念，提出光量子假设"
+        },
+        {
+          "year": 1915,
+          "event": "完成广义相对论",
+          "impact": "把引力解释为时空几何，预言光线弯曲"
+        },
+        {
+          "year": 1933,
+          "event": "移居美国",
+          "impact": "在普林斯顿继续研究并参与公共事务"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "einstein-relativity-popular-1917",
+        "title": {
+          "zh": "狭义与广义相对论浅说",
+          "original": "Über die spezielle und die allgemeine Relativitätstheorie"
+        },
+        "year": 1917,
+        "type": "科普著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "物理学",
+          "科普"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "这是爱因斯坦为一般读者撰写的相对论导论。前半部分从 同时性 的日常疑问出发，用火车与站台的假想实验说明光速不变如何迫使时间与长度成为相对的，并推出质能关系。后半部分引入等效原理，说明加速系与引力场的局部等价，进而把引力归结为时空的弯曲，讨论水星近日点进动与光线偏折等可检验的推论。全书几乎不用高等数学，却保留了理论的推理链条，是科学家亲自普及前沿理论少见的成功范例。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "以火车、电梯等日常场景为实验台，逐步引入光速不变与等效原理",
+            "conflict": "牛顿式的绝对时空直觉与光速恒定所要求的相对性之间",
+            "significance": "由作者本人写成的相对论入门，兼具推理完整性与可读性"
+          }
+        },
+        "keywords": [
+          "相对论",
+          "光速不变",
+          "等效原理",
+          "时空弯曲"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "einstein-evolution-of-physics-1938",
+        "title": {
+          "zh": "物理学的进化",
+          "original": "The Evolution of Physics"
+        },
+        "year": 1938,
+        "type": "科普著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "物理学",
+          "科普"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "carl-sagan",
+    "name": {
+      "zh": "卡尔·萨根",
+      "original": "Carl Sagan",
+      "aliases": [
+        "萨根"
+      ]
+    },
+    "life": {
+      "birth": 1934,
+      "death": 1996
+    },
+    "nationality": {
+      "country": "美国",
+      "region": "北美",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1960,
+        1996
+      ],
+      "movement": [
+        "行星科学",
+        "科学传播"
+      ]
+    },
+    "genres": [
+      "科学",
+      "科普",
+      "科幻"
+    ],
+    "awards": [
+      {
+        "name": "普利策非虚构奖",
+        "year": 1978
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "把宇宙尺度讲给大众、推动行星科学与外星生命探索的天文学家",
+    "bio": {
+      "raw": "1934年生于纽约布鲁克林，在芝加哥大学获得天文学与天体物理学博士学位，早年研究金星大气与火星季节变化，提出金星温室效应解释。他参与多台行星探测器的成像与实验设计，并长期推动搜寻地外文明。1977年为旅行者号设计携带地球之声的金唱片。1980年主持电视系列片《宇宙》，以通俗语言讲述天文、生物与文明史，成为全球现象。他也在公众领域讨论核冬天与气候变化。1996年因骨髓疾病去世，科普写作与公共科学教育的影响延续至今。",
+      "timeline": [
+        {
+          "year": 1960,
+          "event": "获得博士学位并进入行星科学研究",
+          "impact": "以温室效应解释金星高温，参与行星探测任务"
+        },
+        {
+          "year": 1977,
+          "event": "主持设计旅行者号金唱片",
+          "impact": "把人类信息送入星际空间，成为科学传播的象征"
+        },
+        {
+          "year": 1980,
+          "event": "《宇宙》电视系列与同名图书",
+          "impact": "让天文与科学史进入大众文化，影响一代读者"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "sagan-cosmos-1980",
+        "title": {
+          "zh": "宇宙",
+          "original": "Cosmos"
+        },
+        "year": 1980,
+        "type": "科普著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "科学",
+          "科普",
+          "天文"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "本书与同名电视系列互为表里，从宇宙的起源与星系演化讲到地球生命的出现，再讲到科学史上几次关键的观念革命。萨根把天文学、生物学、化学与人类史编织在一起，用「宇宙日历」把一百三十八亿年压缩成一年，让人类文明只占最后几秒。他讨论火星运河的误判、开普勒与第谷的工作、旅行者号的讯息，也讨论核战争与环境保护。全书强调科学是一种自我纠错的方法，而非结论的集合，是20世纪最有影响力的科普作品之一。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "从宇宙诞生到地球生命与人类文明，以宇宙日历压缩百亿年时间",
+            "conflict": "人类在宇宙中的渺小位置与探索未知、承担责任的能力之间",
+            "significance": "把科学史与宇宙尺度结合，是20世纪最具影响力的科普经典之一"
+          }
+        },
+        "keywords": [
+          "宇宙日历",
+          "星系演化",
+          "科学方法",
+          "旅行者号"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "sagan-contact-1985",
+        "title": {
+          "zh": "接触",
+          "original": "Contact"
+        },
+        "year": 1985,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "科幻",
+          "小说"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "leo-tolstoy",
+    "name": {
+      "zh": "列夫·托尔斯泰",
+      "original": "Lev Tolstoy",
+      "aliases": [
+        "托尔斯泰"
+      ]
+    },
+    "life": {
+      "birth": 1828,
+      "death": 1910
+    },
+    "nationality": {
+      "country": "俄国",
+      "region": "欧洲",
+      "language": "俄语"
+    },
+    "era": {
+      "century": "19-20世纪",
+      "active_years": [
+        1852,
+        1910
+      ],
+      "movement": [
+        "现实主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "戏剧",
+      "评论"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以全景式叙事审视贵族社会与历史进程的俄国现实主义巨匠",
+    "bio": {
+      "raw": "1828年生于俄国图拉省的贵族庄园亚斯纳亚波利亚纳，早年丧母，由亲戚抚养。曾在喀山大学学习东方语言与法律，未毕业即返乡，后参军赴高加索与克里米亚。1852年发表《童年》，以自传性笔调进入文坛。1860年代完成《战争与和平》，以拿破仑战争为背景铺开贵族家庭与历史哲学；1870年代《安娜·卡列尼娜》转向婚姻与家庭的悲剧。晚年经历精神危机，写作《忏悔录》并提倡简朴生活与不抵抗主义，1910年在出走途中病逝于火车站。",
+      "timeline": [
+        {
+          "year": 1869,
+          "event": "《战争与和平》完成出版",
+          "impact": "以全景叙事与历史哲学重新定义长篇小说的容量"
+        },
+        {
+          "year": 1878,
+          "event": "《安娜·卡列尼娜》完成",
+          "impact": "把家庭伦理与社会结构写成悲剧性的整体"
+        },
+        {
+          "year": 1910,
+          "event": "离家出走并病逝于车站",
+          "impact": "晚年精神危机成为其思想转变的象征"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "tolstoy-war-and-peace-1869",
+        "title": {
+          "zh": "战争与和平",
+          "original": "Война и мир"
+        },
+        "year": 1869,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "历史"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以1805至1820年的俄国为背景，围绕别祖霍夫、博尔孔斯基与罗斯托夫几个贵族家庭展开，把舞会、狩猎、恋爱与战场并置。安德烈在奥斯特里茨受伤后仰望天空，皮埃尔在战俘营中遇见卡拉塔耶夫，娜塔莎在撤退途中照顾伤兵，这些片段共同构成对生命意义的追问。托尔斯泰在叙事间插入大量历史哲学议论，主张历史由无数个体的日常行动推动，而非由少数英雄决定。全书篇幅巨大、人物众多，被视为长篇小说容纳社会全景的最高范例之一。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "1805至1820年的俄国贵族社会，拿破仑战争从境外推进到莫斯科",
+            "conflict": "个人对幸福与意义的追求与历史洪流、社会身份的约束相互拉扯",
+            "significance": "以全景叙事与历史哲学扩展长篇小说的容量，是现实主义文学的巅峰之一"
+          }
+        },
+        "keywords": [
+          "全景小说",
+          "历史哲学",
+          "贵族",
+          "拿破仑战争"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "tolstoy-anna-karenina-1878",
+        "title": {
+          "zh": "安娜·卡列尼娜",
+          "original": "Анна Каренина"
+        },
+        "year": 1878,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      },
+      {
+        "id": "tolstoy-resurrection-1899",
+        "title": {
+          "zh": "复活",
+          "original": "Воскресение"
+        },
+        "year": 1899,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "fyodor-dostoevsky",
+    "name": {
+      "zh": "费奥多尔·陀思妥耶夫斯基",
+      "original": "Fyodor Dostoevsky",
+      "aliases": [
+        "陀思妥耶夫斯基",
+        "陀氏"
+      ]
+    },
+    "life": {
+      "birth": 1821,
+      "death": 1881
+    },
+    "nationality": {
+      "country": "俄国",
+      "region": "欧洲",
+      "language": "俄语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1846,
+        1881
+      ],
+      "movement": [
+        "现实主义",
+        "心理小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "在罪与信仰的撕裂中挖掘人物意识深处的俄国小说家",
+    "bio": {
+      "raw": "1821年生于莫斯科一个医生家庭，1846年以书信体小说《穷人》成名。1849年因参加彼得拉舍夫斯基小组被捕，判处死刑，临刑前改判流放西伯利亚，四年苦役与随后的军旅生活深刻改变了他的思想。1859年返回彼得堡，先后创办《时代》与《纪元》杂志。1864年妻子与兄长相继去世，债务缠身，其间写成《地下室手记》《罪与罚》《白痴》。晚年完成《群魔》与《卡拉马佐夫兄弟》，1881年在彼得堡去世。他对意识分裂与信仰挣扎的描写影响了20世纪心理学与存在主义文学。",
+      "timeline": [
+        {
+          "year": 1849,
+          "event": "被捕并险遭处决，后改判流放",
+          "impact": "苦役经验成为其后期作品的精神底色"
+        },
+        {
+          "year": 1866,
+          "event": "《罪与罚》出版",
+          "impact": "以犯罪心理与道德拷问奠定其文学地位"
+        },
+        {
+          "year": 1880,
+          "event": "《卡拉马佐夫兄弟》完成",
+          "impact": "把信仰、自由与父辈罪责写成思想性长篇的顶峰"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "dostoevsky-crime-punishment-1866",
+        "title": {
+          "zh": "罪与罚",
+          "original": "Преступление и наказание"
+        },
+        "year": 1866,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "心理"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "彼得堡的穷大学生拉斯柯尔尼科夫受困于贫困与一套理论：非凡的人有权越过道德律以实现更高目的。他杀死放高利贷的老妇，却意外也杀了她的妹妹，此后陷入发烧、恐惧与自我辩解的循环。审讯前后，他与预审官波尔菲里的心理对峙构成全书张力。索尼娅以信仰与承受苦难的姿态出现，最终促使他自首并走向西伯利亚。小说以密集的内心独白和对话展开，把犯罪写成思想试验的后果，是心理现实主义的奠基之作。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "19世纪60年代彼得堡的贫民区、警察局与西伯利亚流放地",
+            "conflict": "以理性自许的越界理论与良知、信仰及现实后果之间无法调和的撕扯",
+            "significance": "把犯罪写成思想试验，奠定现代心理小说与存在主义文学的基础"
+          }
+        },
+        "keywords": [
+          "犯罪心理",
+          "良知",
+          "信仰",
+          "彼得堡"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "dostoevsky-karamazov-1880",
+        "title": {
+          "zh": "卡拉马佐夫兄弟",
+          "original": "Братья Карамазовы"
+        },
+        "year": 1880,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "哲学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      },
+      {
+        "id": "dostoevsky-idiot-1869",
+        "title": {
+          "zh": "白痴",
+          "original": "Идиот"
+        },
+        "year": 1869,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "franz-kafka",
+    "name": {
+      "zh": "弗兰茨·卡夫卡",
+      "original": "Franz Kafka",
+      "aliases": [
+        "卡夫卡"
+      ]
+    },
+    "life": {
+      "birth": 1883,
+      "death": 1924
+    },
+    "nationality": {
+      "country": "奥地利",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1908,
+        1924
+      ],
+      "movement": [
+        "现代主义",
+        "表现主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "短篇",
+      "书信"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "用官僚迷宫与荒诞处境写出现代人无力感的德语小说家",
+    "bio": {
+      "raw": "1883年生于布拉格一个讲德语的犹太商人家庭，在布拉格大学学习法律，后在一家保险公司任职，长期利用业余时间写作。他与布罗德等人交往，生前只出版少量作品，包括《变形记》《判决》《司炉》。1917年确诊肺结核，此后多次疗养，1924年在维也纳近郊的疗养院去世。他留下遗嘱要求焚毁未刊手稿，布罗德违背遗愿整理出版《审判》《城堡》等长篇。作品以冷静精确的语言描写不可解的官僚程序与身份困境，「卡夫卡式」已成为描述荒诞处境的通用词。",
+      "timeline": [
+        {
+          "year": 1915,
+          "event": "《变形记》发表",
+          "impact": "以日常语气描写人变甲虫，确立其荒诞写实风格"
+        },
+        {
+          "year": 1917,
+          "event": "确诊肺结核",
+          "impact": "写作与生活节奏改变，作品更趋内省"
+        },
+        {
+          "year": 1925,
+          "event": "《审判》遗著出版",
+          "impact": "与《城堡》共同奠定现代主义经典地位"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "kafka-castle-1926",
+        "title": {
+          "zh": "城堡",
+          "original": "Das Schloss"
+        },
+        "year": 1926,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "现代主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "土地测量员K受聘来到一个被城堡统治的村庄，却始终无法进入城堡，也拿不到任职许可。他试图通过村长、教师、信使与客栈老板娘找到与当局沟通的路径，得到的却是层层转述、含糊承诺与互相矛盾的说明。村民对城堡既服从又恐惧，把它的规则当作自然秩序。小说未完成，叙述在K的等待与周旋中断裂，但正是这种无尽延宕呈现了现代官僚体系下个体的处境：规则不可见、责任不可寻、目标永远在下一步。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "一个由城堡管辖的村庄，土地测量员K到来却始终无法进入城堡",
+            "conflict": "K对合法身份的追求与城堡不可穿透的官僚程序、含混回应之间",
+            "significance": "以未完成的叙述呈现官僚体制下的无力感，是现代主义文学的标志性文本"
+          }
+        },
+        "keywords": [
+          "官僚",
+          "荒诞",
+          "身份",
+          "未完成"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "kafka-metamorphosis-1915",
+        "title": {
+          "zh": "变形记",
+          "original": "Die Verwandlung"
+        },
+        "year": 1915,
+        "type": "中篇小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "现代主义"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "中国统编教材收录"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          }
+        ]
+      },
+      {
+        "id": "kafka-trial-1925",
+        "title": {
+          "zh": "审判",
+          "original": "Der Process"
+        },
+        "year": 1925,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "现代主义"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "jane-austen",
+    "name": {
+      "zh": "简·奥斯汀",
+      "original": "Jane Austen",
+      "aliases": [
+        "奥斯汀"
+      ]
+    },
+    "life": {
+      "birth": 1775,
+      "death": 1817
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "18-19世纪",
+      "active_years": [
+        1795,
+        1817
+      ],
+      "movement": [
+        "现实主义",
+        "风俗小说"
+      ]
+    },
+    "genres": [
+      "小说"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以婚姻市场里的机智对话写尽乡绅社会算计的英国小说家",
+    "bio": {
+      "raw": "1775年生于英国汉普郡史蒂文顿的牧师家庭，在家中受教育，少年时代即开始写作戏仿性的短篇。1801年随家迁居巴斯，1809年定居乔顿。她生前匿名发表《理智与情感》《傲慢与偏见》《曼斯菲尔德庄园》《爱玛》四部小说，《诺桑觉寺》与《劝导》在去世后出版。作品题材集中于乡绅阶层的婚恋与财产继承，以自由间接引语和反讽对话见长，把日常社交写成精确的社会观察。她终身未婚，1817年病逝于温切斯特，年仅四十一岁。",
+      "timeline": [
+        {
+          "year": 1811,
+          "event": "《理智与情感》匿名出版",
+          "impact": "以「一位女士」署名进入文坛"
+        },
+        {
+          "year": 1813,
+          "event": "《傲慢与偏见》出版",
+          "impact": "以机智对话与婚姻主题确立其代表作地位"
+        },
+        {
+          "year": 1817,
+          "event": "病逝，遗作随后出版",
+          "impact": "作品在19世纪后持续再版，成为英语小说的核心经典"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "austen-pride-prejudice-1813",
+        "title": {
+          "zh": "傲慢与偏见",
+          "original": "Pride and Prejudice"
+        },
+        "year": 1813,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "爱情"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "班纳特家有五个女儿，母亲急于把她们嫁出去，而财产限定继承的规定使这件事关系到全家生计。新搬来的宾利先生与他的朋友达西进入乡绅社交圈，伊丽莎白因达西的冷淡与干涉姐姐婚事而对他心生偏见，达西则要克服自己的阶级傲慢。小说通过舞会、拜访、书信与私奔事件推进，让两人在误解与自我反省中重新认识彼此。开篇那句关于有钱单身汉的讽刺，定下了全书对婚姻市场的清醒观察。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "19世纪初英国乡绅社会，舞会、拜访与财产继承构成日常社交的框架",
+            "conflict": "伊丽莎白的判断偏见与达西的阶级傲慢在误解中彼此碰撞",
+            "significance": "以机智对话把婚姻市场写成社会观察，是英语小说最常被重读的经典之一"
+          }
+        },
+        "keywords": [
+          "婚姻市场",
+          "反讽",
+          "阶级",
+          "乡绅"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "中国统编教材收录",
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "austen-emma-1815",
+        "title": {
+          "zh": "爱玛",
+          "original": "Emma"
+        },
+        "year": 1815,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      },
+      {
+        "id": "austen-sense-sensibility-1811",
+        "title": {
+          "zh": "理智与情感",
+          "original": "Sense and Sensibility"
+        },
+        "year": 1811,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "charles-dickens",
+    "name": {
+      "zh": "查尔斯·狄更斯",
+      "original": "Charles Dickens",
+      "aliases": [
+        "狄更斯"
+      ]
+    },
+    "life": {
+      "birth": 1812,
+      "death": 1870
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1833,
+        1870
+      ],
+      "movement": [
+        "现实主义",
+        "维多利亚小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "新闻写作"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "把维多利亚时代贫富与司法写进通俗连载的英国小说家",
+    "bio": {
+      "raw": "1812年生于英国朴次茅斯，父亲是海军小职员，因债务入狱，十二岁的狄更斯被迫到鞋油作坊做工，这段经历成为他日后关注儿童与贫困的根源。他先后做过律师事务所抄写员、法庭速记员与报社记者。1836年《匹克威克外传》连载走红，随后《雾都孤儿》《大卫·科波菲尔》《荒凉山庄》《双城记》接连问世。他擅长以连载节奏安排悬念与巧合，也常在公众场合朗读自己的作品。1870年在写作《艾德温·德鲁德》期间中风去世。",
+      "timeline": [
+        {
+          "year": 1836,
+          "event": "《匹克威克外传》连载",
+          "impact": "以幽默连载确立通俗作家的名声"
+        },
+        {
+          "year": 1838,
+          "event": "《雾都孤儿》出版",
+          "impact": "把济贫院与童工问题带入公众讨论"
+        },
+        {
+          "year": 1859,
+          "event": "《双城记》出版",
+          "impact": "以伦敦与巴黎对照书写革命与牺牲"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "dickens-tale-two-cities-1859",
+        "title": {
+          "zh": "双城记",
+          "original": "A Tale of Two Cities"
+        },
+        "year": 1859,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "历史"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以伦敦与巴黎两个城市为舞台，时间从法国大革命前延伸到恐怖统治时期。医生马内特在巴士底狱被囚十八年后获释，与女儿露西迁居伦敦；法国贵族埃夫雷蒙德的暴行埋下复仇的种子，而露西的丈夫达内正是这个家族的后代。革命爆发后达内被捕，容貌相似的律师助手卡顿因爱慕露西而设计替死。开篇与结尾关于「最好的时代与最坏的时代」的排比，以及卡顿赴刑前的独白，是英语文学中最常被引用的段落之一。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "18世纪末的伦敦与革命中的巴黎，从巴士底狱到断头台",
+            "conflict": "贵族旧罪引发的革命暴力与无辜者、个体良知的牺牲之间",
+            "significance": "以双城对照书写革命与救赎，是狄更斯最具历史纵深的长篇"
+          }
+        },
+        "keywords": [
+          "法国大革命",
+          "牺牲",
+          "复仇",
+          "双城"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "中国统编教材收录",
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "dickens-great-expectations-1861",
+        "title": {
+          "zh": "远大前程",
+          "original": "Great Expectations"
+        },
+        "year": 1861,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "成长"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      },
+      {
+        "id": "dickens-oliver-twist-1838",
+        "title": {
+          "zh": "雾都孤儿",
+          "original": "Oliver Twist"
+        },
+        "year": 1838,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "victor-hugo",
+    "name": {
+      "zh": "维克多·雨果",
+      "original": "Victor Hugo",
+      "aliases": [
+        "雨果"
+      ]
+    },
+    "life": {
+      "birth": 1802,
+      "death": 1885
+    },
+    "nationality": {
+      "country": "法国",
+      "region": "欧洲",
+      "language": "法语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1822,
+        1885
+      ],
+      "movement": [
+        "浪漫主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "诗歌",
+      "戏剧"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以浪漫主义激情书写苦难、革命与仁慈的法国文豪",
+    "bio": {
+      "raw": "1802年生于法国贝桑松，父亲是拿破仑麾下的军官，童年在多地迁徙中度过。少年即以诗歌获奖，1827年《克伦威尔》序言成为法国浪漫主义运动的宣言。1830年戏剧《艾那尼》首演引发古典派与浪漫派的激烈对峙。此后出版《巴黎圣母院》《悲惨世界》《海上劳工》《九三年》等长篇，并流亡海外近二十年，期间写作《惩罚集》与《静观集》。他兼具诗人、小说家与政治人物的身份，1885年去世时法国为他举行国葬，葬于先贤祠。",
+      "timeline": [
+        {
+          "year": 1830,
+          "event": "《艾那尼》首演",
+          "impact": "成为法国浪漫主义战胜古典主义的标志事件"
+        },
+        {
+          "year": 1831,
+          "event": "《巴黎圣母院》出版",
+          "impact": "以中世纪巴黎为背景确立历史小说风格"
+        },
+        {
+          "year": 1862,
+          "event": "《悲惨世界》出版",
+          "impact": "把贫困、司法与救赎写成社会史诗"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "hugo-les-miserables-1862",
+        "title": {
+          "zh": "悲惨世界",
+          "original": "Les Misérables"
+        },
+        "year": 1862,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "社会"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说围绕苦役犯冉阿让展开：他因偷一块面包入狱十九年，出狱后被主教米里哀的宽恕改变，改名行善成为市长，却始终被警探沙威追捕。围绕他的是芳汀的堕落、珂赛特的成长、街垒上的学生起义与下水道中的逃亡。雨果在叙事中插入关于滑铁卢、巴黎下水道、俚语与修道院的长篇议论，把个人命运与19世纪法国的贫困、司法不公和政治动荡编织在一起，主张以教育与仁慈取代刑罚的严酷。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "19世纪法国，从土伦苦役场、蒙特勒伊小城到1832年巴黎街垒",
+            "conflict": "以严刑维持秩序的法律与以宽恕改造人的可能之间",
+            "significance": "把个人救赎与社会苦难写成史诗，是浪漫主义长篇小说的代表"
+          }
+        },
+        "keywords": [
+          "救赎",
+          "司法",
+          "街垒",
+          "贫困"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "hugo-notre-dame-1831",
+        "title": {
+          "zh": "巴黎圣母院",
+          "original": "Notre-Dame de Paris"
+        },
+        "year": 1831,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "历史"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "yasunari-kawabata",
+    "name": {
+      "zh": "川端康成",
+      "original": "Yasunari Kawabata",
+      "aliases": [
+        "川端康成"
+      ]
+    },
+    "life": {
+      "birth": 1899,
+      "death": 1972
+    },
+    "nationality": {
+      "country": "日本",
+      "region": "亚洲",
+      "language": "日语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1921,
+        1972
+      ],
+      "movement": [
+        "新感觉派",
+        "日本现代文学"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1968
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以留白与感官细节写尽虚无与美的日本首位诺奖作家",
+    "bio": {
+      "raw": "1899年生于大阪，幼年父母相继去世，由祖父母抚养，后亲人接连离世，孤独经验成为其文学底色。在东京帝国大学学习国文学，1924年与横光利一等人创办《文艺时代》，成为新感觉派的代表。早期作品《伊豆的舞女》以清澄笔调写少年旅途中的相遇。战后完成《雪国》《千只鹤》《古都》《山音》等，擅长以季节、器物与女性形象承载虚无感。1968年成为首位获诺贝尔文学奖的日本作家，1972年在工作室中被发现死亡。",
+      "timeline": [
+        {
+          "year": 1926,
+          "event": "《伊豆的舞女》发表",
+          "impact": "确立其清澄感伤的早期风格"
+        },
+        {
+          "year": 1948,
+          "event": "《雪国》定稿出版",
+          "impact": "以留白与感官意象成为日本现代文学代表作"
+        },
+        {
+          "year": 1968,
+          "event": "获诺贝尔文学奖",
+          "impact": "成为首位获该奖的日本作家"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "kawabata-snow-country-1948",
+        "title": {
+          "zh": "雪国",
+          "original": "雪国"
+        },
+        "year": 1948,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说写东京的岛村三次前往雪国温泉，与艺伎驹子、少女叶子相遇。故事几乎没有情节推进，而由车窗上的倒影、雪夜的织布声、绉纱的触感与温泉旅馆的日常片段构成。驹子对生活的执着与叶子近乎透明的形象形成对照，岛村则以旁观者的姿态感受这一切，把她们的认真视为徒劳之美。结尾一场大火中叶子坠楼，叙述在此戛然而止。川端以极简对话与大量留白写出距离、徒劳与消逝之感，是日本现代文学最具代表性的作品之一。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "雪国温泉乡的旅馆与雪夜，东京来客岛村与艺伎驹子、少女叶子相遇",
+            "conflict": "驹子认真生活的情感与岛村旁观者的疏离、徒劳感之间",
+            "significance": "以留白与感官意象呈现虚无之美，是川端获诺奖的核心作品"
+          }
+        },
+        "keywords": [
+          "雪国",
+          "徒劳",
+          "留白",
+          "艺伎"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "kawabata-old-capital-1962",
+        "title": {
+          "zh": "古都",
+          "original": "古都"
+        },
+        "year": 1962,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      },
+      {
+        "id": "kawabata-izu-dancer-1926",
+        "title": {
+          "zh": "伊豆的舞女",
+          "original": "伊豆の踊子"
+        },
+        "year": 1926,
+        "type": "中篇小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "中国统编教材收录"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "中国统编教材收录",
+            "dimension": "education",
+            "system": "中国统编教材",
+            "region": "中国大陆",
+            "stage": null,
+            "authority": "official",
+            "year": null,
+            "note": "通用教材收录标签，具体版本与学段待核验"
+          }
+        ]
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "virginia-woolf",
+    "name": {
+      "zh": "弗吉尼亚·伍尔夫",
+      "original": "Virginia Woolf",
+      "aliases": [
+        "伍尔夫"
+      ]
+    },
+    "life": {
+      "birth": 1882,
+      "death": 1941
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1915,
+        1941
+      ],
+      "movement": [
+        "现代主义",
+        "意识流"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔",
+      "评论"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以意识流捕捉一日之内心灵流动的英国现代主义小说家",
+    "bio": {
+      "raw": "1882年生于伦敦一个知识分子家庭，父亲是文学评论家莱斯利·斯蒂芬，家中常有文人往来，但她也因此未受正规学校教育。母亲与姐姐早逝，她此后多次精神崩溃。1912年与伦纳德·伍尔夫结婚，1917年创办霍加斯出版社，出版包括艾略特与弗洛伊德在内的作品。1915年《远航》问世，1920年代以《达洛维夫人》《到灯塔去》《海浪》确立意识流写法，并以《一间自己的房间》讨论女性写作的物质条件。1941年在苏塞克斯投河去世。",
+      "timeline": [
+        {
+          "year": 1917,
+          "event": "与丈夫创办霍加斯出版社",
+          "impact": "获得独立出版渠道，也引介现代主义作品"
+        },
+        {
+          "year": 1925,
+          "event": "《达洛维夫人》出版",
+          "impact": "以一日之内的时间结构确立意识流写法"
+        },
+        {
+          "year": 1929,
+          "event": "《一间自己的房间》出版",
+          "impact": "成为女性主义文学批评的奠基文本"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "woolf-mrs-dalloway-1925",
+        "title": {
+          "zh": "达洛维夫人",
+          "original": "Mrs Dalloway"
+        },
+        "year": 1925,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "现代主义"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说写1923年6月伦敦的一天：克拉丽莎·达洛维为晚上的派对买花、准备，走访旧友，记忆不断被气味、声音与街景牵回年轻时的夏日。与此并行的是退伍军人塞普蒂默斯，他在战争创伤与医生诊断中走向自毁。两条线在城市的同一时间轴上交错，最后由派对上传来的消息把两人联系起来。伍尔夫以自由间接引语在众多人物意识间自由滑动，让时钟的报时声串联起一天，呈现出日常表面下流动的心理时间。",
+          "source": "编者根据作品公开内容整理",
+          "source_url": null,
+          "structured": {
+            "setting": "1923年6月的一天，伦敦街头、克拉丽莎的家与心理医生的诊室",
+            "conflict": "维持体面的社交生活与战争创伤、自杀念头所代表的内心崩塌之间",
+            "significance": "以一日结构与意识流笔法重塑小说形式，是现代主义的核心文本"
+          }
+        },
+        "keywords": [
+          "意识流",
+          "一日结构",
+          "战争创伤",
+          "伦敦"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      },
+      {
+        "id": "woolf-to-the-lighthouse-1927",
+        "title": {
+          "zh": "到灯塔去",
+          "original": "To the Lighthouse"
+        },
+        "year": 1927,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "现代主义"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      },
+      {
+        "id": "woolf-room-of-ones-own-1929",
+        "title": {
+          "zh": "一间自己的房间",
+          "original": "A Room of One's Own"
+        },
+        "year": 1929,
+        "type": "随笔",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "随笔",
+          "女性主义"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "part_of": null,
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ]
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
   }
 ]
 </script>
@@ -4240,7 +8626,7 @@
       {
         "title": "查拉图斯特拉如是说",
         "author_name": "尼采",
-        "author_id": null,
+        "author_id": "friedrich-nietzsche",
         "reason": "以诗体宣告「上帝已死」，提出超人与永恒轮回，影响整个二十世纪思想。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%9F%A5%E6%8B%89%E5%9B%BE%E6%96%AF%E7%89%B9%E6%8B%89%E5%A6%82%E6%98%AF%E8%AF%B4%20%E5%B0%BC%E9%87%87"
@@ -4256,7 +8642,7 @@
       {
         "title": "逻辑哲学论",
         "author_name": "维特根斯坦",
-        "author_id": null,
+        "author_id": "ludwig-wittgenstein",
         "reason": "用格言式命题划出语言的界限，是分析哲学的分水岭。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E9%80%BB%E8%BE%91%E5%93%B2%E5%AD%A6%E8%AE%BA%20%E7%BB%B4%E7%89%B9%E6%A0%B9%E6%96%AF%E5%9D%A6"
@@ -4264,7 +8650,7 @@
       {
         "title": "西方哲学史",
         "author_name": "伯特兰·罗素",
-        "author_id": null,
+        "author_id": "bertrand-russell",
         "reason": "把哲学史写成思想与时代互动的通史，是入门者最常用的地图。",
         "difficulty": "入门",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%A5%BF%E6%96%B9%E5%93%B2%E5%AD%A6%E5%8F%B2%20%E4%BC%AF%E7%89%B9%E5%85%B0%C2%B7%E7%BD%97%E7%B4%A0"
@@ -4390,7 +8776,7 @@
       {
         "title": "城堡",
         "author_name": "弗兰茨·卡夫卡",
-        "author_id": null,
+        "author_id": "franz-kafka",
         "reason": "以未完成的叙事呈现现代人的徒劳与荒诞，二十世纪文学的母题来源。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%9F%8E%E5%A0%A1%20%E5%BC%97%E5%85%B0%E8%8C%A8%C2%B7%E5%8D%A1%E5%A4%AB%E5%8D%A1"
@@ -4413,7 +8799,7 @@
       {
         "title": "物种起源",
         "author_name": "查尔斯·达尔文",
-        "author_id": null,
+        "author_id": "charles-darwin",
         "reason": "以自然选择解释生命多样性，改变了人对自身位置的理解。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%89%A9%E7%A7%8D%E8%B5%B7%E6%BA%90%20%E6%9F%A5%E5%B0%94%E6%96%AF%C2%B7%E8%BE%BE%E5%B0%94%E6%96%87"
@@ -4429,7 +8815,7 @@
       {
         "title": "狭义与广义相对论浅说",
         "author_name": "阿尔伯特·爱因斯坦",
-        "author_id": null,
+        "author_id": "albert-einstein",
         "reason": "由提出者本人写的通俗导论，理解相对论最直接的一手材料。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%8B%AD%E4%B9%89%E4%B8%8E%E5%B9%BF%E4%B9%89%E7%9B%B8%E5%AF%B9%E8%AE%BA%E6%B5%85%E8%AF%B4%20%E9%98%BF%E5%B0%94%E4%BC%AF%E7%89%B9%C2%B7%E7%88%B1%E5%9B%A0%E6%96%AF%E5%9D%A6"
@@ -4437,7 +8823,7 @@
       {
         "title": "宇宙",
         "author_name": "卡尔·萨根",
-        "author_id": null,
+        "author_id": "carl-sagan",
         "reason": "以天文尺度串联科学史与文明史，影响了几代人的科学兴趣。",
         "difficulty": "入门",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%AE%87%E5%AE%99%20%E5%8D%A1%E5%B0%94%C2%B7%E8%90%A8%E6%A0%B9"
@@ -4476,7 +8862,7 @@
       {
         "title": "新教伦理与资本主义精神",
         "author_name": "马克斯·韦伯",
-        "author_id": null,
+        "author_id": "max-weber",
         "reason": "把观念与经济活动联系起来，确立了比较社会学的提问方式。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%96%B0%E6%95%99%E4%BC%A6%E7%90%86%E4%B8%8E%E8%B5%84%E6%9C%AC%E4%B8%BB%E4%B9%89%E7%B2%BE%E7%A5%9E%20%E9%A9%AC%E5%85%8B%E6%96%AF%C2%B7%E9%9F%A6%E4%BC%AF"
@@ -4484,8 +8870,8 @@
       {
         "title": "自杀论",
         "author_name": "埃米尔·涂尔干",
-        "author_id": null,
-        "reason": "用统计数据证明自杀是社会事实，实证社会学的範例。",
+        "author_id": "emile-durkheim",
+        "reason": "用统计数据证明自杀是社会事实，实证社会学的范例。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%87%AA%E6%9D%80%E8%AE%BA%20%E5%9F%83%E7%B1%B3%E5%B0%94%C2%B7%E6%B6%82%E5%B0%94%E5%B9%B2"
       },
@@ -4500,7 +8886,7 @@
       {
         "title": "规训与惩罚",
         "author_name": "米歇尔·福柯",
-        "author_id": null,
+        "author_id": "michel-foucault",
         "reason": "揭示现代权力如何通过规训技术作用于身体，影响远超社会学。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%A7%84%E8%AE%AD%E4%B8%8E%E6%83%A9%E7%BD%9A%20%E7%B1%B3%E6%AD%87%E5%B0%94%C2%B7%E7%A6%8F%E6%9F%AF"
@@ -4523,7 +8909,7 @@
       {
         "title": "梦的解析",
         "author_name": "西格蒙德·弗洛伊德",
-        "author_id": null,
+        "author_id": "sigmund-freud",
         "reason": "精神分析的奠基文本，提供了一套解释无意识的语言。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%A2%A6%E7%9A%84%E8%A7%A3%E6%9E%90%20%E8%A5%BF%E6%A0%BC%E8%92%99%E5%BE%B7%C2%B7%E5%BC%97%E6%B4%9B%E4%BC%8A%E5%BE%B7"
@@ -4586,7 +8972,7 @@
       {
         "title": "资本论",
         "author_name": "卡尔·马克思",
-        "author_id": null,
+        "author_id": "karl-marx",
         "reason": "以剩余价值解释资本积累，是理解十九世纪以来社会冲突的关键文本。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%B5%84%E6%9C%AC%E8%AE%BA%20%E5%8D%A1%E5%B0%94%C2%B7%E9%A9%AC%E5%85%8B%E6%80%9D"
@@ -4594,7 +8980,7 @@
       {
         "title": "就业、利息和货币通论",
         "author_name": "约翰·梅纳德·凯恩斯",
-        "author_id": null,
+        "author_id": "john-maynard-keynes",
         "reason": "宏观经济学的奠基之作，重新定义了政府在经济中的角色。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%B0%B1%E4%B8%9A%E3%80%81%E5%88%A9%E6%81%AF%E5%92%8C%E8%B4%A7%E5%B8%81%E9%80%9A%E8%AE%BA%20%E7%BA%A6%E7%BF%B0%C2%B7%E6%A2%85%E7%BA%B3%E5%BE%B7%C2%B7%E5%87%AF%E6%81%A9%E6%96%AF"
@@ -4767,7 +9153,7 @@
       {
         "title": "数学原理",
         "author_name": "伯特兰·罗素",
-        "author_id": null,
+        "author_id": "bertrand-russell",
         "reason": "试图把数学归约为逻辑，二十世纪数理逻辑的里程碑。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%95%B0%E5%AD%A6%E5%8E%9F%E7%90%86%20%E4%BC%AF%E7%89%B9%E5%85%B0%C2%B7%E7%BD%97%E7%B4%A0"
@@ -4813,6 +9199,7 @@
     wAward: "全部",
     wSort: "year",
     wRead: "全部",
+    wSum: "全部",
     nRegion: "全部"
   };
 
@@ -4838,45 +9225,125 @@
     return DB.reduce(function (n, a) { return n + a.works.length; }, 0);
   }
 
-  /* ---------- 阅读状态 ---------- */
-  var READ_KEY = "reading_status_v1";
-  var READ = {};
+  /* ---------- 阅读状态（v2） ---------- */
+  var RS_KEY = "reading_state_v2";
+  var RS_OLD_KEY = "reading_status_v1";
   var READ_LABEL = { want: "想读", reading: "在读", done: "已读" };
+  var RS = blankRS();
 
+  function blankRS() {
+    return { version: 2, book_status: {}, summary_status: {}, author_status: {} };
+  }
+  function normBook(v) {
+    return v === "want" || v === "reading" || v === "done" ? v : null;
+  }
   function loadRead() {
+    RS = blankRS();
     try {
-      var raw = localStorage.getItem(READ_KEY);
+      var raw = localStorage.getItem(RS_KEY);
       var obj = raw ? JSON.parse(raw) : null;
       if (obj && typeof obj === "object" && !Array.isArray(obj)) {
-        READ = {};
-        Object.keys(obj).forEach(function (k) {
-          if (obj[k] === "want" || obj[k] === "reading" || obj[k] === "done") READ[k] = obj[k];
-        });
+        if (obj.book_status && typeof obj.book_status === "object") {
+          Object.keys(obj.book_status).forEach(function (k) {
+            var v = normBook(obj.book_status[k]);
+            if (v) RS.book_status[k] = v;
+          });
+        }
+        if (obj.summary_status && typeof obj.summary_status === "object") {
+          Object.keys(obj.summary_status).forEach(function (k) {
+            if (obj.summary_status[k] === "viewed") RS.summary_status[k] = "viewed";
+          });
+        }
+        if (obj.author_status && typeof obj.author_status === "object") {
+          Object.keys(obj.author_status).forEach(function (k) {
+            if (obj.author_status[k] === "known") RS.author_status[k] = "known";
+          });
+        }
       }
-    } catch (e) { READ = {}; }
+    } catch (e) { RS = blankRS(); }
+
+    // 兼容旧 v1：reading_status_v1 是扁平的 { workId: "want"|"reading"|"done" }
+    // 旧 key 保留不动，只把值并进 book_status，且不覆盖 v2 已有值
+    try {
+      var oldRaw = localStorage.getItem(RS_OLD_KEY);
+      if (oldRaw) {
+        var old = JSON.parse(oldRaw);
+        if (old && typeof old === "object" && !Array.isArray(old)) {
+          var migrated = 0;
+          Object.keys(old).forEach(function (k) {
+            var v = normBook(old[k]);
+            if (v && !RS.book_status[k]) { RS.book_status[k] = v; migrated++; }
+          });
+          if (migrated) saveRead();
+        }
+      }
+    } catch (e) {}
   }
   function saveRead() {
-    try { localStorage.setItem(READ_KEY, JSON.stringify(READ)); } catch (e) {}
+    try { localStorage.setItem(RS_KEY, JSON.stringify(RS)); } catch (e) {}
   }
   function readState(id) {
-    var v = READ[id];
+    var v = RS.book_status[id];
     return v === "want" || v === "reading" || v === "done" ? v : "";
   }
   function toggleRead(id, st) {
-    if (readState(id) === st) delete READ[id]; else READ[id] = st;   // 三态互斥：同一键只存一个值
+    if (readState(id) === st) delete RS.book_status[id];   // 三态互斥：同一键只存一个值
+    else RS.book_status[id] = st;
+    saveRead();
+  }
+  function sumState(id) { return RS.summary_status[id] === "viewed"; }
+  function toggleSum(id) {
+    if (sumState(id)) delete RS.summary_status[id];
+    else RS.summary_status[id] = "viewed";
     saveRead();
   }
   function readProgress(a) {
     // 进度只统计主作品（collection / standalone）；entry 状态单独保存，不计入分子分母
-    var main = mainWorks(a), done = 0;
-    main.forEach(function (w) { if (readState(w.id) === "done") done++; });
-    return { done: done, total: main.length };
+    var main = mainWorks(a), done = 0, viewed = 0;
+    main.forEach(function (w) {
+      if (readState(w.id) === "done") done++;
+      if (sumState(w.id)) viewed++;
+    });
+    return { done: done, total: main.length, viewed: viewed };
   }
   function progressText(a) {
     var p = readProgress(a);
-    return "已读 " + p.done + " / " + p.total;
+    return "已读 " + p.done + " / " + p.total + " · 简介 " + p.viewed + " / " + p.total;
   }
-  function readBtns(w) {
+  function sumBtn(w) {
+    var on = sumState(w.id);
+    return '<button class="sbtn' + (on ? " on" : "") + '" data-sum="' + esc(w.id) + '" title="' +
+      esc(on ? "点击取消「简介已看」标记" : "标记「简介已看」；展开简介不会自动标记，需手动点此按钮") + '">' +
+      (on ? "✓ 简介已看" : "简介已看") + '</button>';
+  }
+  function wcLink(w, a) {
+    var who = a ? (a.name.zh || a.name.original) : "";
+    var kw = (w.title.zh + (who ? " " + who : "")).trim();
+    var q = encodeURIComponent(kw);
+    function search(href, label, tip, cls) {
+      return '<a class="wc' + (cls ? " " + cls : "") + '" href="' + href + q +
+        '" target="_blank" rel="noopener" title="' + esc(tip + "；检索词：" + kw) + '">' + label + ' ↗</a>';
+    }
+    function portal(href, label, tip) {
+      return '<a class="wc" href="' + href +
+        '" target="_blank" rel="noopener" title="' + esc(tip + "；进入后检索「" + kw + "」") + '">' + label + ' ↗</a>';
+    }
+    return '<div class="wc-row" data-wc-for="' + esc(w.id) + '">' +
+      '<span class="wc-lb">馆藏查询</span>' +
+      search("https://search.worldcat.org/search?queryString=", "WorldCat（国际）",
+        "全球图书馆联合目录；国际网络，可能需要代理", "wc-intl") +
+      '<span class="wc-sep">|</span>' +
+      portal("https://smart.calis.edu.cn/", "CALIS 联合目录",
+        "CALIS 新版联合目录：全国高校馆藏，需在站内输入检索词") +
+      '<span class="wc-sep">|</span>' +
+      portal("https://yidu.calis.edu.cn/index", "CALIS e读",
+        "CALIS e读：高校纸本与电子资源一站式检索，需在站内输入检索词") +
+      '<span class="wc-sep">|</span>' +
+      search("https://search.douban.com/book/subject_search?search_text=", "豆瓣",
+        "豆瓣读书：书籍信息与评分") +
+      '</div>';
+  }
+  function readBtns(w, a) {
     var cur = readState(w.id);
     function one(st) {
       return '<button class="rbtn' + (cur === st ? " on" : "") + '" data-read="' + esc(w.id) +
@@ -4885,7 +9352,7 @@
         READ_LABEL[st] + '</button>';
     }
     return '<div class="read-btns" data-read-for="' + esc(w.id) + '">' +
-      one("want") + one("reading") + one("done") + '</div>';
+      one("want") + one("reading") + one("done") + sumBtn(w) + '</div>' + wcLink(w, a);
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function ioMsg(s) {
@@ -4895,7 +9362,7 @@
   function exportRead() {
     var d = new Date();
     var name = "reading-status-" + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + ".json";
-    var text = JSON.stringify(READ, null, 2);
+    var text = JSON.stringify(RS, null, 2);
     try {
       var blob = new Blob([text], { type: "application/json" });
       var url = URL.createObjectURL(blob);
@@ -4906,7 +9373,8 @@
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-      ioMsg("已导出 " + Object.keys(READ).length + " 条记录 → " + name);
+      ioMsg("已导出 " + Object.keys(RS.book_status).length + " 条原书状态 / " +
+        Object.keys(RS.summary_status).length + " 条简介标记 → " + name);
     } catch (e) {
       ioMsg("导出失败：" + e.message);
     }
@@ -4917,14 +9385,35 @@
       try {
         var obj = JSON.parse(String(reader.result));
         if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("顶层必须是对象");
-        var next = {};
-        Object.keys(obj).forEach(function (k) {
-          if (obj[k] === "want" || obj[k] === "reading" || obj[k] === "done") next[k] = obj[k];
-        });
-        READ = next;
+        var next = blankRS();
+        if (obj.book_status && typeof obj.book_status === "object") {
+          // v2 结构
+          Object.keys(obj.book_status).forEach(function (k) {
+            var v = normBook(obj.book_status[k]);
+            if (v) next.book_status[k] = v;
+          });
+          if (obj.summary_status && typeof obj.summary_status === "object") {
+            Object.keys(obj.summary_status).forEach(function (k) {
+              if (obj.summary_status[k] === "viewed") next.summary_status[k] = "viewed";
+            });
+          }
+          if (obj.author_status && typeof obj.author_status === "object") {
+            Object.keys(obj.author_status).forEach(function (k) {
+              if (obj.author_status[k] === "known") next.author_status[k] = "known";
+            });
+          }
+        } else {
+          // 旧 v1 扁平结构：{ workId: status }
+          Object.keys(obj).forEach(function (k) {
+            var v = normBook(obj[k]);
+            if (v) next.book_status[k] = v;
+          });
+        }
+        RS = next;
         saveRead();
         route();
-        ioMsg("已导入 " + Object.keys(READ).length + " 条记录（覆盖本地）");
+        ioMsg("已导入 " + Object.keys(RS.book_status).length + " 条原书状态 / " +
+          Object.keys(RS.summary_status).length + " 条简介标记（覆盖本地）");
       } catch (e) {
         ioMsg("导入失败：" + e.message);
       }
@@ -5057,7 +9546,7 @@
           '<div class="card-foot">' +
             '<span title="' + esc(scoreTip) + '">' + (score != null ? "综合分 " + score.toFixed(2) : "综合分未收录") +
               ' · ' + a.works.length + ' 部作品</span>' +
-            '<span class="prog" title="阅读进度：只统计主作品（集子与独立作品），收录单篇不计入">' + progressText(a) + '</span>' +
+            '<span class="prog" title="阅读进度：已读与原书状态、简介已看均为本地标记；分母只统计主作品（集子与独立作品），收录单篇不计入">' + progressText(a) + '</span>' +
             '<span class="go">查看详情 →</span>' +
           '</div>' +
         '</a>';
@@ -5285,7 +9774,7 @@
   function entryStar(w) {
     var m = w.mentions || [];
     if (w.role === "名篇") return true;
-    return m.indexOf("教材收录") >= 0 || m.indexOf("高考常出现") >= 0;
+    return m.indexOf("中国统编教材收录") >= 0 || m.indexOf("中国高考高频") >= 0;
   }
   function sortEntries(list, mode) {
     var arr = list.slice();
@@ -5310,12 +9799,12 @@
     return arr;
   }
 
-  function entryCard(w) {
+  function entryCard(w, a) {
     var s = w.summary || {}, st = s.structured || {};
     var stars = [];
     if (w.role === "名篇") stars.push('<span class="badge star" title="角色：名篇">★ 名篇</span>');
     (w.mentions || []).forEach(function (m) {
-      if (m === "教材收录" || m === "高考常出现") {
+      if (m === "中国统编教材收录" || m === "中国高考高频") {
         stars.push('<span class="badge mention" title="提及场景：' + esc(m) + '">' + esc(m) + '</span>');
       }
     });
@@ -5333,7 +9822,7 @@
         '<li><b>冲突</b><span>' + esc(st.conflict || "—") + '</span></li>' +
         '<li><b>意义</b><span>' + esc(st.significance || "—") + '</span></li>' +
       '</ul>' +
-      readBtns(w) +
+      readBtns(w, a) +
       '<button class="expand" data-expand="1" aria-expanded="false">展开完整简介</button>' +
       '<div class="more" hidden>' +
         '<p>' + esc(s.raw || "") + '</p>' +
@@ -5358,10 +9847,10 @@
         '<div class="chips esort" data-group="esort" data-coll="' + esc(w.id) + '">' +
           chipS("year", "按发表时间", "entry.year 升序") +
           chipS("fame", "按知名度", "跨语言版本数降序，缺失排后") +
-          chipS("star", "按星标", "名篇，或提及教材收录/高考常出现的排前") +
+          chipS("star", "按星标", "名篇，或提及中国统编教材收录/中国高考高频的排前") +
         '</div>' +
       '</div>' +
-      '<div class="entry-list">' + sorted.map(entryCard).join("") + '</div>' +
+      '<div class="entry-list">' + sorted.map(function (x) { return entryCard(x, a); }).join("") + '</div>' +
     '</div>';
   }
 
@@ -5401,7 +9890,11 @@
     if (state.wAward === "获奖" && (!w.awards || !w.awards.length)) return false;
     if (state.wAward === "未获奖" && w.awards && w.awards.length) return false;
     if (state.wRead === "已读" && readState(w.id) !== "done") return false;
-    if (state.wRead === "未读" && readState(w.id) === "done") return false;
+    if (state.wRead === "未读" && readState(w.id) !== "") return false;
+    if (state.wRead === "想读" && readState(w.id) !== "want") return false;
+    if (state.wRead === "在读" && readState(w.id) !== "reading") return false;
+    if (state.wSum === "已看" && !sumState(w.id)) return false;
+    if (state.wSum === "未看" && sumState(w.id)) return false;
     return true;
   }
   function sortWorks(list) {
@@ -5431,6 +9924,7 @@
       state.wAward = "全部";
       state.wSort = "year";
       state.wRead = "全部";
+      state.wSum = "全部";
       lastAuthorId = a.id;
     }
 
@@ -5444,7 +9938,7 @@
       metrics += '<span class="metric" title="该作家在 Wikidata 中被多少个语言版本收录">收录语种 <b>' + nb.wiki_languages + '</b></span>';
     }
     metrics += '<span class="metric" title="本数据集中收录的作品数量">作品 <b>' + a.works.length + '</b></span>';
-    metrics += '<span class="metric" id="readProg" title="阅读进度：只统计主作品（集子与独立作品），收录单篇不计入">' +
+    metrics += '<span class="metric" id="readProg" title="阅读进度：已读与原书状态、简介已看均为本地标记；分母只统计主作品（集子与独立作品），收录单篇不计入">' +
       progressText(a) + '</span>';
     metrics += '<span class="metric" title="活跃年份：' + a.era.active_years.join("–") + '">活跃年份 <b>' + a.era.active_years.join("–") + '</b></span>';
 
@@ -5514,10 +10008,16 @@
               return chip(v, v === "全部" ? "全部" : v, state.wAward === v, v === "获奖" ? "仅显示作品本身获奖的作品" : "");
             }).join("") +
           '</div>' +
-          '<span class="label" style="font-size:12px;color:var(--ink-3);margin-left:8px">阅读</span>' +
+          '<span class="label" style="font-size:12px;color:var(--ink-3);margin-left:8px">原书</span>' +
           '<div class="chips" data-group="wread">' +
-            ["全部", "已读", "未读"].map(function (v) {
-              return chip(v, v, state.wRead === v, v === "全部" ? "" : "按本地标记过滤：" + v);
+            ["全部", "未读", "想读", "在读", "已读"].map(function (v) {
+              return chip(v, v, state.wRead === v, v === "全部" ? "" : "按本地原书状态过滤：" + v);
+            }).join("") +
+          '</div>' +
+          '<span class="label" style="font-size:12px;color:var(--ink-3);margin-left:8px">简介</span>' +
+          '<div class="chips" data-group="wsum">' +
+            ["全部", "未看", "已看"].map(function (v) {
+              return chip(v, v, state.wSum === v, v === "全部" ? "" : "按本地简介标记过滤：" + v);
             }).join("") +
           '</div>' +
         '</div>' +
@@ -5558,21 +10058,23 @@
             awards +
           '</div>' +
         '</div>' +
-        '<p class="w-sig serif">' + esc(st.significance || "") + '</p>' +
-        '<ul class="three">' +
-          '<li><b>设定</b><span>' + esc(st.setting || "—") + '</span></li>' +
-          '<li><b>冲突</b><span>' + esc(st.conflict || "—") + '</span></li>' +
-          '<li><b>意义</b><span>' + esc(st.significance || "—") + '</span></li>' +
-        '</ul>' +
-        '<button class="expand" data-expand="1" aria-expanded="false">展开简介与来源</button>' +
-        '<div class="more" hidden>' +
-          '<p>' + esc(s.raw || "") + '</p>' +
-          '<p class="src">简介来源：' +
-            (s.source_url
-              ? '<a href="' + esc(s.source_url) + '" target="_blank" rel="noopener" title="' + esc(s.source_url) + '">' +
-                  esc(s.source || "链接") + " ↗" + '</a>'
-              : esc(s.source || "未标注") + "（暂无链接）") +
-          '</p></div>' +
+        (s.raw || st.significance
+          ? '<p class="w-sig serif">' + esc(st.significance || "") + '</p>' +
+            '<ul class="three">' +
+              '<li><b>设定</b><span>' + esc(st.setting || "—") + '</span></li>' +
+              '<li><b>冲突</b><span>' + esc(st.conflict || "—") + '</span></li>' +
+              '<li><b>意义</b><span>' + esc(st.significance || "—") + '</span></li>' +
+            '</ul>' +
+            '<button class="expand" data-expand="1" aria-expanded="false">展开简介与来源</button>' +
+            '<div class="more" hidden>' +
+              '<p>' + esc(s.raw || "") + '</p>' +
+              '<p class="src">简介来源：' +
+                (s.source_url
+                  ? '<a href="' + esc(s.source_url) + '" target="_blank" rel="noopener" title="' + esc(s.source_url) + '">' +
+                      esc(s.source || "链接") + " ↗" + '</a>'
+                  : esc(s.source || "未标注") + "（暂无链接）") +
+              '</p></div>'
+          : '<p class="w-sig dim">该作品仅录入书目骨架，简介待补充</p>') +
         '<div class="w-foot">' +
           '<div class="kws">' + w.keywords.map(function (k) { return "<span>#" + esc(k) + "</span>"; }).join("") + '</div>' +
           '<div class="stats" title="' + esc(tip) + '">' +
@@ -5580,7 +10082,7 @@
             '<span>' + (n.wiki_languages != null ? n.wiki_languages + " 语种" : "") + '</span>' +
           '</div>' +
         '</div>' +
-        readBtns(w) +
+        readBtns(w, a) +
         ((w.mentions && w.mentions.length)
           ? '<div class="mentions">' + w.mentions.map(function (m) { return "<span>" + esc(m) + "</span>"; }).join("") + '</div>'
           : '') +
@@ -5691,8 +10193,24 @@
       var aur = hmr ? byId(decodeURIComponent(hmr[1])) : null;
       var pg = document.getElementById("readProg");
       if (aur && pg) pg.textContent = progressText(aur);
-      // 「只看已读 / 未读」状态下需要重新过滤
-      if (aur && state.wRead !== "全部") paintWorks(aur);
+      // 「按原书状态 / 简介状态」筛选时需要重新过滤
+      if (aur && (state.wRead !== "全部" || state.wSum !== "全部")) paintWorks(aur);
+      return;
+    }
+    var sb = e.target.closest("[data-sum]");
+    if (sb) {
+      var sid = sb.getAttribute("data-sum");
+      toggleSum(sid);
+      sb.classList.toggle("on", sumState(sid));
+      sb.textContent = sumState(sid) ? "✓ 简介已看" : "简介已看";
+      sb.setAttribute("title", sumState(sid)
+        ? "点击取消「简介已看」标记"
+        : "标记「简介已看」；展开简介不会自动标记，需手动点此按钮");
+      var hms = /^#\/author\/([^?]+)/.exec(location.hash || "");
+      var aus = hms ? byId(decodeURIComponent(hms[1])) : null;
+      var pgs = document.getElementById("readProg");
+      if (aus && pgs) pgs.textContent = progressText(aus);
+      if (aus && (state.wRead !== "全部" || state.wSum !== "全部")) paintWorks(aus);
       return;
     }
     var tg = e.target.closest("[data-toggle]");
@@ -5719,7 +10237,7 @@
       var au = hm0 ? byId(decodeURIComponent(hm0[1])) : null;
       if (au) {
         var box = document.querySelector('.entries[data-panel="' + coll + '"] .entry-list');
-        if (box) box.innerHTML = sortEntries(entriesOf(au, coll), mode).map(entryCard).join("");
+        if (box) box.innerHTML = sortEntries(entriesOf(au, coll), mode).map(function (x) { return entryCard(x, au); }).join("");
       }
       return;
     }
@@ -5738,6 +10256,7 @@
     else if (group === "waward") { state.wAward = val; }
     else if (group === "nregion") { state.nRegion = val; }
     else if (group === "wread") { state.wRead = val; }
+    else if (group === "wsum") { state.wSum = val; }
 
     c.parentNode.querySelectorAll(".chip").forEach(function (x) {
       x.classList.toggle("on", x === c);

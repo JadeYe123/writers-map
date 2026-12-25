@@ -39,7 +39,7 @@
       {
         "title": "查拉图斯特拉如是说",
         "author_name": "尼采",
-        "author_id": null,
+        "author_id": "friedrich-nietzsche",
         "reason": "以诗体宣告「上帝已死」，提出超人与永恒轮回，影响整个二十世纪思想。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%9F%A5%E6%8B%89%E5%9B%BE%E6%96%AF%E7%89%B9%E6%8B%89%E5%A6%82%E6%98%AF%E8%AF%B4%20%E5%B0%BC%E9%87%87"
@@ -55,7 +55,7 @@
       {
         "title": "逻辑哲学论",
         "author_name": "维特根斯坦",
-        "author_id": null,
+        "author_id": "ludwig-wittgenstein",
         "reason": "用格言式命题划出语言的界限，是分析哲学的分水岭。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E9%80%BB%E8%BE%91%E5%93%B2%E5%AD%A6%E8%AE%BA%20%E7%BB%B4%E7%89%B9%E6%A0%B9%E6%96%AF%E5%9D%A6"
@@ -63,7 +63,7 @@
       {
         "title": "西方哲学史",
         "author_name": "伯特兰·罗素",
-        "author_id": null,
+        "author_id": "bertrand-russell",
         "reason": "把哲学史写成思想与时代互动的通史，是入门者最常用的地图。",
         "difficulty": "入门",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%A5%BF%E6%96%B9%E5%93%B2%E5%AD%A6%E5%8F%B2%20%E4%BC%AF%E7%89%B9%E5%85%B0%C2%B7%E7%BD%97%E7%B4%A0"
@@ -189,7 +189,7 @@
       {
         "title": "城堡",
         "author_name": "弗兰茨·卡夫卡",
-        "author_id": null,
+        "author_id": "franz-kafka",
         "reason": "以未完成的叙事呈现现代人的徒劳与荒诞，二十世纪文学的母题来源。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%9F%8E%E5%A0%A1%20%E5%BC%97%E5%85%B0%E8%8C%A8%C2%B7%E5%8D%A1%E5%A4%AB%E5%8D%A1"
@@ -212,7 +212,7 @@
       {
         "title": "物种起源",
         "author_name": "查尔斯·达尔文",
-        "author_id": null,
+        "author_id": "charles-darwin",
         "reason": "以自然选择解释生命多样性，改变了人对自身位置的理解。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%89%A9%E7%A7%8D%E8%B5%B7%E6%BA%90%20%E6%9F%A5%E5%B0%94%E6%96%AF%C2%B7%E8%BE%BE%E5%B0%94%E6%96%87"
@@ -228,7 +228,7 @@
       {
         "title": "狭义与广义相对论浅说",
         "author_name": "阿尔伯特·爱因斯坦",
-        "author_id": null,
+        "author_id": "albert-einstein",
         "reason": "由提出者本人写的通俗导论，理解相对论最直接的一手材料。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%8B%AD%E4%B9%89%E4%B8%8E%E5%B9%BF%E4%B9%89%E7%9B%B8%E5%AF%B9%E8%AE%BA%E6%B5%85%E8%AF%B4%20%E9%98%BF%E5%B0%94%E4%BC%AF%E7%89%B9%C2%B7%E7%88%B1%E5%9B%A0%E6%96%AF%E5%9D%A6"
@@ -236,7 +236,7 @@
       {
         "title": "宇宙",
         "author_name": "卡尔·萨根",
-        "author_id": null,
+        "author_id": "carl-sagan",
         "reason": "以天文尺度串联科学史与文明史，影响了几代人的科学兴趣。",
         "difficulty": "入门",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%AE%87%E5%AE%99%20%E5%8D%A1%E5%B0%94%C2%B7%E8%90%A8%E6%A0%B9"
@@ -275,7 +275,7 @@
       {
         "title": "新教伦理与资本主义精神",
         "author_name": "马克斯·韦伯",
-        "author_id": null,
+        "author_id": "max-weber",
         "reason": "把观念与经济活动联系起来，确立了比较社会学的提问方式。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%96%B0%E6%95%99%E4%BC%A6%E7%90%86%E4%B8%8E%E8%B5%84%E6%9C%AC%E4%B8%BB%E4%B9%89%E7%B2%BE%E7%A5%9E%20%E9%A9%AC%E5%85%8B%E6%96%AF%C2%B7%E9%9F%A6%E4%BC%AF"
@@ -283,8 +283,8 @@
       {
         "title": "自杀论",
         "author_name": "埃米尔·涂尔干",
-        "author_id": null,
-        "reason": "用统计数据证明自杀是社会事实，实证社会学的範例。",
+        "author_id": "emile-durkheim",
+        "reason": "用统计数据证明自杀是社会事实，实证社会学的范例。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%87%AA%E6%9D%80%E8%AE%BA%20%E5%9F%83%E7%B1%B3%E5%B0%94%C2%B7%E6%B6%82%E5%B0%94%E5%B9%B2"
       },
@@ -299,7 +299,7 @@
       {
         "title": "规训与惩罚",
         "author_name": "米歇尔·福柯",
-        "author_id": null,
+        "author_id": "michel-foucault",
         "reason": "揭示现代权力如何通过规训技术作用于身体，影响远超社会学。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%A7%84%E8%AE%AD%E4%B8%8E%E6%83%A9%E7%BD%9A%20%E7%B1%B3%E6%AD%87%E5%B0%94%C2%B7%E7%A6%8F%E6%9F%AF"
@@ -322,7 +322,7 @@
       {
         "title": "梦的解析",
         "author_name": "西格蒙德·弗洛伊德",
-        "author_id": null,
+        "author_id": "sigmund-freud",
         "reason": "精神分析的奠基文本，提供了一套解释无意识的语言。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%A2%A6%E7%9A%84%E8%A7%A3%E6%9E%90%20%E8%A5%BF%E6%A0%BC%E8%92%99%E5%BE%B7%C2%B7%E5%BC%97%E6%B4%9B%E4%BC%8A%E5%BE%B7"
@@ -385,7 +385,7 @@
       {
         "title": "资本论",
         "author_name": "卡尔·马克思",
-        "author_id": null,
+        "author_id": "karl-marx",
         "reason": "以剩余价值解释资本积累，是理解十九世纪以来社会冲突的关键文本。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%B5%84%E6%9C%AC%E8%AE%BA%20%E5%8D%A1%E5%B0%94%C2%B7%E9%A9%AC%E5%85%8B%E6%80%9D"
@@ -393,7 +393,7 @@
       {
         "title": "就业、利息和货币通论",
         "author_name": "约翰·梅纳德·凯恩斯",
-        "author_id": null,
+        "author_id": "john-maynard-keynes",
         "reason": "宏观经济学的奠基之作，重新定义了政府在经济中的角色。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%B0%B1%E4%B8%9A%E3%80%81%E5%88%A9%E6%81%AF%E5%92%8C%E8%B4%A7%E5%B8%81%E9%80%9A%E8%AE%BA%20%E7%BA%A6%E7%BF%B0%C2%B7%E6%A2%85%E7%BA%B3%E5%BE%B7%C2%B7%E5%87%AF%E6%81%A9%E6%96%AF"
@@ -566,7 +566,7 @@
       {
         "title": "数学原理",
         "author_name": "伯特兰·罗素",
-        "author_id": null,
+        "author_id": "bertrand-russell",
         "reason": "试图把数学归约为逻辑，二十世纪数理逻辑的里程碑。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%95%B0%E5%AD%A6%E5%8E%9F%E7%90%86%20%E4%BC%AF%E7%89%B9%E5%85%B0%C2%B7%E7%BD%97%E7%B4%A0"

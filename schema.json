@@ -15,6 +15,46 @@
     },
     "nullableNumber": { "type": ["number", "null"] },
     "stringArray": { "type": "array", "items": { "type": "string" } },
+    "mentionLabel": {
+      "type": "string",
+      "description": "受控提及标签，避免自由文本造成不可比",
+      "enum": [
+        "中国统编教材收录",
+        "中国教育部阅读指导目录",
+        "中国高考高频",
+        "香港DSE指定文言",
+        "美国高中English常见必读",
+        "AP Literature常见文本",
+        "IB常见文本",
+        "学科经典阅读",
+        "体裁里程碑",
+        "常见书单",
+        "高频提及",
+        "待核验"
+      ]
+    },
+    "mentionsDetail": {
+      "type": "array",
+      "description": "mentions 中每个标签对应的明细：维度、所属体系、地区、学段、权威等级与备注",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "dimension", "authority", "note"],
+        "properties": {
+          "label": { "$ref": "#/$defs/mentionLabel" },
+          "dimension": { "type": "string", "enum": ["education", "discipline", "history", "general"] },
+          "system": { "type": ["string", "null"] },
+          "region": { "type": ["string", "null"] },
+          "stage": { "type": ["string", "null"] },
+          "authority": {
+            "type": "string",
+            "enum": ["official", "common_recommendation", "discipline_consensus", "milestone", "unverified"]
+          },
+          "year": { "type": ["integer", "null"] },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "award": {
       "type": "object",
       "additionalProperties": false,
@@ -194,7 +234,12 @@
           }
         },
         "awards": { "type": "array", "items": { "$ref": "#/$defs/award" } },
-        "mentions": { "$ref": "#/$defs/stringArray" },
+        "mentions": {
+          "type": "array",
+          "description": "受控提及标签；每个标签可在 mentions_detail 中给出对应明细",
+          "items": { "$ref": "#/$defs/mentionLabel" }
+        },
+        "mentions_detail": { "$ref": "#/$defs/mentionsDetail" },
         "part_of": {
           "type": ["string", "null"],
           "description": "item_type 为 entry 时必填，指向所属 collection 的 work id"
