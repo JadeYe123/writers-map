@@ -8165,5 +8165,856 @@
     ],
     "sources": [],
     "updated_at": "2026-12-25"
+  },
+  {
+    "id": "cao-xueqin",
+    "name": {
+      "zh": "曹雪芹",
+      "original": "Cao Xueqin",
+      "aliases": [
+        "曹霑",
+        "雪芹"
+      ]
+    },
+    "life": {
+      "birth": 1715,
+      "death": 1763
+    },
+    "nationality": {
+      "country": "中国",
+      "region": "亚洲",
+      "language": "中文"
+    },
+    "era": {
+      "century": "18世纪",
+      "active_years": [
+        1740,
+        1763
+      ],
+      "movement": [
+        "章回小说",
+        "世情小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "诗词"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以一部未完成的家族史诗写尽繁华与幻灭的清代小说家",
+    "bio": {
+      "raw": "名霑，字梦阮，号雪芹，约1715年生于江宁一个世代为官的旗人家庭，祖父曹寅曾任江宁织造，家世与康熙南巡关系密切。雍正年间家产被抄，家族迁回北京，由盛转衰的经历成为他日后写作的底色。他晚年居于北京西郊，生活困顿，以卖画与友人接济度日，用十余年时间反复增删《石头记》。全书未及完稿，他于1763年前后去世，仅存前八十回抄本流传。此后程伟元、高鹗整理补足一百二十回，1791年以活字排印，世称程甲本。",
+      "timeline": [
+        {
+          "year": 1727,
+          "event": "曹家被抄，迁居北京",
+          "impact": "由盛转衰的家族经验成为《红楼梦》的底色"
+        },
+        {
+          "year": 1750,
+          "event": "在北京西郊写作《石头记》",
+          "impact": "以抄本形式在友人间流传，形成脂评系统"
+        },
+        {
+          "year": 1791,
+          "event": "程甲本刊行",
+          "impact": "一百二十回本成为后世通行读本"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "cao-hongloumeng-1791",
+        "title": {
+          "zh": "红楼梦",
+          "original": "Dream of the Red Chamber"
+        },
+        "year": 1791,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "章回"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以贾、史、王、薛四大家族的兴衰为背景，围绕贾宝玉、林黛玉、薛宝钗的情感与婚姻展开。大观园的兴建与诗社聚会写尽贵族生活的精致，抄检大观园、元妃薨逝、贾府被抄则一步步走向败落。宝玉厌弃功名，黛玉以诗与泪自守，宝钗以理处世，三人关系牵出对情感、礼法与命运的不同态度。全书以「假作真时真亦假」的框架和大量诗词曲赋，把日常细节与宿命感交织，被视为中国古典长篇小说的顶峰。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "清代贵族贾府的荣宁二府与大观园，从极盛写到抄家败落",
+            "conflict": "宝玉对真情与自由的坚持，与家族礼法、功名期待之间的冲突",
+            "significance": "以家族史写世情与幻灭，是中国古典小说艺术成就的最高代表"
+          }
+        },
+        "keywords": [
+          "大观园",
+          "家族兴衰",
+          "章回体",
+          "宝黛"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "plato",
+    "name": {
+      "zh": "柏拉图",
+      "original": "Plato",
+      "aliases": [
+        "Πλάτων"
+      ]
+    },
+    "life": {
+      "birth": -427,
+      "death": -347
+    },
+    "nationality": {
+      "country": "古希腊",
+      "region": "欧洲",
+      "language": "古希腊语"
+    },
+    "era": {
+      "century": "公元前",
+      "active_years": [
+        -407,
+        -347
+      ],
+      "movement": [
+        "理念论",
+        "古希腊哲学"
+      ]
+    },
+    "genres": [
+      "哲学",
+      "对话录"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以对话体提出理念论、为西方哲学奠定问题框架的雅典哲人",
+    "bio": {
+      "raw": "约公元前427年生于雅典贵族家庭，青年时亲历伯罗奔尼撒战争与雅典政局动荡。他是苏格拉底的学生，苏格拉底于公元前399年被处死后离开雅典，游历埃及、南意大利，接触毕达哥拉斯学派。约公元前387年在雅典城外创立学园，讲授哲学与数学，前后主持约四十年。他以对话体写作，早期作品多记录苏格拉底的诘问，中后期则提出理念论、灵魂三分与理想城邦的构想。《理想国》《会饮篇》《斐多篇》等对话构成西方哲学最早的系统文本，影响延续两千余年。",
+      "timeline": [
+        {
+          "year": -399,
+          "event": "苏格拉底被处死",
+          "impact": "促使柏拉图转向以对话写作捍卫哲学生活"
+        },
+        {
+          "year": -387,
+          "event": "创立学园",
+          "impact": "建立西方最早的高等教育机构之一"
+        },
+        {
+          "year": -375,
+          "event": "完成《理想国》",
+          "impact": "提出理念论与理想城邦，奠定政治哲学议题"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "plato-republic-c375bc",
+        "title": {
+          "zh": "理想国",
+          "original": "Πολιτεία"
+        },
+        "year": -375,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "哲学",
+          "政治"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书以苏格拉底与友人的对话展开，核心问题是「什么是正义」。讨论从个人品格延伸到城邦结构，提出城邦应由通晓善的哲人治理，护卫者阶层实行共产与公育，以消除私利对公共判断的干扰。第七卷的洞穴之喻以囚徒看影子比喻感官世界的局限，说明教育是转向而非灌输。书中还讨论灵魂的三部分、诗与模仿的危害，以及正义者是否幸福。它把形而上学、认识论与政治理论合为一体，是西方政治哲学的源头文本。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "雅典的对话场景，从个人正义的追问推进到理想城邦的整体构想",
+            "conflict": "哲学家对真理的追求与城邦现实政治、公众意见之间的张力",
+            "significance": "提出理念论与哲人王构想，奠定西方政治哲学与认识论的基本问题"
+          }
+        },
+        "keywords": [
+          "理念论",
+          "洞穴之喻",
+          "正义",
+          "哲人王"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "confucius",
+    "name": {
+      "zh": "孔子",
+      "original": "Confucius",
+      "aliases": [
+        "孔丘",
+        "仲尼"
+      ]
+    },
+    "life": {
+      "birth": -551,
+      "death": -479
+    },
+    "nationality": {
+      "country": "中国",
+      "region": "亚洲",
+      "language": "中文"
+    },
+    "era": {
+      "century": "先秦",
+      "active_years": [
+        -531,
+        -479
+      ],
+      "movement": [
+        "儒家"
+      ]
+    },
+    "genres": [
+      "哲学",
+      "伦理",
+      "教育"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以仁与礼重建人间秩序的儒家学派创始人",
+    "bio": {
+      "raw": "名丘，字仲尼，公元前551年生于鲁国陬邑，父亲早逝，家境贫寒。年轻时做过管仓廪、管牛羊的小吏，后聚徒讲学，主张有教无类，弟子相传三千，贤者七十二。五十岁前后一度出任鲁国司寇，因政见不合去职，率弟子周游卫、陈、蔡等国十四年，未得任用。晚年返鲁整理诗书，删定礼乐，整理《春秋》。他罕言性与天道，重点在仁、礼、君子与为政以德，其言行由弟子及再传弟子辑为《论语》。公元前479年去世。",
+      "timeline": [
+        {
+          "year": -531,
+          "event": "开始聚徒讲学",
+          "impact": "开创私人讲学传统，主张有教无类"
+        },
+        {
+          "year": -497,
+          "event": "率弟子周游列国",
+          "impact": "十四年间传播政治理想，屡遭困厄"
+        },
+        {
+          "year": -479,
+          "event": "去世，弟子辑录言行",
+          "impact": "形成《论语》，成为儒家基本经典"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "confucius-analects-c400bc",
+        "title": {
+          "zh": "论语",
+          "original": "The Analects"
+        },
+        "year": -400,
+        "type": "哲学著作",
+        "item_type": "collection",
+        "summary_depth": "full",
+        "genres": [
+          "哲学",
+          "伦理"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "《论语》由孔子弟子及再传弟子辑录，共二十篇，多为短章对话与语录。全书以「仁」为核心，讲「克己复礼为仁」「己所不欲，勿施于人」，把伦理落实在具体的人际关系与日常举止中。论为政则主张「为政以德」，论学则强调「学而时习之」「知之者不如好之者」。书中也记录孔子对弟子的评价与生活细节，使人格形象与思想主张相互印证。它语言简净、可诵可引，自汉代起成为士人必读，塑造了中国两千年的教育、伦理与政治观念。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "春秋末年的鲁国与周游列国的途中，师生问答与日常言行",
+            "conflict": "以仁礼重建秩序的理想与礼崩乐坏的现实政治之间",
+            "significance": "确立儒家核心概念与教育理念，是中国思想最基本的经典文本"
+          }
+        },
+        "keywords": [
+          "仁",
+          "礼",
+          "君子",
+          "有教无类"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "immanuel-kant",
+    "name": {
+      "zh": "康德",
+      "original": "Immanuel Kant",
+      "aliases": [
+        "伊曼努尔·康德"
+      ]
+    },
+    "life": {
+      "birth": 1724,
+      "death": 1804
+    },
+    "nationality": {
+      "country": "德国",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "18世纪",
+      "active_years": [
+        1755,
+        1804
+      ],
+      "movement": [
+        "德国古典哲学",
+        "先验唯心论"
+      ]
+    },
+    "genres": [
+      "哲学",
+      "伦理学",
+      "美学"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以三大批判划定理性边界、重建道德法则的德国哲学家",
+    "bio": {
+      "raw": "1724年生于东普鲁士柯尼斯堡，一生几乎未离开该城。1740年入柯尼斯堡大学，学习哲学、数学与自然科学，父亲去世后做过家庭教师。1755年获学位并在母校任教，先讲授自然科学，后转向哲学。1770年任逻辑学与形而上学教授。此后沉默十余年，1781年出版《纯粹理性批判》，随后有《实践理性批判》《判断力批判》，系统处理认识、道德与审美三个领域。他提出人为自然立法、道德法则源于实践理性，并把启蒙界定为「脱离自己招致的不成熟状态」。1804年去世。",
+      "timeline": [
+        {
+          "year": 1781,
+          "event": "《纯粹理性批判》出版",
+          "impact": "以先验哲学重新划定人类认识的范围"
+        },
+        {
+          "year": 1788,
+          "event": "《实践理性批判》出版",
+          "impact": "以绝对命令确立道德法则的普遍性"
+        },
+        {
+          "year": 1790,
+          "event": "《判断力批判》出版",
+          "impact": "连接自然与自由，建立现代美学框架"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "kant-critique-pure-reason-1781",
+        "title": {
+          "zh": "纯粹理性批判",
+          "original": "Kritik der reinen Vernunft"
+        },
+        "year": 1781,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "哲学",
+          "认识论"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "本书要回答「先天综合判断如何可能」。康德主张，经验对象必须通过时空这两种直观形式与因果等知性范畴才能被我们认识，因此知识既非纯粹来自感官，也非天赋观念，而是感性与知性合作的结果。他把这称为「哥白尼式革命」：不是认识去符合对象，而是对象符合我们的认识条件。由此，物自体不可知，传统形而上学的许多命题超出经验界限而陷入二律背反。全书结构艰涩、术语密集，却为此后两百年的认识论划定了讨论范围。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "对理性能力本身进行法庭式审查，区分现象与物自体两个层面",
+            "conflict": "理性渴望认识终极对象，却受限于时空与范畴所构成的经验条件",
+            "significance": "以先验哲学重划知识边界，是近代认识论的决定性转折"
+          }
+        },
+        "keywords": [
+          "先验",
+          "物自体",
+          "范畴",
+          "二律背反"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "sima-qian",
+    "name": {
+      "zh": "司马迁",
+      "original": "Sima Qian",
+      "aliases": [
+        "太史公",
+        "子长"
+      ]
+    },
+    "life": {
+      "birth": -145,
+      "death": -86
+    },
+    "nationality": {
+      "country": "中国",
+      "region": "亚洲",
+      "language": "中文"
+    },
+    "era": {
+      "century": "公元前",
+      "active_years": [
+        -125,
+        -91
+      ],
+      "movement": [
+        "史传文学",
+        "纪传体"
+      ]
+    },
+    "genres": [
+      "史书",
+      "散文"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以纪传体通史为三千年人物立传、成一家之言的西汉史家",
+    "bio": {
+      "raw": "约公元前145年生于左冯翊夏阳，父亲司马谈任太史令，曾嘱他续修史书。他十岁诵古文，二十岁漫游江淮、会稽、沅湘，考察古迹与民俗。元封三年继任太史令，太初元年参与改历，随后开始著述。天汉二年因替李陵辩解获罪，遭受宫刑，出狱后任中书令，忍辱完成全书。所著《太史公书》后称《史记》，记事自黄帝至汉武帝，开创以本纪、表、书、世家、列传构成的纪传体。约公元前86年去世，该书在他身后由外孙杨恽公之于世。",
+      "timeline": [
+        {
+          "year": -108,
+          "event": "继任太史令",
+          "impact": "得以遍览皇家藏书，为著述积累材料"
+        },
+        {
+          "year": -99,
+          "event": "因李陵事获罪受刑",
+          "impact": "以「发愤著书」完成未竟之业，深刻影响全书笔调"
+        },
+        {
+          "year": -91,
+          "event": "《史记》基本完成",
+          "impact": "开创纪传体通史，成为后世正史的体例范本"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "simaqian-shiji-c91bc",
+        "title": {
+          "zh": "史记",
+          "original": "Records of the Grand Historian"
+        },
+        "year": -91,
+        "type": "史书",
+        "item_type": "collection",
+        "summary_depth": "full",
+        "genres": [
+          "史书",
+          "传记"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "《史记》一百三十篇，记事上起传说中的黄帝，下至汉武帝太初年间，跨度约三千年。全书由本纪、表、书、世家、列传五体构成，以人物为中心叙述历史，帝王入本纪，诸侯与重要家族入世家，各色人物入列传。司马迁常在篇末以「太史公曰」发表评断，也大量采用口语、细节与对话，使项羽、信陵君、李广等形象鲜明可感。他自称要「究天人之际，通古今之变，成一家之言」，书中有对酷吏、游侠、货殖的记录，也有对皇权的委婉批评。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "上起黄帝下至汉武帝的三千年历史，以人物传记为叙述骨架",
+            "conflict": "史家求真的责任与政治压力、个人屈辱之间的张力",
+            "significance": "开创纪传体通史，确立此后两千年正史的基本体例"
+          }
+        },
+        "keywords": [
+          "纪传体",
+          "本纪",
+          "列传",
+          "太史公曰"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "herodotus",
+    "name": {
+      "zh": "希罗多德",
+      "original": "Herodotus",
+      "aliases": [
+        "Ἡρόδοτος"
+      ]
+    },
+    "life": {
+      "birth": -484,
+      "death": -425
+    },
+    "nationality": {
+      "country": "古希腊",
+      "region": "欧洲",
+      "language": "古希腊语"
+    },
+    "era": {
+      "century": "公元前",
+      "active_years": [
+        -460,
+        -425
+      ],
+      "movement": [
+        "古希腊史学"
+      ]
+    },
+    "genres": [
+      "史书",
+      "民族志"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以「探究」为方法记录希波战争与周边民族的西方史学之父",
+    "bio": {
+      "raw": "约公元前484年生于小亚细亚的哈利卡纳苏斯，家族与当地政治冲突有关，他因此长期流亡。他游历埃及、两河流域、黑海沿岸与希腊各地，考察风俗、地理与神庙，收集口述材料。约公元前447年定居雅典，与伯里克利圈中人往来，后参与在图里伊建立殖民城邦。他用伊奥尼亚方言写作《历史》，以希波战争为主线，插入对埃及、波斯、斯基泰等民族的长篇记述，自称写作目的是使人类的功业不致因年深日久而湮没。约公元前425年去世。",
+      "timeline": [
+        {
+          "year": -447,
+          "event": "定居雅典并公开朗读作品",
+          "impact": "接触雅典政治与文化圈，获得写作资源"
+        },
+        {
+          "year": -440,
+          "event": "游历埃及与东方各地",
+          "impact": "积累民族志材料，形成比较视野"
+        },
+        {
+          "year": -430,
+          "event": "《历史》成书",
+          "impact": "确立以探究为核心的叙事史学传统"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "herodotus-histories-c430bc",
+        "title": {
+          "zh": "历史",
+          "original": "Ἱστορίαι"
+        },
+        "year": -430,
+        "type": "史书",
+        "item_type": "collection",
+        "summary_depth": "full",
+        "genres": [
+          "史书",
+          "民族志"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书九卷，以希腊与波斯之间的冲突为主线，从公元前6世纪波斯帝国的扩张写到公元前479年希腊联军的胜利。开篇即声明要记录希腊人与异邦人的伟大功业，并探究他们相互争斗的原因。叙述中大量插入埃及的尼罗河泛滥、巴比伦的城墙、斯基泰人的习俗、吕底亚王克洛伊索斯的故事，材料来自亲历、访谈与传闻。希罗多德常并列不同说法，让读者自行判断，也会给出自己的取舍理由。这种广采异闻又不掩饰不确定性的写法，使他被称为「史学之父」，也让该书成为古代世界最重要的民族志文本之一。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "公元前6至前5世纪的地中海与近东，从波斯扩张到希波战争",
+            "conflict": "自由城邦希腊与专制帝国波斯之间的对抗及其背后的制度差异",
+            "significance": "以探究方法记录战争与异邦风俗，奠定西方叙事史学的传统"
+          }
+        },
+        "keywords": [
+          "希波战争",
+          "民族志",
+          "探究",
+          "波斯"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "isaac-newton",
+    "name": {
+      "zh": "艾萨克·牛顿",
+      "original": "Isaac Newton",
+      "aliases": [
+        "牛顿"
+      ]
+    },
+    "life": {
+      "birth": 1643,
+      "death": 1727
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "17-18世纪",
+      "active_years": [
+        1665,
+        1727
+      ],
+      "movement": [
+        "科学革命",
+        "经典力学"
+      ]
+    },
+    "genres": [
+      "科学",
+      "数学",
+      "自然哲学"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以三大运动定律与万有引力统一天地运动的英国物理学家",
+    "bio": {
+      "raw": "1643年生于英格兰林肯郡的伍尔索普，父亲早逝，少年时在乡下务农，后入剑桥三一学院，1665年因瘟疫返乡，其间研究微积分、光学与引力问题。1669年任卢卡斯数学教授。1687年在哈雷的推动下出版《自然哲学的数学原理》，以公理化的方式给出运动定律与万有引力定律，把地面物体与天体的运动纳入同一体系。此后任造币厂厂长、皇家学会会长，晚年转向年代学与神学研究。1704年出版《光学》。1727年去世，葬于威斯敏斯特教堂。",
+      "timeline": [
+        {
+          "year": 1666,
+          "event": "返乡期间研究微积分与光学",
+          "impact": "形成此后力学与数学工作的基础"
+        },
+        {
+          "year": 1687,
+          "event": "《自然哲学的数学原理》出版",
+          "impact": "以万有引力统一天体与地面运动，确立经典力学"
+        },
+        {
+          "year": 1704,
+          "event": "《光学》出版",
+          "impact": "以实验方法研究光的颜色与折射"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "newton-principia-1687",
+        "title": {
+          "zh": "自然哲学的数学原理",
+          "original": "Philosophiæ Naturalis Principia Mathematica"
+        },
+        "year": 1687,
+        "type": "科学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "物理学",
+          "数学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书以仿欧几里得几何的公理结构写成，先给出定义与运动三定律，再由此推出天体与地面物体的运动规律。牛顿证明，使行星沿椭圆轨道运行的力量必指向太阳且与距离平方成反比，进而说明潮汐、岁差、月球运动与彗星轨道。第三卷以「世界体系」为题，用观测数据检验理论。书中刻意采用几何论证而非新发明的微积分，使结论看似从公理必然推出。它把天上与地上的运动统一为同一套定律，成为近代科学最典型的范式，也长期被视为决定论世界观的起点。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "以公理化几何推演行星、月球、潮汐与彗星的运动，统合天地两界",
+            "conflict": "精密观测事实与当时力学解释能力之间的落差，需以新数学与引力概念填补",
+            "significance": "以三大定律与万有引力奠定经典力学，是近代科学革命的集大成之作"
+          }
+        },
+        "keywords": [
+          "万有引力",
+          "运动定律",
+          "公理化",
+          "经典力学"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
   }
 ]
