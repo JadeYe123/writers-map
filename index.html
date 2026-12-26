@@ -381,6 +381,75 @@
     .era-block{width:100%;}
     .t-controls{padding:10px 12px;}
   }
+  /* ---------- 复盘卡片（问答版） ---------- */
+  .rv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+  .rv-stats{font-size:12.5px;color:var(--ink-3);}
+  .rv-stats b{color:var(--ink-2);font-weight:600;}
+  .rv-filterbar{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;}
+  .rv-summary{font-size:12.5px;color:var(--ink-3);}
+  .rv-drawer{position:absolute;top:calc(100% + 8px);left:0;z-index:60;width:min(600px,94vw);
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 14px 44px rgba(30,30,40,.18);padding:16px 18px;}
+  .rv-drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;}
+  .rv-drawer .rv-row{display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+  .rv-drawer .rv-row>span{font-size:12px;color:var(--ink-3);min-width:56px;line-height:26px;}
+  .rv-check{font-size:12.5px;color:var(--ink-2);display:flex;align-items:center;gap:6px;line-height:26px;cursor:pointer;}
+  .rv-deck{position:relative;max-width:620px;margin:26px auto 0;}
+  .rv-sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 4px 22px rgba(30,30,40,.08);padding:24px 26px;}
+  .rv-ghost{position:absolute;inset:0;pointer-events:none;}
+  .rv-ghost.g1{transform:scale(.94) rotate(4deg) translateY(12px);opacity:.5;z-index:1;}
+  .rv-ghost.g2{transform:scale(.89) rotate(-4deg) translateY(22px);opacity:.28;z-index:0;}
+  .rv-current{position:relative;z-index:2;min-height:230px;touch-action:pan-y;user-select:none;}
+  .rv-current.dragging{transition:none;cursor:grabbing;}
+  .rv-current.enter-right{animation:rvInRight .26s ease;}
+  .rv-current.enter-left{animation:rvInLeft .26s ease;}
+  @keyframes rvInRight{from{transform:translateX(56px);opacity:0}to{transform:translateX(0);opacity:1}}
+  @keyframes rvInLeft{from{transform:translateX(-56px);opacity:0}to{transform:translateX(0);opacity:1}}
+  .rv-tag{font-size:11.5px;letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);
+    display:inline-block;padding:2px 10px;border-radius:999px;}
+  .rv-book{font-size:20px;font-weight:600;margin:14px 0 0;}
+  .rv-book small{font-size:12px;color:var(--ink-3);font-weight:400;margin-left:8px;}
+  .rv-hint{font-size:14px;line-height:1.75;color:var(--ink-2);margin:12px 0 0;}
+  .rv-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;}
+  .rv-tip{font-size:12.5px;color:var(--ink-3);margin:14px 0 0;}
+  .rv-tf-line{font-size:17px;line-height:1.8;margin:18px 0 0;}
+  .rv-input{width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid var(--line);
+    border-radius:10px;font-size:15px;margin-top:16px;background:#fff;color:var(--ink);}
+  .rv-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+  .rv-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;}
+  .rv-opts2{grid-template-columns:1fr 1fr;}
+  .rv-opt{display:flex;align-items:center;gap:9px;text-align:left;padding:10px 12px;
+    border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font-size:14px;color:var(--ink);}
+  .rv-opt small{display:block;font-size:11px;color:var(--ink-3);}
+  .rv-opt .num{flex:none;width:20px;height:20px;border-radius:50%;background:var(--line-2);
+    color:var(--ink-3);font-size:11px;display:flex;align-items:center;justify-content:center;}
+  .rv-opt:hover{border-color:var(--accent);}
+  .rv-opt.sel{border-color:var(--accent);background:var(--accent-soft);}
+  .rv-opt.right{border-color:#2e7d32;background:#e9f5ea;}
+  .rv-opt.wrong{border-color:#c62828;background:#fdecea;}
+  .rv-opt.readonly{cursor:default;}
+  .rv-fb{margin-top:16px;font-size:15px;}
+  .rv-fb.ok{color:#2e7d32;}
+  .rv-fb.no{color:#c62828;}
+  .rv-correct{font-size:14px;margin:8px 0 0;color:var(--ink);}
+  .rv-expl{font-size:13px;line-height:1.7;color:var(--ink-2);margin:8px 0 0;}
+  .rv-meta{font-size:12.5px;color:var(--ink-3);margin:10px 0 0;}
+  .rv-conf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px;
+    padding-top:12px;border-top:1px dashed var(--line-2);}
+  .rv-conf>span{font-size:12px;color:var(--ink-3);}
+  .rv-conf .chip{font-size:12px;padding:2px 10px;}
+  .rv-conf-note{color:var(--accent);font-size:12px;}
+
+  .rv-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:620px;margin:20px auto 0;}
+  .rv-empty{font-size:14px;color:var(--ink-3);padding:30px 0;text-align:center;}
+  @media (max-width:680px){
+    .rv-sheet{padding:18px 16px;}
+    .rv-book{font-size:18px;}
+    .rv-opts{grid-template-columns:1fr;}
+    .rv-opts2{grid-template-columns:1fr 1fr;}
+    .rv-drawer{width:94vw;}
+  }
 </style>
 </head>
 <body>
@@ -392,6 +461,7 @@
       <a href="#/" data-nav="list">作家列表</a>
       <a href="#/timeline" data-nav="timeline">时间线</a>
       <a href="#/fields" data-nav="fields">领域书单</a>
+      <a href="#/cards" data-nav="cards">复盘卡片</a>
       <a href="#/about" data-nav="about">关于</a>
     </nav>
     <span class="src" id="srcLabel"></span>
@@ -12378,6 +12448,652 @@
   }
 
   /* ---------- 路由与事件 ---------- */
+  /* ---------- 复盘卡片（问答版） ---------- */
+  var RV_KEY = "review_cards_v2";
+  var rv = {
+    init: false,
+    kind: "work", genre: "全部", read: "全部", sum: "全部", entry: true,
+    qtype: "mixed", drill: "全部",
+    drawer: false, genreMore: false,
+    pool: [], deck: [], idx: 0,
+    session: { drawn: 0, correct: 0, wrong: 0, streak: 0 }
+  };
+  var RV_TYPES = [
+    ["mixed", "混合"], ["text", "猜作者·文本"], ["choice", "猜作者·多选"], ["tf", "对错题"],
+    ["worktext", "猜作品·文本"], ["workchoice", "猜作品·多选"],
+    ["genre", "猜体裁"], ["era", "猜年代"], ["movement", "猜流派"], ["collection", "猜集子"]
+  ];
+  var RV_GENRES = ["小说", "诗歌", "戏剧", "随笔", "哲学", "历史", "科学", "社科"];
+  var RV_ERAS = ["先秦", "公元前", "1-10世纪", "11-15世纪", "16-18世纪", "19世纪", "20世纪", "21世纪"];
+
+  function rvRecords() {
+    try {
+      var o = JSON.parse(localStorage.getItem(RV_KEY) || "{}");
+      return (o && o.records) || {};
+    } catch (e) { return {}; }
+  }
+  function rvWrite(mut) {
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem(RV_KEY) || "{}") || {}; } catch (e) { o = {}; }
+    o.version = 2;
+    o.records = o.records || {};
+    mut(o.records);
+    try { localStorage.setItem(RV_KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  function rvSaveAnswer(key, qtype, ok) {
+    rvWrite(function (recs) {
+      var r = recs[key] || { correct: 0, wrong: 0, streak: 0, history: [] };
+      if (ok) { r.correct = (r.correct || 0) + 1; r.streak = (r.streak || 0) + 1; }
+      else { r.wrong = (r.wrong || 0) + 1; r.streak = 0; }
+      r.last_ts = Date.now();
+      r.history = (r.history || []).concat([{ qtype: qtype, ok: ok, ts: r.last_ts }]).slice(-20);
+      recs[key] = r;
+    });
+  }
+  function rvSaveConf(key, conf) {
+    rvWrite(function (recs) {
+      var r = recs[key] || { correct: 0, wrong: 0, streak: 0, history: [] };
+      r.confidence = conf;
+      r.last_ts = Date.now();
+      recs[key] = r;
+    });
+  }
+  function rvNorm(s) {
+    return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[\s\u00a0\-·•.,，。、:：;；'’‘"“”()（）\[\]【】《》<>!?！？\/\\|_]+/g, "");
+  }
+  function rvNames(a) {
+    return [a.name.zh, a.name.original].concat(a.name.aliases || []).filter(Boolean);
+  }
+  function rvMatchNames(input, names) {
+    var t = rvNorm(input);
+    if (!t) return false;
+    var ns = names.filter(Boolean).map(rvNorm);
+    if (ns.indexOf(t) >= 0) return true;
+    if (t.length >= 2) return ns.some(function (n) { return n.indexOf(t) >= 0; });
+    return false;
+  }
+  function rvGenres() {
+    var cnt = {};
+    DB.forEach(function (a) {
+      var all = (a.genres || []).slice();
+      (a.works || []).forEach(function (w) { all = all.concat(w.genres || []); });
+      all.forEach(function (g) { if (g) cnt[g] = (cnt[g] || 0) + 1; });
+    });
+    return Object.keys(cnt).sort(function (x, y) { return cnt[y] - cnt[x]; });
+  }
+  function rvStructured(w, k) {
+    var st = w && w.summary && w.summary.structured;
+    return (st && st[k]) || "";
+  }
+  function rvCoarseGenre(w) {
+    var t = (w.type || "") + " " + (w.genres || []).join(" ");
+    if (/诗/.test(t)) return "诗歌";
+    if (/戏剧|剧本/.test(t)) return "戏剧";
+    if (/小说/.test(t)) return "小说";
+    if (/历史|史书|传记/.test(t)) return "历史";
+    if (/科学|物理|数学|科普|天文|生物|自然|计算机|宇宙/.test(t)) return "科学";
+    if (/哲学|伦理|美学|认识论/.test(t)) return "哲学";
+    if (/社会|经济|政治|心理|人类学|法学|文化批评|社科/.test(t)) return "社科";
+    if (/随笔|散文|杂文/.test(t)) return "随笔";
+    return null;
+  }
+  function rvEraLabel(year, country) {
+    if (year == null) return null;
+    if (year < 0) return (country === "中国" && year <= -221) ? "先秦" : "公元前";
+    if (year <= 1000) return "1-10世纪";
+    if (year <= 1500) return "11-15世纪";
+    if (year <= 1800) return "16-18世纪";
+    if (year <= 1900) return "19世纪";
+    if (year <= 2000) return "20世纪";
+    return "21世纪";
+  }
+  function rvItemKey(item) {
+    return item.kind === "work" ? "work:" + item.w.id : "author:" + item.a.id;
+  }
+  function rvDrillOk(key, recs) {
+    if (rv.drill === "全部") return true;
+    var r = recs[key];
+    if (rv.drill === "未练过") return !r;
+    if (rv.drill === "答错过") return !!(r && (r.wrong || 0) > 0);
+    if (rv.drill === "模糊/忘了") return !!(r && (r.confidence === "fuzzy" || r.confidence === "forgot"));
+    return true;
+  }
+  function rvAvailTypes(item) {
+    var t = [], a = item.a;
+    if (item.kind === "work") {
+      var w = item.w;
+      var hasClue = rvStructured(w, "setting") || rvStructured(w, "conflict") || (w.keywords || []).length;
+      if (hasClue) { t.push("text", "choice"); }
+      t.push("tf");
+      if (hasClue && (a.works || []).length > 1) { t.push("worktext", "workchoice"); }
+      if (rvCoarseGenre(w)) t.push("genre");
+      if (w.year != null) t.push("era");
+      if (isEntry(w) && w.part_of) t.push("collection");
+    } else {
+      t.push("text", "choice", "tf", "era");
+    }
+    if ((a.era.movement || []).length) t.push("movement");
+    return t;
+  }
+  function rvBuildPool() {
+    var pool = [], recs = rvRecords();
+    DB.forEach(function (a) {
+      if (rv.kind !== "author") {
+        (a.works || []).forEach(function (w) {
+          if (!rv.entry && isEntry(w)) return;
+          if (rv.genre !== "全部" && (w.genres || []).indexOf(rv.genre) < 0) return;
+          if (rv.read !== "全部" && readState(w.id) !== rv.read) return;
+          if (rv.sum === "已看" && !sumState(w.id)) return;
+          var item = { kind: "work", a: a, w: w };
+          if (rv.drill !== "全部" && !rvDrillOk(rvItemKey(item), recs)) return;
+          pool.push(item);
+        });
+      }
+      if (rv.kind !== "work") {
+        if (rv.genre !== "全部" && (a.genres || []).indexOf(rv.genre) < 0) return;
+        if (rv.read !== "全部" && !a.works.some(function (w) { return readState(w.id) === rv.read; })) return;
+        if (rv.sum === "已看" && !a.works.some(function (w) { return sumState(w.id); })) return;
+        var item2 = { kind: "author", a: a };
+        if (rv.drill !== "全部" && !rvDrillOk(rvItemKey(item2), recs)) return;
+        pool.push(item2);
+      }
+    });
+    if (rv.qtype !== "mixed") {
+      pool = pool.filter(function (item) { return rvAvailTypes(item).indexOf(rv.qtype) >= 0; });
+    }
+    rv.pool = pool;
+  }
+  function rvDistractors(a, w, n) {
+    var scored = DB.filter(function (x) { return x.id !== a.id; }).map(function (x) {
+      var s = Math.random() * 0.6;
+      if (x.nationality.country === a.nationality.country) s += 3;
+      if (x.era.century === a.era.century) s += 1.5;
+      if ((x.genres || []).some(function (g) { return (a.genres || []).indexOf(g) >= 0; })) s += 1;
+      if (w && (x.genres || []).some(function (g) { return (w.genres || []).indexOf(g) >= 0; })) s += 1;
+      return { a: x, s: s };
+    });
+    scored.sort(function (p, q) { return q.s - p.s; });
+    return scored.slice(0, n).map(function (p) { return p.a; });
+  }
+  function rvShuffleArr(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function rvPickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function rvMakeOptions(correct, wrongs) {
+    var opts = rvShuffleArr(wrongs.concat([correct]));
+    return { options: opts, answerIdx: opts.findIndex(function (o) { return o.label === correct.label; }) };
+  }
+  function rvMakeQuestion() {
+    if (!rv.pool.length) return null;
+    var item = rvPickOne(rv.pool), a = item.a, w = item.w;
+    var avail = rvAvailTypes(item);
+    var qt = rv.qtype === "mixed" ? rvPickOne(avail) : rv.qtype;
+    if (avail.indexOf(qt) < 0) qt = rvPickOne(avail);
+    if (item.kind === "author" && !w) {
+      var reps = (a.works || []).filter(function (x) { return x.role === "代表作"; });
+      var cand = reps.length ? reps : mainWorks(a);
+      w = cand.length ? rvPickOne(cand) : null;
+    }
+    var q = { kind: item.kind, a: a, w: w, qtype: qt, submitted: false, ok: null, sel: -1, input: "", showFb: true, conf: null };
+    if (qt === "text" || qt === "choice") {
+      // 猜作者：作品卡需要线索，缺线索时降级
+      if (item.kind === "work" && !rvStructured(w, "setting") && !rvStructured(w, "conflict") && !(w.keywords || []).length) qt = q.qtype = "tf";
+    }
+    if (q.qtype === "choice") {
+      var opts = rvDistractors(a, w, 3).map(function (x) {
+        return { label: x.name.zh, sub: x.name.original };
+      });
+      var r = rvMakeOptions({ label: a.name.zh, sub: a.name.original }, opts);
+      q.options = r.options; q.answerIdx = r.answerIdx;
+    } else if (q.qtype === "workchoice") {
+      var others = (a.works || []).filter(function (x) { return !w || x.id !== w.id; });
+      var seen = {};
+      if (w) seen[w.id] = 1;
+      var wrongWorks = rvShuffleArr(others.slice());
+      if (wrongWorks.length < 3) {
+        // 同作者作品不足 3 个干扰项时，用同国籍 / 同体裁作者的作品补足
+        var extra = [];
+        rvDistractors(a, w, 8).forEach(function (x) {
+          (x.works || []).forEach(function (y) { if (!seen[y.id]) extra.push(y); });
+        });
+        wrongWorks = wrongWorks.concat(rvShuffleArr(extra));
+      }
+      var uniq = [];
+      wrongWorks.forEach(function (x) { if (!seen[x.id]) { seen[x.id] = 1; uniq.push(x); } });
+      var wrongs = uniq.slice(0, 3).map(function (x) {
+        return { label: "《" + x.title.zh + "》", sub: fmtYear(x.year) };
+      });
+      if (!wrongs.length) { q.qtype = "worktext"; }
+      else {
+        var r2 = rvMakeOptions({ label: "《" + w.title.zh + "》", sub: fmtYear(w.year) }, wrongs);
+        q.options = r2.options; q.answerIdx = r2.answerIdx;
+      }
+    } else if (q.qtype === "genre") {
+      var g = rvCoarseGenre(w);
+      if (!g) { q.qtype = "tf"; }
+      else {
+        var wrongG = rvShuffleArr(RV_GENRES.filter(function (x) { return x !== g; })).slice(0, 3)
+          .map(function (x) { return { label: x }; });
+        var r3 = rvMakeOptions({ label: g }, wrongG);
+        q.options = r3.options; q.answerIdx = r3.answerIdx;
+      }
+    } else if (q.qtype === "era") {
+      var yr = item.kind === "work" ? w.year : Math.round((a.era.active_years[0] + a.era.active_years[1]) / 2);
+      var era = rvEraLabel(yr, a.nationality.country);
+      q.eraAnswer = era;
+      var ai = RV_ERAS.indexOf(era);
+      var near = RV_ERAS.map(function (x, i) { return { x: x, d: Math.abs(i - ai) }; })
+        .filter(function (p) { return p.d > 0; })
+        .sort(function (p, q2) { return p.d - q2.d + (Math.random() - 0.5); })
+        .slice(0, 3).map(function (p) { return { label: p.x }; });
+      var r4 = rvMakeOptions({ label: era }, near);
+      q.options = r4.options; q.answerIdx = r4.answerIdx;
+    } else if (q.qtype === "movement") {
+      var mv = a.era.movement || [];
+      q.moveAnswer = rvPickOne(mv);
+      var all = {};
+      DB.forEach(function (x) { (x.era.movement || []).forEach(function (m) { if (mv.indexOf(m) < 0) all[m] = 1; }); });
+      var wrongM = rvShuffleArr(Object.keys(all)).slice(0, 3).map(function (x) { return { label: x }; });
+      if (wrongM.length < 3) { q.qtype = "choice"; }
+      else {
+        var r5 = rvMakeOptions({ label: q.moveAnswer }, wrongM);
+        q.options = r5.options; q.answerIdx = r5.answerIdx;
+      }
+    } else if (q.qtype === "collection") {
+      var parent = (a.works || []).filter(function (x) { return x.id === w.part_of; })[0];
+      if (!parent) { q.qtype = "tf"; }
+      else {
+        q.parentTitle = parent.title.zh;
+        var cols = [];
+        DB.forEach(function (x) {
+          (x.works || []).forEach(function (y) {
+            if (y.item_type === "collection" && y.id !== parent.id) cols.push(y);
+          });
+        });
+        var wrongC = rvShuffleArr(cols).slice(0, 3).map(function (x) { return { label: "《" + x.title.zh + "》" }; });
+        if (wrongC.length < 3) { q.qtype = "tf"; }
+        else {
+          var r6 = rvMakeOptions({ label: "《" + parent.title.zh + "》" }, wrongC);
+          q.options = r6.options; q.answerIdx = r6.answerIdx;
+        }
+      }
+    }
+    if (q.qtype === "choice" && !q.options) {
+      var opts2 = rvDistractors(a, w, 3).map(function (x) { return { label: x.name.zh, sub: x.name.original }; });
+      var r7 = rvMakeOptions({ label: a.name.zh, sub: a.name.original }, opts2);
+      q.options = r7.options; q.answerIdx = r7.answerIdx;
+    }
+    if (q.qtype === "tf") {
+      if (!w) { q.qtype = "text"; }
+      else {
+        q.truth = Math.random() < 0.5;
+        q.shownAuthor = q.truth ? a : (rvDistractors(a, w, 1)[0] || a);
+        if (q.shownAuthor.id === a.id) q.truth = true;
+      }
+    }
+    q.key = rvItemKey(item);
+    rv.session.drawn++;
+    return q;
+  }
+  function rvCurrent() { return rv.deck[rv.idx] || null; }
+  function rvNext(dir) {
+    if (!rv.pool.length) return;
+    if (rv.idx < rv.deck.length - 1) rv.idx++;
+    else {
+      var q = rvMakeQuestion();
+      if (!q) return;
+      rv.deck.push(q); rv.idx = rv.deck.length - 1;
+    }
+    rvPaint(dir || "right");
+  }
+  function rvPrev() { if (rv.idx > 0) { rv.idx--; rvPaint("left"); } }
+  function rvShuffle() {
+    rvShuffleArr(rv.pool);
+    rv.deck = []; rv.idx = 0;
+    var q = rvMakeQuestion();
+    if (q) rv.deck.push(q);
+    rvPaint("right");
+  }
+  function rvRestart() {
+    rvBuildPool(); rvShuffleArr(rv.pool);
+    rv.deck = []; rv.idx = 0;
+    var q = rvMakeQuestion();
+    if (q) rv.deck.push(q);
+    renderCards();
+  }
+  function rvSubmit() {
+    var q = rvCurrent();
+    if (!q) return;
+    if (q.submitted) { q.showFb = !q.showFb; rvPaint(); return; }
+    var ok = false;
+    if (q.qtype === "text" || q.qtype === "worktext") {
+      var el = document.getElementById("rvAnswer");
+      var val = el ? el.value : (q.input || "");
+      q.input = val;
+      if (!rvNorm(val)) return;
+      ok = q.qtype === "text" ? rvMatchNames(val, rvNames(q.a))
+        : rvMatchNames(val, [q.w.title.zh, q.w.title.original]);
+    } else if (q.qtype === "tf") {
+      if (q.sel < 0) return;
+      ok = (q.sel === 0) === q.truth;
+    } else {
+      if (q.sel < 0) return;
+      ok = q.sel === q.answerIdx;
+    }
+    q.submitted = true; q.ok = ok; q.showFb = true;
+    if (ok) { rv.session.correct++; rv.session.streak++; }
+    else { rv.session.wrong++; rv.session.streak = 0; }
+    rvSaveAnswer(q.key, q.qtype, ok);
+    rvPaint();
+  }
+  function rvChoose(i) {
+    var q = rvCurrent();
+    if (!q || q.submitted) return;
+    if (q.qtype === "tf") { if (i < 2) { q.sel = i; rvPaint(); } return; }
+    if (q.options && i < q.options.length) { q.sel = i; rvPaint(); }
+  }
+  function rvConf(conf) {
+    var q = rvCurrent();
+    if (!q || !q.submitted) return;
+    q.conf = conf;
+    rvSaveConf(q.key, conf);
+    rvPaint();
+  }
+  function rvTypeLabel(q) {
+    var hit = RV_TYPES.filter(function (t) { return t[0] === q.qtype; })[0];
+    return (hit ? hit[1] : "问答") + (q.kind === "author" ? " · 作家卡" : "");
+  }
+  function rvClueHTML(q) {
+    var a = q.a, w = q.w;
+    if (q.qtype === "tf") {
+      return '<p class="rv-tf-line">《' + esc(w.title.zh) + "》的作者是 <b>" + esc(q.shownAuthor.name.zh) + "</b>。</p>" +
+        '<p class="rv-tip">这个说法对不对？（1 = 对，2 = 错）</p>';
+    }
+    if (q.qtype === "text" || q.qtype === "choice") {
+      if (q.kind === "work") {
+        var hint = rvStructured(w, "setting") || rvStructured(w, "conflict");
+        var kws = (w.keywords || []).slice(0, 3);
+        return '<p class="rv-book">《' + esc(w.title.zh) + "》<small>" + esc(w.type) + " · " + esc(fmtYear(w.year)) + "</small></p>" +
+          (hint ? '<p class="rv-hint">' + esc(hint) + "</p>" : "") +
+          (kws.length ? '<div class="rv-chips">' + kws.map(function (k) { return '<span class="badge">' + esc(k) + "</span>"; }).join("") + "</div>" : "") +
+          '<p class="rv-tip">这部作品的作者是谁？</p>';
+      }
+      return '<p class="rv-hint">' + esc(a.one_liner) + "</p>" +
+        '<div class="rv-chips">' + (a.genres || []).map(function (g) { return '<span class="badge">' + esc(g) + "</span>"; }).join("") + "</div>" +
+        '<p class="rv-tip">这位作家是谁？</p>';
+    }
+    if (q.qtype === "worktext" || q.qtype === "workchoice") {
+      var hint2 = rvStructured(w, "setting") || rvStructured(w, "conflict");
+      var kws2 = (w.keywords || []).slice(0, 3);
+      return '<p class="rv-book">' + esc(a.name.zh) + "<small>" + esc(a.name.original) + "</small></p>" +
+        (hint2 ? '<p class="rv-hint">' + esc(hint2) + "</p>" : "") +
+        (kws2.length ? '<div class="rv-chips">' + kws2.map(function (k) { return '<span class="badge">' + esc(k) + "</span>"; }).join("") + "</div>" : "") +
+        '<p class="rv-tip">这是他的哪部作品？</p>';
+    }
+    if (q.qtype === "genre") {
+      var hint3 = rvStructured(w, "setting") || rvStructured(w, "conflict") || rvStructured(w, "significance");
+      return '<p class="rv-book">《' + esc(w.title.zh) + "》<small>" + esc(a.name.zh) + "</small></p>" +
+        (hint3 ? '<p class="rv-hint">' + esc(hint3) + "</p>" : "") +
+        '<p class="rv-tip">这部作品属于哪一大类体裁？</p>';
+    }
+    if (q.qtype === "era") {
+      var who = q.kind === "work" ? "《" + esc(w.title.zh) + "》（" + esc(a.name.zh) + "）" : esc(a.name.zh);
+      return '<p class="rv-book">' + who + "</p>" +
+        '<p class="rv-tip">' + (q.kind === "work" ? "这部作品大致成书 / 首版于哪个时期？" : "这位作家主要活跃于哪个时期？") + "</p>";
+    }
+    if (q.qtype === "movement") {
+      return '<p class="rv-book">' + esc(a.name.zh) + "<small>" + esc(a.nationality.country) + " · " + esc(lifeText(a)) + "</small></p>" +
+        '<p class="rv-hint">' + esc(a.one_liner) + "</p>" +
+        '<p class="rv-tip">他属于哪个流派 / 运动？</p>';
+    }
+    if (q.qtype === "collection") {
+      var hint4 = rvStructured(w, "setting") || rvStructured(w, "conflict");
+      return '<p class="rv-book">《' + esc(w.title.zh) + "》<small>" + esc(a.name.zh) + "</small></p>" +
+        (hint4 ? '<p class="rv-hint">' + esc(hint4) + "</p>" : "") +
+        '<p class="rv-tip">这篇作品收录于哪部集子？</p>';
+    }
+    return "";
+  }
+  function rvAnswerHTML(q) {
+    if (q.qtype === "text" || q.qtype === "worktext") {
+      return '<input id="rvAnswer" class="rv-input" type="text" placeholder="' +
+        (q.qtype === "text" ? "输入作者名（中 / 英 / 别名均可）" : "输入作品名（中 / 原名均可）") +
+        '" value="' + esc(q.input || "") + '" autocomplete="off">';
+    }
+    if (q.qtype === "tf") {
+      function tfBtn(i, label) {
+        var cls = "rv-opt" + (q.sel === i ? " sel" : "");
+        if (q.submitted) {
+          cls += " readonly";
+          if ((i === 0) === q.truth) cls += " right";
+          else if (i === q.sel) cls += " wrong";
+        }
+        return '<button class="' + cls + '" data-rv="choose" data-i="' + i + '"><span class="num">' + (i + 1) + "</span><span>" + label + "</span></button>";
+      }
+      return '<div class="rv-opts rv-opts2">' + tfBtn(0, "对") + tfBtn(1, "错") + "</div>";
+    }
+    return '<div class="rv-opts">' + (q.options || []).map(function (o, i) {
+      var cls = "rv-opt" + (q.sel === i ? " sel" : "");
+      if (q.submitted) {
+        cls += " readonly";
+        if (i === q.answerIdx) cls += " right";
+        else if (i === q.sel) cls += " wrong";
+      }
+      return '<button class="' + cls + '" data-rv="choose" data-i="' + i + '"><span class="num">' + (i + 1) +
+        "</span><span>" + esc(o.label) + (o.sub ? "<small>" + esc(o.sub) + "</small>" : "") + "</span></button>";
+    }).join("") + "</div>";
+  }
+  function rvCorrectText(q) {
+    if (q.qtype === "text" || q.qtype === "choice") return esc(q.a.name.zh) + "（" + esc(q.a.name.original) + "）";
+    if (q.qtype === "tf") return "《" + esc(q.w.title.zh) + "》的作者是 " + esc(q.a.name.zh) + (q.truth ? "，原说法正确。" : "，原说法中的作者不对。");
+    if (q.qtype === "worktext" || q.qtype === "workchoice") return "《" + esc(q.w.title.zh) + "》（" + esc(q.w.title.original) + "）";
+    if (q.qtype === "genre") return esc(rvCoarseGenre(q.w));
+    if (q.qtype === "era") return esc(q.eraAnswer);
+    if (q.qtype === "movement") return esc((q.a.era.movement || []).join("、"));
+    if (q.qtype === "collection") return "《" + esc(q.parentTitle) + "》";
+    return "";
+  }
+  function rvFeedbackHTML(q) {
+    var expl = [];
+    if (q.a.one_liner && q.qtype !== "movement") expl.push(q.a.one_liner);
+    if (q.w) {
+      var sig = rvStructured(q.w, "significance");
+      if (sig) expl.push(sig);
+    }
+    return '<div class="rv-fb ' + (q.ok ? "ok" : "no") + '"><b>' + (q.ok ? "✓ 回答正确" : "✗ 回答错误") + "</b></div>" +
+      '<p class="rv-correct">正确答案：' + rvCorrectText(q) + "</p>" +
+      (expl.length ? '<p class="rv-expl">' + esc(expl.join(" ")) + "</p>" : "") +
+      '<div class="rv-conf"><span>补充自评（可选）</span>' +
+        [["known", "记得"], ["fuzzy", "模糊"], ["forgot", "忘了"]].map(function (c) {
+          return '<button class="chip' + (q.conf === c[0] ? " on" : "") + '" data-rv="conf" data-conf="' + c[0] + '">' + c[1] + "</button>";
+        }).join("") +
+        (q.conf ? '<span class="rv-conf-note">已记录</span>' : "") + "</div>" +
+      '<p class="rv-meta"><a href="#/author/' + encodeURIComponent(q.a.id) + '">查看作家页 →</a></p>';
+  }
+  function rvCardInner(q) {
+    var h = '<div class="rv-tag">' + rvTypeLabel(q) + "</div>" + rvClueHTML(q);
+    if (q.submitted && q.showFb) {
+      if (q.qtype !== "text" && q.qtype !== "worktext") h += rvAnswerHTML(q);
+      h += rvFeedbackHTML(q);
+    } else {
+      h += rvAnswerHTML(q);
+      if (q.submitted) h += '<p class="rv-tip">已提交，点「翻面」查看解析。</p>';
+    }
+    return h;
+  }
+  function rvStatsHTML() {
+    var s = rv.session, total = Object.keys(rvRecords()).length;
+    return "本轮已抽 <b>" + s.drawn + "</b> · 答对 <b>" + s.correct + "</b> · 答错 <b>" + s.wrong +
+      "</b> · 连对 <b>" + s.streak + "</b> · 历史 <b>" + total + "</b> 条";
+  }
+  function rvSummary() {
+    var k = rv.kind === "work" ? "作品卡" : rv.kind === "author" ? "作家卡" : "混合卡";
+    var qt = (RV_TYPES.filter(function (t) { return t[0] === rv.qtype; })[0] || ["", "混合"])[1];
+    return k + " · 体裁" + rv.genre + " · 原书" + rv.read + " · 简介" + rv.sum + " · " + qt +
+      (rv.drill !== "全部" ? " · 再练:" + rv.drill : "") + (rv.entry ? "" : " · 不含篇目");
+  }
+  function rvChips(key, vals, cur) {
+    return vals.map(function (v) {
+      return '<button class="chip' + (cur === v ? " on" : "") + '" data-rv="set" data-rv-key="' +
+        key + '" data-rv-val="' + esc(v) + '">' + esc(v) + "</button>";
+    }).join("");
+  }
+  function rvDrawerHTML() {
+    if (!rv.drawer) return "";
+    var genres = rvGenres(), top = genres.slice(0, 12), rest = genres.slice(12);
+    var kindCur = rv.kind === "work" ? "作品卡" : rv.kind === "author" ? "作家卡" : "混合卡";
+    var qtCur = (RV_TYPES.filter(function (t) { return t[0] === rv.qtype; })[0] || ["", "混合"])[1];
+    return '<div class="rv-drawer" id="rvDrawer">' +
+      '<div class="rv-drawer-head"><b>筛选条件</b><button class="chip" data-rv="filter">收起</button></div>' +
+      '<div class="rv-row"><span>卡片类型</span>' + rvChips("kind", ["作品卡", "作家卡", "混合卡"], kindCur) + "</div>" +
+      '<div class="rv-row"><span>题型</span>' + rvChips("qtype", RV_TYPES.map(function (t) { return t[1]; }), qtCur) + "</div>" +
+      '<div class="rv-row"><span>再练</span>' + rvChips("drill", ["全部", "未练过", "答错过", "模糊/忘了"], rv.drill) + "</div>" +
+      '<div class="rv-row"><span>体裁</span>' + rvChips("genre", ["全部"].concat(top), rv.genre) +
+        (rest.length ? '<button class="chip" data-rv="more-genre">' + (rv.genreMore ? "收起更多" : "更多 +" + rest.length) + "</button>" : "") + "</div>" +
+      (rv.genreMore && rest.length ? '<div class="rv-row"><span></span>' + rvChips("genre", rest, rv.genre) + "</div>" : "") +
+      '<div class="rv-row"><span>原书状态</span>' + rvChips("read", ["全部", "想读", "在读", "已读"], rv.read) + "</div>" +
+      '<div class="rv-row"><span>简介状态</span>' + rvChips("sum", ["全部", "已看"], rv.sum) + "</div>" +
+      '<div class="rv-row"><span>篇目</span><label class="rv-check"><input type="checkbox" id="rvEntry"' +
+        (rv.entry ? " checked" : "") + "> 包含集内篇目（entry）</label></div>" +
+      "</div>";
+  }
+  function rvActsHTML() {
+    var q = rvCurrent();
+    return '<button class="chip" data-rv="prev"' + (rv.idx === 0 ? " disabled" : "") + ">← 上一张</button>" +
+      '<button class="chip on" data-rv="submit"' + (!q ? " disabled" : "") + ">" + (q && q.submitted ? "翻面" : "提交") + "</button>" +
+      '<button class="chip" data-rv="next">下一张 →</button>' +
+      '<button class="chip" data-rv="shuffle">打乱重抽</button>';
+  }
+  function rvPaint(dir) {
+    var deck = document.getElementById("rvDeck");
+    if (!deck) return;
+    var cur = deck.querySelector(".rv-current"), q = rvCurrent();
+    cur.innerHTML = q ? rvCardInner(q) : '<p class="rv-empty">当前筛选下没有可抽的卡片。</p>';
+    cur.classList.remove("enter-right", "enter-left");
+    if (dir) {
+      void cur.offsetWidth;
+      cur.classList.add(dir === "left" ? "enter-left" : "enter-right");
+    }
+    cur.style.transform = "";
+    var st = document.getElementById("rvStats");
+    if (st) st.innerHTML = rvStatsHTML();
+    var acts = document.getElementById("rvActs");
+    if (acts) acts.innerHTML = rvActsHTML();
+    var sum = document.getElementById("rvSummary");
+    if (sum) sum.textContent = rvSummary();
+  }
+  function renderCards() {
+    if (!rv.init) {
+      rvBuildPool(); rvShuffleArr(rv.pool);
+      var q0 = rvMakeQuestion();
+      if (q0) rv.deck.push(q0);
+      rv.init = true;
+    }
+    app.innerHTML = "<section>" +
+      '<div class="rv-head"><div><h1>复盘卡片</h1>' +
+        '<p class="dim">十种题型随机抽卡，提交看解析，记录只存本地。← → 切卡、空格提交、数字键选答案。</p></div>' +
+        '<div class="rv-stats" id="rvStats">' + rvStatsHTML() + "</div></div>" +
+      '<div class="rv-filterbar">' +
+        '<button class="chip' + (rv.drawer ? " on" : "") + '" data-rv="filter">筛选 ▾</button>' +
+        '<span class="rv-summary" id="rvSummary">' + esc(rvSummary()) + "</span>" +
+        rvDrawerHTML() + "</div>" +
+      '<div class="rv-deck" id="rvDeck">' +
+        '<div class="rv-sheet rv-ghost g2" aria-hidden="true"></div>' +
+        '<div class="rv-sheet rv-ghost g1" aria-hidden="true"></div>' +
+        '<div class="rv-sheet rv-current">' + (rvCurrent() ? rvCardInner(rvCurrent()) : '<p class="rv-empty">当前筛选下没有可抽的卡片。</p>') + "</div>" +
+      "</div>" +
+      '<div class="rv-acts" id="rvActs">' + rvActsHTML() + "</div>" +
+      "</section>";
+    setNav("cards");
+  }
+
+  app.addEventListener("click", function (e) {
+    var el = e.target.closest("[data-rv]");
+    if (el) {
+      var act = el.getAttribute("data-rv");
+      if (act === "filter") { rv.drawer = !rv.drawer; renderCards(); return; }
+      if (act === "more-genre") { rv.genreMore = !rv.genreMore; renderCards(); return; }
+      if (act === "prev") { rvPrev(); return; }
+      if (act === "next") { rvNext(); return; }
+      if (act === "shuffle") { rvShuffle(); return; }
+      if (act === "submit") { rvSubmit(); return; }
+      if (act === "conf") { rvConf(el.getAttribute("data-conf")); return; }
+      if (act === "choose") { rvChoose(parseInt(el.getAttribute("data-i"), 10)); return; }
+      if (act === "set") {
+        var k = el.getAttribute("data-rv-key"), v = el.getAttribute("data-rv-val");
+        if (k === "kind") rv.kind = v === "作品卡" ? "work" : v === "作家卡" ? "author" : "mixed";
+        else if (k === "qtype") rv.qtype = (RV_TYPES.filter(function (t) { return t[1] === v; })[0] || ["mixed"])[0];
+        else if (k === "genre") rv.genre = v;
+        else if (k === "read") rv.read = v;
+        else if (k === "sum") rv.sum = v;
+        else if (k === "drill") rv.drill = v;
+        rvRestart();
+        return;
+      }
+    }
+    if (rv.drawer && !e.target.closest(".rv-filterbar")) {
+      rv.drawer = false;
+      var dr = document.getElementById("rvDrawer");
+      if (dr) dr.remove();
+    }
+  });
+  app.addEventListener("change", function (e) {
+    if (e.target && e.target.id === "rvEntry") {
+      rv.entry = e.target.checked;
+      rvRestart();
+    }
+  });
+  app.addEventListener("input", function (e) {
+    if (e.target && e.target.id === "rvAnswer") {
+      var q = rvCurrent();
+      if (q) q.input = e.target.value;
+    }
+  });
+  app.addEventListener("keydown", function (e) {
+    if (e.target && e.target.id === "rvAnswer" && e.key === "Enter") {
+      e.preventDefault(); rvSubmit();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!/^#\/cards/.test(location.hash || "")) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); rvPrev(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); rvNext(); }
+    else if (e.key === " ") { e.preventDefault(); rvSubmit(); }
+    else if (/^[1-4]$/.test(e.key)) { e.preventDefault(); rvChoose(parseInt(e.key, 10) - 1); }
+  });
+  /* 拖拽 / 触摸滑动 */
+  (function () {
+    var startX = null, dx = 0, sheet = null;
+    app.addEventListener("pointerdown", function (e) {
+      var cur = e.target.closest && e.target.closest(".rv-current");
+      if (!cur || e.target.closest("button, input, a, textarea")) return;
+      startX = e.clientX; dx = 0; sheet = cur;
+      cur.classList.add("dragging");
+    });
+    app.addEventListener("pointermove", function (e) {
+      if (startX === null || !sheet) return;
+      dx = e.clientX - startX;
+      sheet.style.transform = "translateX(" + dx + "px) rotate(" + (dx / 40) + "deg)";
+    });
+    function endDrag() {
+      if (startX === null) return;
+      var s = sheet; sheet = null; startX = null;
+      if (s) { s.classList.remove("dragging"); s.style.transform = ""; }
+      if (dx > 70) rvPrev();
+      else if (dx < -70) rvNext();
+      dx = 0;
+    }
+    app.addEventListener("pointerup", endDrag);
+    app.addEventListener("pointercancel", endDrag);
+  })();
+
   function route() {
     var h = location.hash || "";
     var fm = /^#\/field\/([^?]+)/.exec(h);
@@ -12387,6 +13103,7 @@
       return;
     }
     if (/^#\/fields/.test(h)) { renderFields(); window.scrollTo(0, 0); return; }
+    if (/^#\/cards/.test(h)) { renderCards(); window.scrollTo(0, 0); return; }
     if (/^#\/timeline/.test(h)) { renderTimeline(); window.scrollTo(0, 0); return; }
     if (/^#\/about/.test(h)) { renderAbout(); window.scrollTo(0, 0); return; }
     var m = /^#\/author\/([^?]+)(?:\?focus=([^&]+))?/.exec(h);
@@ -12500,7 +13217,7 @@
       return;
     }
     var c = e.target.closest(".chip");
-    if (!c) return;
+    if (!c || !c.parentNode) return;   // 复盘卡片的按钮会即时重绘，target 可能已脱离文档
     var group = c.parentNode.getAttribute("data-group");
     var val = c.getAttribute("data-val");
     if (!group) return;
