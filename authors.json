@@ -9016,5 +9016,1395 @@
     ],
     "sources": [],
     "updated_at": "2026-12-25"
+  },
+  {
+    "id": "rene-descartes",
+    "name": {
+      "zh": "笛卡尔",
+      "original": "René Descartes",
+      "aliases": [
+        "勒内·笛卡尔"
+      ]
+    },
+    "life": {
+      "birth": 1596,
+      "death": 1650
+    },
+    "nationality": {
+      "country": "法国",
+      "region": "欧洲",
+      "language": "法语"
+    },
+    "era": {
+      "century": "17世纪",
+      "active_years": [
+        1618,
+        1650
+      ],
+      "movement": [
+        "唯理论",
+        "近代哲学"
+      ]
+    },
+    "genres": [
+      "哲学",
+      "数学",
+      "自然哲学"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以普遍怀疑确立「我思」、为近代哲学重建起点的法国哲学家",
+    "bio": {
+      "raw": "1596年生于法国图赖讷一个法官家庭，在耶稣会拉弗莱什公学受教育，后学法律。1618年赴荷兰从军，结识数学家贝克曼，转向数学与自然哲学研究。此后长期居住在荷兰，思想与写作多在独居中进行。1637年以法文发表《谈谈方法》，附《几何学》提出解析几何；1641年出版《第一哲学沉思集》，以普遍怀疑排除一切可疑之物，得出「我思故我在」这一不可怀疑的起点，并由此论证上帝与物质世界的存在。1649年应瑞典女王之邀赴斯德哥尔摩讲学，次年因肺炎去世。",
+      "timeline": [
+        {
+          "year": 1637,
+          "event": "《谈谈方法》与《几何学》出版",
+          "impact": "确立理性主义方法，创立解析几何"
+        },
+        {
+          "year": 1641,
+          "event": "《第一哲学沉思集》出版",
+          "impact": "以怀疑方法重建知识基础，奠定近代主体哲学"
+        },
+        {
+          "year": 1649,
+          "event": "赴瑞典讲学",
+          "impact": "次年病逝，手稿与通信影响后世唯理论"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "descartes-meditations-1641",
+        "title": {
+          "zh": "第一哲学沉思集",
+          "original": "Meditationes de prima philosophia"
+        },
+        "year": 1641,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "哲学",
+          "认识论"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书由六篇沉思构成，另附一批学者的诘难与作者答辩。第一沉思把感官、梦境乃至数学知识逐一置于怀疑之下，第二沉思发现即使一切皆假，「正在怀疑的我在思考」这一点无法被怀疑，于是「我思故我在」成为确定起点。此后他论证上帝存在以保证清楚分明的观念可靠，区分心灵与身体两种实体，并在第六沉思说明物质世界的存在与心身如何交互。这种以第一人称逐步推进的写法，把怀疑变成方法而非结论，被视为近代哲学的开端。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "闭门独居的书房中，作者以第一人称逐日进行六次沉思，并以诘难答辩回应质疑",
+            "conflict": "感官与既有知识全面可疑，与寻找不可动摇之确定性的要求之间",
+            "significance": "以普遍怀疑引出「我思」，确立近代哲学的主体性起点"
+          }
+        },
+        "keywords": [
+          "普遍怀疑",
+          "我思故我在",
+          "心身二元",
+          "清楚分明"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "descartes-discourse-method-1637",
+        "title": {
+          "zh": "谈谈方法",
+          "original": "Discours de la méthode"
+        },
+        "year": 1637,
+        "type": "哲学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "哲学",
+          "方法论"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "adam-smith",
+    "name": {
+      "zh": "亚当·斯密",
+      "original": "Adam Smith",
+      "aliases": [
+        "斯密"
+      ]
+    },
+    "life": {
+      "birth": 1723,
+      "death": 1790
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "18世纪",
+      "active_years": [
+        1748,
+        1790
+      ],
+      "movement": [
+        "古典政治经济学",
+        "苏格兰启蒙"
+      ]
+    },
+    "genres": [
+      "经济学",
+      "伦理学"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以分工与看不见的手奠定古典经济学的苏格兰启蒙思想家",
+    "bio": {
+      "raw": "1723年生于苏格兰柯卡尔迪，父亲是海关官员，他出生前已去世。先后在格拉斯哥大学与牛津巴利奥尔学院学习，1751年起在格拉斯哥大学讲授逻辑与道德哲学。1759年出版《道德情操论》，以同情共感解释道德判断的来源，获得广泛声誉。1764年辞去教职，担任年轻公爵的私人教师游历法国，结识重农学派学者。返回柯卡尔迪后闭门写作十年，1776年出版《国富论》，系统论述分工、价值与市场机制，主张限制垄断与不当干预。1778年出任苏格兰海关专员，1790年去世。",
+      "timeline": [
+        {
+          "year": 1759,
+          "event": "《道德情操论》出版",
+          "impact": "以同情共感建立道德哲学体系"
+        },
+        {
+          "year": 1776,
+          "event": "《国富论》出版",
+          "impact": "系统阐述分工与市场机制，奠定古典经济学"
+        },
+        {
+          "year": 1778,
+          "event": "任苏格兰海关专员",
+          "impact": "晚年亲历贸易管理实务，修订著作"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "smith-wealth-of-nations-1776",
+        "title": {
+          "zh": "国富论",
+          "original": "An Inquiry into the Nature and Causes of the Wealth of Nations"
+        },
+        "year": 1776,
+        "type": "经济学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "经济学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书从一枚别针的制造讲起：把工序拆给十余人分工，产量可提高数百倍。斯密由此展开对劳动分工、市场范围、货币、价格与工资利润的分析，认为商品价值源于劳动，市场价格围绕自然价格波动。他批评重商主义的管制与垄断，主张自由贸易，并以「看不见的手」说明个人追求自身利益时如何被市场引导，未必损害公共福祉。全书还讨论地租、公债、教育与国防等具体制度，是古典政治经济学最系统的奠基之作。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "18世纪英国与欧洲的商业社会，从手工工场分工写到国际贸易与公共财政",
+            "conflict": "个人逐利与公共福祉、市场自发秩序与国家管制之间",
+            "significance": "以分工与市场机制奠定古典经济学，成为现代经济学的起点文本"
+          }
+        },
+        "keywords": [
+          "分工",
+          "看不见的手",
+          "自由贸易",
+          "劳动价值"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "smith-theory-moral-sentiments-1759",
+        "title": {
+          "zh": "道德情操论",
+          "original": "The Theory of Moral Sentiments"
+        },
+        "year": 1759,
+        "type": "伦理学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "伦理学",
+          "哲学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "alexis-de-tocqueville",
+    "name": {
+      "zh": "亚历克西斯·德·托克维尔",
+      "original": "Alexis de Tocqueville",
+      "aliases": [
+        "托克维尔"
+      ]
+    },
+    "life": {
+      "birth": 1805,
+      "death": 1859
+    },
+    "nationality": {
+      "country": "法国",
+      "region": "欧洲",
+      "language": "法语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1831,
+        1859
+      ],
+      "movement": [
+        "自由主义",
+        "政治社会学"
+      ]
+    },
+    "genres": [
+      "政治学",
+      "社会学",
+      "历史"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以美国经验分析民主社会平等化趋势与多数暴政的法国思想家",
+    "bio": {
+      "raw": "1805年生于巴黎一个贵族家庭，父母在革命时期曾入狱。他学习法律，1827年任凡尔赛法院法官。1831年与博蒙受派赴美国考察监狱制度，实际考察范围远超监狱，遍访城镇、法庭与报馆。1835年出版《论美国的民主》第一卷，1840年出版第二卷，分析民主社会中平等化带来的自由风险、结社习惯与舆论压力。此后从政，任众议员与外交部长，1848年革命后短暂任职。1856年出版《旧制度与大革命》，追问法国革命为何以中央集权收场。1859年病逝。",
+      "timeline": [
+        {
+          "year": 1831,
+          "event": "赴美国考察",
+          "impact": "九个月的实地走访提供《论美国的民主》的经验基础"
+        },
+        {
+          "year": 1835,
+          "event": "《论美国的民主》上卷出版",
+          "impact": "以结社与法治解释民主的运作条件"
+        },
+        {
+          "year": 1856,
+          "event": "《旧制度与大革命》出版",
+          "impact": "以档案研究揭示革命与中央集权的连续性"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "tocqueville-democracy-america-1835",
+        "title": {
+          "zh": "论美国的民主",
+          "original": "De la démocratie en Amérique"
+        },
+        "year": 1835,
+        "type": "政治学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "政治学",
+          "社会学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书以平等作为民主社会的根本特征，讨论它如何改变法律、风俗与人的精神状态。托克维尔考察美国的乡镇自治、陪审制、结社与报刊，认为这些制度让人在日常事务中习得公共责任，从而缓解平等所带来的个体孤立。他也提出警告：多数人的意见可能形成无形的压力，导致「多数暴政」；过度的中央集权则可能带来温和而全面的监护式专制。全书以比较视角写成，把美国当作观察民主普遍趋势的样本，而非赞美对象。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "19世纪30年代的美国乡镇、法庭、报馆与结社现场，并以法国经验作为对照",
+            "conflict": "平等化带来的个人独立与公共自由、社会同质化压力之间",
+            "significance": "奠定民主社会的比较分析框架，提出多数暴政与结社自由等核心议题"
+          }
+        },
+        "keywords": [
+          "平等",
+          "多数暴政",
+          "结社",
+          "乡镇自治"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "tocqueville-old-regime-1856",
+        "title": {
+          "zh": "旧制度与大革命",
+          "original": "L'Ancien Régime et la Révolution"
+        },
+        "year": 1856,
+        "type": "历史著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "历史",
+          "政治学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "fei-xiaotong",
+    "name": {
+      "zh": "费孝通",
+      "original": "Fei Xiaotong",
+      "aliases": []
+    },
+    "life": {
+      "birth": 1910,
+      "death": 2005
+    },
+    "nationality": {
+      "country": "中国",
+      "region": "亚洲",
+      "language": "中文"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1936,
+        2005
+      ],
+      "movement": [
+        "中国社会学",
+        "社区研究"
+      ]
+    },
+    "genres": [
+      "社会学",
+      "人类学",
+      "随笔"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以差序格局与乡土本色解释中国基层社会的社会学家",
+    "bio": {
+      "raw": "1910年生于江苏吴江，1933年毕业于燕京大学社会学系，后入清华大学研究院，师从史禄国。1935年赴广西大瑶山调查，途中受伤，次年回家乡开弦弓村休养并做实地调查，据此写成《江村经济》，1939年在英国出版，获伦敦经济学院博士学位。回国后任教于云南大学、西南联大，1940年代写下《乡土中国》《生育制度》等。1957年后研究中断，1980年代主持重建中国社会学，推动小城镇与乡镇企业研究。2005年去世。",
+      "timeline": [
+        {
+          "year": 1936,
+          "event": "在开弦弓村做实地调查",
+          "impact": "形成《江村经济》，开创中国社区研究范式"
+        },
+        {
+          "year": 1948,
+          "event": "《乡土中国》出版",
+          "impact": "提出差序格局等概念，解释中国基层社会结构"
+        },
+        {
+          "year": 1980,
+          "event": "主持重建中国社会学",
+          "impact": "推动学科恢复与小城镇研究"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "fei-rural-china-1948",
+        "title": {
+          "zh": "乡土中国",
+          "original": "From the Soil"
+        },
+        "year": 1948,
+        "type": "社会学著作",
+        "item_type": "collection",
+        "summary_depth": "full",
+        "genres": [
+          "社会学",
+          "人类学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书由十余篇短文组成，从「土」字入手，说明中国基层社会是生于斯长于斯的熟人社会，人与人的关系按亲疏远近层层外推，形成以己为中心的「差序格局」，区别于西方以团体边界划分的格局。由此他讨论文字下乡的必要性、私人道德与公共规范的差别、礼治秩序与长老统治，以及血缘与地缘的分离。书中没有繁琐统计，而以日常经验提炼概念，把一个村落里的人际结构讲成可普遍理解的社会学命题。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "二十世纪上半叶的中国乡村，以熟人社会中的日常往来与礼俗秩序为对象",
+            "conflict": "以血缘与私人关系组织起来的乡土秩序，与需要公共规范与地缘结合的现代生活之间",
+            "significance": "提出差序格局等概念，成为中国社会学最常被引用的本土理论框架"
+          }
+        },
+        "keywords": [
+          "差序格局",
+          "熟人社会",
+          "礼治",
+          "长老统治"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "fei-peasant-life-1939",
+        "title": {
+          "zh": "江村经济",
+          "original": "Peasant Life in China"
+        },
+        "year": 1939,
+        "type": "社会学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "社会学",
+          "人类学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "alan-turing",
+    "name": {
+      "zh": "艾伦·图灵",
+      "original": "Alan Turing",
+      "aliases": [
+        "图灵"
+      ]
+    },
+    "life": {
+      "birth": 1912,
+      "death": 1954
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1936,
+        1954
+      ],
+      "movement": [
+        "计算理论",
+        "人工智能"
+      ]
+    },
+    "genres": [
+      "数学",
+      "计算机科学",
+      "哲学"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以可计算数与图灵测试奠定计算机科学与人工智能基础的英国数学家",
+    "bio": {
+      "raw": "1912年生于伦敦，在剑桥国王学院学习数学，1936年发表《论可计算数及其在判定问题上的应用》，提出以纸带与读写头抽象计算的机器模型，证明存在不可判定问题，为可计算性理论奠基。二战期间在英国政府密码学校主持破译恩尼格玛密码的工作。战后任职于国家物理实验室与曼彻斯特大学，参与早期计算机研制。1950年发表《计算机器与智能》，提出以对话判断机器是否具有智能的构想。1952年因同性恋被判罪并接受激素治疗，1954年去世。",
+      "timeline": [
+        {
+          "year": 1936,
+          "event": "发表《论可计算数》",
+          "impact": "提出图灵机模型，奠定可计算性理论基础"
+        },
+        {
+          "year": 1939,
+          "event": "参与破译恩尼格玛密码",
+          "impact": "战时密码分析工作改变了战局"
+        },
+        {
+          "year": 1950,
+          "event": "发表《计算机器与智能》",
+          "impact": "提出图灵测试，开启人工智能的哲学讨论"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "turing-computing-machinery-1950",
+        "title": {
+          "zh": "计算机器与智能",
+          "original": "Computing Machinery and Intelligence"
+        },
+        "year": 1950,
+        "type": "论文",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "计算机科学",
+          "哲学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "文章开篇把「机器能思考吗」改造成可操作的替代问题：如果一台机器在文字对话中让人无法分辨它是人还是机器，我们是否应说它会思考。这就是后来所称的图灵测试。图灵逐一回应九类反对意见，包括神学论证、数学上的不可判定性、意识与情感、以及「只有人能思考」的循环论证，并设想让机器像孩子一样通过教育学习。他还讨论存储容量、随机性与学习程序的可能。这篇论文把智能从形而上学问题转为可讨论的行为判据，成为人工智能的起点文本之一。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "以打字机式的文字对话为实验场景，用模仿游戏替代对「思考」的直接定义",
+            "conflict": "人类对意识与智能的直觉坚持，与可观察行为判据之间的分歧",
+            "significance": "提出图灵测试，把机器智能问题转化为可讨论的操作性判据"
+          }
+        },
+        "keywords": [
+          "图灵测试",
+          "模仿游戏",
+          "机器智能",
+          "学习机器"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "turing-computable-numbers-1936",
+        "title": {
+          "zh": "论可计算数及其在判定问题上的应用",
+          "original": "On Computable Numbers, with an Application to the Entscheidungsproblem"
+        },
+        "year": 1936,
+        "type": "论文",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "数学",
+          "逻辑"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "daniel-kahneman",
+    "name": {
+      "zh": "丹尼尔·卡尼曼",
+      "original": "Daniel Kahneman",
+      "aliases": [
+        "卡尼曼"
+      ]
+    },
+    "life": {
+      "birth": 1934,
+      "death": 2024
+    },
+    "nationality": {
+      "country": "美国",
+      "region": "北美",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20-21世纪",
+      "active_years": [
+        1969,
+        2024
+      ],
+      "movement": [
+        "行为经济学",
+        "认知心理学"
+      ]
+    },
+    "genres": [
+      "心理学",
+      "经济学"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔经济学奖",
+        "year": 2002
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以双系统与认知偏差改写经济人假设的心理学家",
+    "bio": {
+      "raw": "1934年生于特拉维夫，童年在巴黎度过，战后移居巴勒斯坦地区。在希伯来大学学习心理学与数学，后赴加州大学伯克利分校获博士学位，长期任教于希伯来大学与普林斯顿大学。1969年起与特沃斯基合作研究判断与决策，提出启发式与偏差、前景理论，说明人在不确定条件下的选择系统偏离期望效用模型。2002年获诺贝尔经济学奖。2011年出版《思考，快与慢》，以双系统框架总结数十年研究。2024年去世。",
+      "timeline": [
+        {
+          "year": 1974,
+          "event": "与特沃斯基发表启发式与偏差研究",
+          "impact": "揭示判断中的系统性偏差，改变决策研究"
+        },
+        {
+          "year": 1979,
+          "event": "提出前景理论",
+          "impact": "以损失厌恶解释风险选择，挑战期望效用理论"
+        },
+        {
+          "year": 2011,
+          "event": "《思考，快与慢》出版",
+          "impact": "以双系统框架把行为经济学带入大众阅读"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "kahneman-thinking-fast-slow-2011",
+        "title": {
+          "zh": "思考，快与慢",
+          "original": "Thinking, Fast and Slow"
+        },
+        "year": 2011,
+        "type": "心理学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "心理学",
+          "经济学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书以两个系统概括心智运作：系统一快速、直觉、自动，系统二缓慢、费力、需要注意力。多数判断由系统一完成，它依赖启发式而容易产生锚定、可得性与代表性偏差。卡尼曼用实验说明人们对概率与风险的直觉如何系统性出错，并介绍前景理论：损失带来的痛苦大于同等收益的快乐，因此选择会随表述框架改变。书中也讨论过度自信、峰终定律与两个自我的差异，并坦率承认研究中的争议与重复性危机。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "实验室与日常决策场景，从赌局选择、医生判断到公共政策的表述方式",
+            "conflict": "直觉系统的快速判断与统计理性所要求的审慎推理之间",
+            "significance": "以双系统与前景理论改写理性人假设，是行为经济学的普及性总结"
+          }
+        },
+        "keywords": [
+          "双系统",
+          "损失厌恶",
+          "启发式",
+          "框架效应"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "erich-fromm",
+    "name": {
+      "zh": "埃里希·弗洛姆",
+      "original": "Erich Fromm",
+      "aliases": [
+        "弗洛姆"
+      ]
+    },
+    "life": {
+      "birth": 1900,
+      "death": 1980
+    },
+    "nationality": {
+      "country": "德国",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1929,
+        1980
+      ],
+      "movement": [
+        "精神分析",
+        "法兰克福学派"
+      ]
+    },
+    "genres": [
+      "心理学",
+      "社会理论"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "把自由解释为逃避与承担两种可能的人本主义精神分析家",
+    "bio": {
+      "raw": "1900年生于法兰克福一个犹太家庭，先后在海德堡、法兰克福与慕尼黑学习社会学与心理学，1920年代接受精神分析训练。1930年加入法兰克福社会研究所，纳粹上台后流亡美国，1934年迁居纽约，后任教于哥伦比亚大学、耶鲁大学与墨西哥国立自治大学。他试图把马克思的社会分析与弗洛伊德的心理分析结合，讨论现代人如何在社会结构中形成性格取向。1941年出版《逃避自由》，1956年出版《爱的艺术》，两书拥有广泛读者。1980年在瑞士去世。",
+      "timeline": [
+        {
+          "year": 1934,
+          "event": "流亡美国",
+          "impact": "把社会批判与临床经验结合，形成人本主义取向"
+        },
+        {
+          "year": 1941,
+          "event": "《逃避自由》出版",
+          "impact": "解释现代人为何以服从换取安全感"
+        },
+        {
+          "year": 1956,
+          "event": "《爱的艺术》出版",
+          "impact": "把爱视为需要学习的能力，影响大众心理阅读"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "fromm-escape-from-freedom-1941",
+        "title": {
+          "zh": "逃避自由",
+          "original": "Escape from Freedom"
+        },
+        "year": 1941,
+        "type": "心理学著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "心理学",
+          "社会理论"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "本书追问：中世纪的人身束缚解除后，现代人获得了自由，为何反而感到孤立与焦虑，并主动服从权威。弗洛姆以宗教改革与纳粹德国的社会心理为线索，指出个体化过程带来两重后果——一方面是独立与理性，另一方面是孤独与无力。为摆脱这种无力感，人们采用「逃避机制」：权威主义、破坏性与机械趋同。全书主张积极的自由在于自发的爱与创造性活动，把心理分析与社会结构放在同一框架中讨论。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "从宗教改革到二十世纪极权运动，考察现代个体化过程中的人格与社会心理",
+            "conflict": "获得自由后的孤独无力，与通过服从权威换取安全感之间的拉扯",
+            "significance": "把自由区分为消极与积极两种，成为社会心理学与极权研究的经典解释"
+          }
+        },
+        "keywords": [
+          "逃避机制",
+          "权威主义",
+          "个体化",
+          "积极自由"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "fromm-art-of-loving-1956",
+        "title": {
+          "zh": "爱的艺术",
+          "original": "The Art of Loving"
+        },
+        "year": 1956,
+        "type": "心理学著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "心理学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "walter-benjamin",
+    "name": {
+      "zh": "瓦尔特·本雅明",
+      "original": "Walter Benjamin",
+      "aliases": [
+        "本雅明"
+      ]
+    },
+    "life": {
+      "birth": 1892,
+      "death": 1940
+    },
+    "nationality": {
+      "country": "德国",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1919,
+        1940
+      ],
+      "movement": [
+        "法兰克福学派",
+        "文化批评"
+      ]
+    },
+    "genres": [
+      "哲学",
+      "文化批评",
+      "随笔"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以灵光消逝诊断机械复制时代艺术处境的德国批评家",
+    "bio": {
+      "raw": "1892年生于柏林一个犹太商人家庭，在弗赖堡、慕尼黑与伯尔尼学习哲学，1919年获博士学位。1920年代与法兰克福社会研究所保持若即若离的关系，以文学批评与翻译为生，译过普鲁斯特与波德莱尔。他研究德意志巴洛克悲悼剧、巴黎拱廊街与波德莱尔，写作风格以片段与引文拼贴著称。1933年流亡巴黎，1940年德军逼近时试图越境西班牙失败，在边境小镇服毒去世。大量手稿由友人整理出版，20世纪后期其影响扩展到文化研究与媒介理论。",
+      "timeline": [
+        {
+          "year": 1928,
+          "event": "《单向街》与《德意志悲悼剧的起源》出版",
+          "impact": "确立以片段与寓言展开的批评风格"
+        },
+        {
+          "year": 1935,
+          "event": "完成《机械复制时代的艺术作品》",
+          "impact": "提出灵光消逝与技术媒介的政治问题"
+        },
+        {
+          "year": 1940,
+          "event": "流亡途中去世",
+          "impact": "遗稿后来成为文化研究与媒介理论的重要资源"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "benjamin-work-of-art-1935",
+        "title": {
+          "zh": "机械复制时代的艺术作品",
+          "original": "Das Kunstwerk im Zeitalter seiner technischen Reproduzierbarkeit"
+        },
+        "year": 1935,
+        "type": "文化批评",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "文化批评",
+          "美学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "文章讨论摄影与电影出现后，艺术作品的存在方式发生了什么变化。传统作品嵌在礼仪与膜拜之中，具有独一无二的「灵光」；机械复制使影像可以无限增殖，观看者不必亲临原作的时空，灵光因此消逝。本雅明并不只为此惋惜，他指出复制技术也把艺术从仪式中解放出来，转向政治与展览。他分析电影演员在镜头前的表演被拆解重组，观众以分散注意的方式接受影像，并警惕技术被用于政治审美化。这篇短文是媒介理论最早的经典之一。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "摄影与电影兴起的二十世纪上半叶，艺术从仪式场所进入复制与大众传播",
+            "conflict": "原作的独一无二与影像的无限复制之间，观赏经验与政治功能随之改变",
+            "significance": "提出灵光消逝命题，奠定技术媒介与视觉文化的分析框架"
+          }
+        },
+        "keywords": [
+          "灵光",
+          "机械复制",
+          "电影",
+          "政治审美化"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "benjamin-one-way-street-1928",
+        "title": {
+          "zh": "单向街",
+          "original": "Einbahnstraße"
+        },
+        "year": 1928,
+        "type": "随笔集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "随笔",
+          "文化批评"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
+  },
+  {
+    "id": "ernst-gombrich",
+    "name": {
+      "zh": "贡布里希",
+      "original": "Ernst Gombrich",
+      "aliases": [
+        "恩斯特·贡布里希"
+      ]
+    },
+    "life": {
+      "birth": 1909,
+      "death": 2001
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1936,
+        2001
+      ],
+      "movement": [
+        "艺术史",
+        "图像学"
+      ]
+    },
+    "genres": [
+      "艺术史",
+      "美学"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "one_liner": "以清晰叙事写通史、以图式与修正解释艺术变迁的艺术史家",
+    "bio": {
+      "raw": "1909年生于维也纳一个律师家庭，在维也纳大学学习艺术史，受维也纳学派影响。1936年移居英国，任职于瓦尔堡研究所，二战期间为英国广播公司做监听工作。1950年出版《艺术的故事》，以浅近语言讲述从洞穴壁画到现代艺术的历程，成为全球最畅销的艺术史入门书。1959年任伦敦大学瓦尔堡研究所所长，1960年出版《艺术与错觉》，讨论再现与图式的关系。他反对以时代精神解释艺术，强调传统、技艺与观看者的预期。2001年在伦敦去世。",
+      "timeline": [
+        {
+          "year": 1936,
+          "event": "移居英国并加入瓦尔堡研究所",
+          "impact": "接触图像学传统，形成反体系化的史学取向"
+        },
+        {
+          "year": 1950,
+          "event": "《艺术的故事》出版",
+          "impact": "以通俗叙事成为全球通行的艺术史入门经典"
+        },
+        {
+          "year": 1960,
+          "event": "《艺术与错觉》出版",
+          "impact": "讨论图式与再现，影响视觉心理学与艺术史"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "gombrich-story-of-art-1950",
+        "title": {
+          "zh": "艺术的故事",
+          "original": "The Story of Art"
+        },
+        "year": 1950,
+        "type": "艺术史著作",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "艺术史"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "全书从史前洞穴壁画讲到二十世纪现代艺术，按时代顺序讲述风格如何演变。贡布里希不把艺术史写成流派名单，而是反复追问：当时的艺术家想解决什么问题，又在既有图式中如何调整。他解释埃及艺术为何追求完整轮廓，希腊雕塑如何转向自然主义，文艺复兴的透视法解决了什么又牺牲了什么。书中配有大量作品对照图，语言避免术语堆砌，被公认为最适合初学者的艺术史通史，也让「没有艺术，只有艺术家」这句判断广为流传。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "从史前洞穴到二十世纪的欧洲与近东艺术，按时代与问题线索依次展开",
+            "conflict": "艺术家想表达的新意图与既有图式、技法传统之间的反复调整",
+            "significance": "以问题史方式讲述风格演变，是最通行的艺术史入门经典"
+          }
+        },
+        "keywords": [
+          "风格演变",
+          "图式",
+          "透视法",
+          "艺术史通识"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "学科经典阅读"
+        ],
+        "mentions_detail": [
+          {
+            "label": "学科经典阅读",
+            "dimension": "discipline",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "discipline_consensus",
+            "year": null,
+            "note": "学科经典阅读，具体课程/书单来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "gombrich-sense-of-order-1979",
+        "title": {
+          "zh": "秩序感",
+          "original": "The Sense of Order"
+        },
+        "year": 1979,
+        "type": "艺术理论著作",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "艺术史",
+          "美学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-25"
   }
 ]
