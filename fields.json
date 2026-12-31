@@ -86,7 +86,7 @@
       {
         "title": "伯罗奔尼撒战争史",
         "author_name": "修昔底德",
-        "author_id": null,
+        "author_id": "thucydides",
         "reason": "以因果与人性解释战争，被视为实证史学的开端。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E4%BC%AF%E7%BD%97%E5%A5%94%E5%B0%BC%E6%92%92%E6%88%98%E4%BA%89%E5%8F%B2%20%E4%BF%AE%E6%98%94%E5%BA%95%E5%BE%B7"
@@ -102,7 +102,7 @@
       {
         "title": "罗马帝国衰亡史",
         "author_name": "爱德华·吉本",
-        "author_id": null,
+        "author_id": "edward-gibbon",
         "reason": "启蒙史学巨著，奠定了「衰亡叙事」的问题意识。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%BD%97%E9%A9%AC%E5%B8%9D%E5%9B%BD%E8%A1%B0%E4%BA%A1%E5%8F%B2%20%E7%88%B1%E5%BE%B7%E5%8D%8E%C2%B7%E5%90%89%E6%9C%AC"
@@ -418,7 +418,7 @@
       {
         "title": "儿童的语言与思维",
         "author_name": "让·皮亚杰",
-        "author_id": null,
+        "author_id": "jean-piaget",
         "reason": "通过观察儿童建立认知发展阶段理论，改变了儿童观。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%84%BF%E7%AB%A5%E7%9A%84%E8%AF%AD%E8%A8%80%E4%B8%8E%E6%80%9D%E7%BB%B4%20%E8%AE%A9%C2%B7%E7%9A%AE%E4%BA%9A%E6%9D%B0"
@@ -465,7 +465,7 @@
       {
         "title": "通往奴役之路",
         "author_name": "弗里德里希·哈耶克",
-        "author_id": null,
+        "author_id": "friedrich-hayek",
         "reason": "对计划经济的经典批评，自由市场论证的代表作。",
         "difficulty": "入门",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E9%80%9A%E5%BE%80%E5%A5%B4%E5%BD%B9%E4%B9%8B%E8%B7%AF%20%E5%BC%97%E9%87%8C%E5%BE%B7%E9%87%8C%E5%B8%8C%C2%B7%E5%93%88%E8%80%B6%E5%85%8B"
@@ -473,7 +473,7 @@
       {
         "title": "大转型",
         "author_name": "卡尔·波兰尼",
-        "author_id": null,
+        "author_id": "karl-polanyi",
         "reason": "论证市场是社会嵌入的产物，经济史与经济人类学的必读。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%A4%A7%E8%BD%AC%E5%9E%8B%20%E5%8D%A1%E5%B0%94%C2%B7%E6%B3%A2%E5%85%B0%E5%B0%BC"
@@ -504,7 +504,7 @@
       {
         "title": "观看之道",
         "author_name": "约翰·伯格",
-        "author_id": null,
+        "author_id": "john-berger",
         "reason": "拆解图像背后的权力与欲望，改变了大众读图的方式。",
         "difficulty": "入门",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%A7%82%E7%9C%8B%E4%B9%8B%E9%81%93%20%E7%BA%A6%E7%BF%B0%C2%B7%E4%BC%AF%E6%A0%BC"
@@ -551,7 +551,7 @@
       {
         "title": "道德经",
         "author_name": "老子",
-        "author_id": null,
+        "author_id": "laozi",
         "reason": "以极简语言讨论道与无为，是中国思想最被反复注释的文本之一。",
         "difficulty": "入门",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E9%81%93%E5%BE%B7%E7%BB%8F%20%E8%80%81%E5%AD%90"
@@ -567,7 +567,7 @@
       {
         "title": "忏悔录",
         "author_name": "奥古斯丁",
-        "author_id": null,
+        "author_id": "augustine",
         "reason": "西方自传体写作的开端，也是理解基督教内在性的入口。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%BF%8F%E6%82%94%E5%BD%95%20%E5%A5%A5%E5%8F%A4%E6%96%AF%E4%B8%81"
@@ -575,7 +575,7 @@
       {
         "title": "神学大全",
         "author_name": "托马斯·阿奎那",
-        "author_id": null,
+        "author_id": "thomas-aquinas",
         "reason": "经院哲学的集大成之作，确立理性与信仰并存的神学体系。",
         "difficulty": "进阶",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%A5%9E%E5%AD%A6%E5%A4%A7%E5%85%A8%20%E6%89%98%E9%A9%AC%E6%96%AF%C2%B7%E9%98%BF%E5%A5%8E%E9%82%A3"
@@ -606,7 +606,7 @@
       {
         "title": "几何原本",
         "author_name": "欧几里得",
-        "author_id": null,
+        "author_id": "euclid",
         "reason": "公理化演绎体系的原型，两千年来数学证明的范本。",
         "difficulty": "中等",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%87%A0%E4%BD%95%E5%8E%9F%E6%9C%AC%20%E6%AC%A7%E5%87%A0%E9%87%8C%E5%BE%97"
