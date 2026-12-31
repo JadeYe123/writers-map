@@ -403,8 +403,11 @@
   .rv-ghost{position:absolute;inset:0;pointer-events:none;}
   .rv-ghost.g1{transform:scale(.94) rotate(4deg) translateY(12px);opacity:.5;z-index:1;}
   .rv-ghost.g2{transform:scale(.89) rotate(-4deg) translateY(22px);opacity:.28;z-index:0;}
-  .rv-current{position:relative;z-index:2;min-height:230px;touch-action:pan-y;user-select:none;perspective:1200px;}
-  .rv-current.dragging{transition:none;cursor:grabbing;}
+  .rv-current{position:relative;z-index:2;min-height:230px;touch-action:pan-y;user-select:none;
+    -webkit-user-select:none;perspective:1200px;}
+  .rv-current.dragging{transition:none;cursor:grabbing;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;}
+  .rv-current.dragging *{user-select:none;-webkit-user-select:none;}
   .rv-current.enter-right{animation:rvInRight .26s ease;}
   .rv-current.enter-left{animation:rvInLeft .26s ease;}
   @keyframes rvInRight{from{transform:translateX(56px);opacity:0}to{transform:translateX(0);opacity:1}}
@@ -492,13 +495,36 @@
   .rv-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:620px;margin:20px auto 0;}
   .rv-empty{font-size:14px;color:var(--ink-3);padding:30px 0;text-align:center;}
   @media (max-width:680px){
-    .rv-sheet{padding:18px 16px;}
+    /* 移动端：统计区换行、卡片贴边、更易点的按钮、底部弹出筛选 */
+    .rv-head{align-items:flex-start;gap:10px;}
+    .rv-statsbox{align-items:stretch;width:100%;gap:6px;}
+    .rv-stats{display:flex;flex-wrap:wrap;gap:2px 12px;text-align:left;font-size:12px;line-height:1.7;min-width:0;}
+    .rv-stats>span{display:inline-block;min-width:0;}
+    .rv-stats .rv-hist{display:inline;}
+    .rv-roundbtns{justify-content:flex-start;}
+    .rv-filterbar{gap:8px;}
+    .rv-summary{flex:1 1 100%;font-size:12px;line-height:1.6;}
+    .rv-drawer{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;max-height:78vh;overflow:auto;
+      border-radius:16px 16px 0 0;border-left:0;border-right:0;border-bottom:0;
+      box-shadow:0 -12px 40px rgba(30,30,40,.22);z-index:80;overscroll-behavior:contain;
+      padding:10px 16px calc(22px + env(safe-area-inset-bottom));}
+    .rv-drawer-head{position:sticky;top:0;z-index:2;background:var(--card);
+      padding:8px 0 6px;margin-bottom:8px;border-bottom:1px solid var(--line-2);}
+    .rv-drawer-head .chip{min-height:36px;padding:6px 14px;}
+    .rv-drawer .rv-row>span{min-width:44px;}
+    .rv-deck{margin:20px 12px 0;max-width:none;}
+    .rv-sheet{padding:18px 14px;}
     .rv-book{font-size:18px;}
-    .rv-opts{grid-template-columns:1fr;}
+    .rv-opts{grid-template-columns:1fr;gap:10px;}
     .rv-opts2{grid-template-columns:1fr 1fr;}
-    .rv-inputrow{grid-template-columns:1fr 1fr;}
+    .rv-opt{min-height:44px;padding:11px 12px;}
+    .rv-input{font-size:16px;}
+    .rv-inputrow{grid-template-columns:1fr 1fr;gap:8px;}
     .rv-inputrow .rv-input{grid-column:1/-1;}
-    .rv-drawer{width:94vw;}
+    .rv-inputrow .chip{min-height:44px;padding:10px 12px;font-size:14px;}
+    .rv-acts{gap:8px;margin:16px 12px 0;max-width:none;}
+    .rv-acts .chip{min-height:44px;padding:10px 16px;font-size:14px;flex:1 1 auto;}
+    .rv-tf-line{font-size:16px;}
   }
 </style>
 </head>
@@ -13283,8 +13309,11 @@
   /* 筛选与排序状态：跨页面返回时保留 */
   var state = {
     q: "",
-    genre: "全部",
     era: "全部",
+    aDomain: "全部",
+    aForm: "全部",
+    aSchool: "全部",
+    aSchoolMore: false,
     sort: "score",
     wGenre: "全部",
     wDiff: "全部",
@@ -13542,6 +13571,104 @@
     reader.readAsText(file);
   }
 
+  /* ---------- 前端分类映射：领域 / 形式 / 流派（只用于筛选，不改原始数据） ---------- */
+  var FIELD_DOMAIN_MAP = [
+    { id: "philosophy", name: "哲学", keys: ["哲学", "荒诞", "存在主义", "逻辑", "美学", "伦理学", "思想史", "方法论", "语言哲学", "政治哲学"] },
+    { id: "history", name: "历史", keys: ["历史", "史书", "传记", "回忆录", "家族史", "编年史"] },
+    { id: "literature", name: "文学", keys: ["小说", "诗歌", "散文", "戏剧", "短篇", "随笔", "寓言", "童话", "科幻", "幻想文学", "魔幻现实主义", "意识流", "实验文学", "讽刺"] },
+    { id: "science", name: "科学", keys: ["科学", "科普", "物理学", "生物学", "天文学", "自然哲学", "进化论", "数学物理"] },
+    { id: "social-science", name: "社会科学", keys: ["社会学", "社会理论", "政治学", "法律", "人类学", "民族志", "传播学", "城市研究", "社会科学"] },
+    { id: "psychology", name: "心理学", keys: ["心理学", "精神分析", "认知科学", "心理小说"] },
+    { id: "economics", name: "经济学", keys: ["经济学", "政治经济学", "经济史"] },
+    { id: "art", name: "艺术", keys: ["艺术", "艺术史", "美学", "音乐评论", "电影剧本", "摄影"] },
+    { id: "religion", name: "宗教", keys: ["宗教", "神学", "佛教", "基督教", "宗教哲学"] },
+    { id: "mathematics", name: "数学", keys: ["数学", "逻辑", "数理逻辑", "计算机科学"] }
+  ];
+  var RV_FORMS = ["小说", "诗集/诗歌", "戏剧/剧本", "散文/随笔", "短篇/小说集",
+    "史书/传记/回忆录", "理论/哲学著作", "科学/科普", "其他"];
+  var RV_SCHOOL_POOL = ["魔幻现实主义", "拉美文学爆炸", "意识流", "存在主义", "荒诞主义", "硬科幻",
+    "结构现实主义", "现代主义", "现实主义", "浪漫主义", "超现实主义", "后现代主义", "唯意志论",
+    "表现主义", "结构主义", "巴西现代主义", "政治诗歌", "独裁小说", "实验文学", "幻想文学",
+    "讽刺", "寓言", "心理小说", "新感觉派", "社会现实主义", "拉美先锋派", "拉美新小说",
+    "地域小说", "章回小说"];
+  var _fieldAuthorDomain = null;
+
+  function fieldAuthorDomains() {
+    if (_fieldAuthorDomain) return _fieldAuthorDomain;
+    var map = {};
+    (typeof FIELDS !== "undefined" && FIELDS ? FIELDS : []).forEach(function (f) {
+      (f.books || []).forEach(function (b) {
+        if (!b.author_id) return;
+        map[b.author_id] = map[b.author_id] || [];
+        if (map[b.author_id].indexOf(f.name) < 0) map[b.author_id].push(f.name);
+      });
+    });
+    _fieldAuthorDomain = map;
+    return map;
+  }
+  function domainHit(tokens, text, keys) {
+    for (var i = 0; i < keys.length; i++) {
+      if (tokens.indexOf(keys[i]) >= 0) return true;
+      if (text.indexOf(keys[i]) >= 0) return true;
+    }
+    return false;
+  }
+  function authorDomains(a) {
+    var out = [];
+    FIELD_DOMAIN_MAP.forEach(function (d) {
+      var hit = domainHit(a.genres || [], "", d.keys) ||
+        (a.works || []).some(function (w) { return domainHit(w.genres || [], w.type || "", d.keys); });
+      if (hit) out.push(d.name);
+    });
+    if (!out.length) {
+      var fb = fieldAuthorDomains()[a.id];
+      if (fb) out = fb.slice();
+    }
+    return out;
+  }
+  function workDomains(a, w) {
+    var out = [];
+    FIELD_DOMAIN_MAP.forEach(function (d) {
+      if (domainHit(w.genres || [], w.type || "", d.keys)) out.push(d.name);
+    });
+    if (!out.length && a) out = authorDomains(a).slice();
+    return out;
+  }
+  function rvFormOf(w) {
+    var t = w.type || "", g = (w.genres || []).join(" ");
+    function tHit(list) { return list.some(function (s) { return t.indexOf(s) >= 0; }); }
+    var poem = tHit(["诗", "长诗"]) || /诗歌|抒情诗|史诗|童谣/.test(g);
+    if (!poem && (tHit(["小说"]) || /小说|科幻|幻想|爱情|讽刺|魔幻|意识流|实验|现实主义|怪诞|对话体/.test(g))) return "小说";
+    if (poem) return "诗集/诗歌";
+    if (tHit(["戏剧", "剧本"]) || /戏剧|电影剧本/.test(g)) return "戏剧/剧本";
+    if (tHit(["散文", "随笔", "评论"]) || /散文|随笔|评论|回忆|文化批评/.test(g)) return "散文/随笔";
+    if (tHit(["短篇集", "小说集"]) || (w.item_type === "collection" && /短篇/.test(g))) return "短篇/小说集";
+    if (tHit(["史书", "传记", "回忆录", "编年"]) || /史书|传记|回忆录|历史/.test(g)) return "史书/传记/回忆录";
+    if (tHit(["哲学", "理论", "神学", "社会科学", "心理学", "经济学", "政治学", "法律", "艺术理论", "数学"]) ||
+      /哲学|理论|社会学|心理学|经济学|神学|数学/.test(g)) return "理论/哲学著作";
+    if (tHit(["科学", "科普", "物理学", "生物学", "天文学"]) || /科学|科普|物理|生物|天文/.test(g)) return "科学/科普";
+    return "其他";
+  }
+  function rvSchoolList() {
+    var cnt = {};
+    DB.forEach(function (a) {
+      (a.era.movement || []).forEach(function (m) { if (RV_SCHOOL_POOL.indexOf(m) >= 0) cnt[m] = (cnt[m] || 0) + 1; });
+      (a.works || []).forEach(function (w) {
+        (w.genres || []).forEach(function (g) { if (RV_SCHOOL_POOL.indexOf(g) >= 0) cnt[g] = (cnt[g] || 0) + 1; });
+      });
+    });
+    return Object.keys(cnt).sort(function (x, y) {
+      return (cnt[y] - cnt[x]) || (RV_SCHOOL_POOL.indexOf(x) - RV_SCHOOL_POOL.indexOf(y));
+    });
+  }
+  function workSchoolHit(a, w, s) {
+    return (w.genres || []).indexOf(s) >= 0 || ((a && a.era.movement) || []).indexOf(s) >= 0;
+  }
+  function authorSchoolHit(a, s) {
+    if ((a.era.movement || []).indexOf(s) >= 0) return true;
+    return (a.works || []).some(function (w) { return (w.genres || []).indexOf(s) >= 0; });
+  }
+
   /* ---------- 首页 ---------- */
   function authorGenres() {
     var g = [];
@@ -13553,7 +13680,9 @@
   }
   function matchAuthor(a) {
     var q = state.q.trim().toLowerCase();
-    if (state.genre !== "全部" && a.genres.indexOf(state.genre) < 0) return false;
+    if (state.aDomain !== "全部" && authorDomains(a).indexOf(state.aDomain) < 0) return false;
+    if (state.aForm !== "全部" && !(a.works || []).some(function (w) { return rvFormOf(w) === state.aForm; })) return false;
+    if (state.aSchool !== "全部" && !authorSchoolHit(a, state.aSchool)) return false;
     if (state.era !== "全部" && a.era.century !== state.era) return false;
     if (!q) return true;
     var hay = [a.name.zh, a.name.original, a.bio.raw, a.one_liner]
@@ -13575,6 +13704,7 @@
   }
 
   function listShell() {
+    var allSchools = rvSchoolList(), aSchoolTop = allSchools.slice(0, 8), aSchoolRest = allSchools.slice(8);
     return '' +
       '<section class="hero">' +
         '<h1 class="serif">作家与作品知识地图</h1>' +
@@ -13605,10 +13735,23 @@
             chip("count", "作品数", state.sort === "count", "按收录作品数降序") +
           '</div></div>' +
         '</div>' +
-        '<div class="ctrl-row"><span class="label">体裁</span><div class="chips" data-group="genre">' +
-          chip("全部", "全部", state.genre === "全部", "") +
-          authorGenres().map(function (g) { return chip(g, g, state.genre === g, "作家主要体裁含「" + g + "」"); }).join("") +
+        '<div class="ctrl-row"><span class="label">领域</span><div class="chips" data-group="adomain">' +
+          chip("全部", "全部", state.aDomain === "全部", "") +
+          FIELD_DOMAIN_MAP.map(function (d) { return chip(d.name, d.name, state.aDomain === d.name, "粗领域：" + d.name); }).join("") +
         '</div></div>' +
+        '<div class="ctrl-row"><span class="label">形式</span><div class="chips" data-group="aform">' +
+          chip("全部", "全部", state.aForm === "全部", "") +
+          RV_FORMS.map(function (f) { return chip(f, f, state.aForm === f, "作品主形式：" + f); }).join("") +
+        '</div></div>' +
+        '<div class="ctrl-row"><span class="label">流派</span><div class="chips" data-group="aschool">' +
+          chip("全部", "全部", state.aSchool === "全部", "") +
+          aSchoolTop.map(function (s) { return chip(s, s, state.aSchool === s, "流派 / 风格：" + s); }).join("") +
+          (aSchoolRest.length ? '<button class="chip" data-home-more="aschool" aria-expanded="' + String(state.aSchoolMore) + '">' +
+            (state.aSchoolMore ? "收起 ▴" : "更多 ▾（+" + aSchoolRest.length + "）") + "</button>" : "") +
+        '</div></div>' +
+        (state.aSchoolMore && aSchoolRest.length ? '<div class="ctrl-row"><span class="label"></span><div class="chips" data-group="aschool">' +
+          aSchoolRest.map(function (s) { return chip(s, s, state.aSchool === s, "流派 / 风格：" + s); }).join("") +
+        '</div></div>' : "") +
         '<div class="ctrl-row"><span class="label">年代</span><div class="chips" data-group="era">' +
           chip("全部", "全部", state.era === "全部", "") +
           authorEras().map(function (e) { return chip(e, e, state.era === e, "era.century"); }).join("") +
@@ -14245,9 +14388,9 @@
   var RV_KEY = "review_cards_v2";
   var rv = {
     init: false,
-    kind: "work", genre: "全部", read: "全部", sum: "全部", entry: true,
+    kind: "work", domain: "全部", form: "全部", school: "全部", read: "全部", sum: "全部", entry: true,
     qtype: "mixed", drill: "全部",
-    drawer: false, genreMore: false, mistakes: false, dueOnly: false,
+    drawer: false, schoolMore: false, mistakes: false, dueOnly: false,
     pool: [], deck: [], idx: 0,
     session: { answered: 0, correct: 0, wrong: 0, skipped: 0, streak: 0, hinted: 0 }
   };
@@ -14353,15 +14496,6 @@
     if (t.length >= 2) return ns.some(function (n) { return n.indexOf(t) >= 0; });
     return false;
   }
-  function rvGenres() {
-    var cnt = {};
-    DB.forEach(function (a) {
-      var all = (a.genres || []).slice();
-      (a.works || []).forEach(function (w) { all = all.concat(w.genres || []); });
-      all.forEach(function (g) { if (g) cnt[g] = (cnt[g] || 0) + 1; });
-    });
-    return Object.keys(cnt).sort(function (x, y) { return cnt[y] - cnt[x]; });
-  }
   function rvStructured(w, k) {
     var st = w && w.summary && w.summary.structured;
     return (st && st[k]) || "";
@@ -14424,7 +14558,9 @@
       if (rv.kind !== "author") {
         (a.works || []).forEach(function (w) {
           if (!rv.entry && isEntry(w)) return;
-          if (rv.genre !== "全部" && (w.genres || []).indexOf(rv.genre) < 0) return;
+          if (rv.domain !== "全部" && workDomains(a, w).indexOf(rv.domain) < 0) return;
+          if (rv.form !== "全部" && rvFormOf(w) !== rv.form) return;
+          if (rv.school !== "全部" && !workSchoolHit(a, w, rv.school)) return;
           if (rv.read !== "全部" && readState(w.id) !== rv.read) return;
           if (rv.sum === "已看" && !sumState(w.id)) return;
           var item = { kind: "work", a: a, w: w };
@@ -14433,7 +14569,9 @@
         });
       }
       if (rv.kind !== "work") {
-        if (rv.genre !== "全部" && (a.genres || []).indexOf(rv.genre) < 0) return;
+        if (rv.domain !== "全部" && authorDomains(a).indexOf(rv.domain) < 0) return;
+        if (rv.form !== "全部" && !(a.works || []).some(function (w) { return rvFormOf(w) === rv.form; })) return;
+        if (rv.school !== "全部" && !authorSchoolHit(a, rv.school)) return;
         if (rv.read !== "全部" && !a.works.some(function (w) { return readState(w.id) === rv.read; })) return;
         if (rv.sum === "已看" && !a.works.some(function (w) { return sumState(w.id); })) return;
         var item2 = { kind: "author", a: a };
@@ -15115,7 +15253,8 @@
   function rvSummary() {
     var k = rv.kind === "work" ? "作品卡" : rv.kind === "author" ? "作家卡" : "混合卡";
     var qt = (RV_TYPES.filter(function (t) { return t[0] === rv.qtype; })[0] || ["", "混合"])[1];
-    return k + " · 体裁" + rv.genre + " · 原书" + rv.read + " · 简介" + rv.sum + " · " + qt +
+    return k + " · 领域：" + rv.domain + " · 形式：" + rv.form + " · 流派：" + rv.school +
+      " · 原书：" + rv.read + " · 简介：" + rv.sum + " · " + qt +
       (rv.drill !== "全部" ? " · 再练:" + rv.drill : "") + (rv.entry ? "" : " · 不含篇目");
   }
   function rvChips(key, vals, cur) {
@@ -15126,7 +15265,7 @@
   }
   function rvDrawerHTML() {
     if (!rv.drawer) return "";
-    var genres = rvGenres(), top = genres.slice(0, 12), rest = genres.slice(12);
+    var schools = rvSchoolList(), topSchool = schools.slice(0, 8), restSchool = schools.slice(8);
     var kindCur = rv.kind === "work" ? "作品卡" : rv.kind === "author" ? "作家卡" : "混合卡";
     var qtCur = (RV_TYPES.filter(function (t) { return t[0] === rv.qtype; })[0] || ["", "混合"])[1];
     return '<div class="rv-drawer" id="rvDrawer">' +
@@ -15134,10 +15273,12 @@
       '<div class="rv-row"><span>卡片类型</span>' + rvChips("kind", ["作品卡", "作家卡", "混合卡"], kindCur) + "</div>" +
       '<div class="rv-row"><span>题型</span>' + rvChips("qtype", RV_TYPES.map(function (t) { return t[1]; }), qtCur) + "</div>" +
       '<div class="rv-row"><span>再练</span>' + rvChips("drill", ["全部", "未练过", "答错过", "模糊/忘了"], rv.drill) + "</div>" +
-      '<div class="rv-row"><span>体裁</span>' + rvChips("genre", ["全部"].concat(top), rv.genre) +
-        (rest.length ? '<button class="chip" data-rv="more-genre" aria-expanded="' + String(rv.genreMore) + '">' +
-          (rv.genreMore ? "收起 ▴" : "更多 ▾（+" + rest.length + "）") + "</button>" : "") + "</div>" +
-      (rv.genreMore && rest.length ? '<div class="rv-row"><span></span>' + rvChips("genre", rest, rv.genre) + "</div>" : "") +
+      '<div class="rv-row"><span>领域</span>' + rvChips("domain", ["全部"].concat(FIELD_DOMAIN_MAP.map(function (d) { return d.name; })), rv.domain) + "</div>" +
+      '<div class="rv-row"><span>形式</span>' + rvChips("form", ["全部"].concat(RV_FORMS), rv.form) + "</div>" +
+      '<div class="rv-row"><span>流派</span>' + rvChips("school", ["全部"].concat(topSchool), rv.school) +
+        (restSchool.length ? '<button class="chip" data-rv="more-school" aria-expanded="' + String(rv.schoolMore) + '">' +
+          (rv.schoolMore ? "收起 ▴" : "更多 ▾（+" + restSchool.length + "）") + "</button>" : "") + "</div>" +
+      (rv.schoolMore && restSchool.length ? '<div class="rv-row"><span></span>' + rvChips("school", restSchool, rv.school) + "</div>" : "") +
       '<div class="rv-row"><span>原书状态</span>' + rvChips("read", ["全部", "想读", "在读", "已读"], rv.read) + "</div>" +
       '<div class="rv-row"><span>简介状态</span>' + rvChips("sum", ["全部", "已看"], rv.sum) + "</div>" +
       '<div class="rv-row"><span>篇目</span><label class="rv-check"><input type="checkbox" id="rvEntry"' +
@@ -15232,10 +15373,10 @@
       var act = el.getAttribute("data-rv");
       if (act === "filter") {
         rv.drawer = !rv.drawer;
-        if (!rv.drawer) rv.genreMore = false;   // 抽屉关闭后，体裁组回到默认收起
+        if (!rv.drawer) rv.schoolMore = false;   // 抽屉关闭后，流派组回到默认收起（筛选值保留）
         renderCards(); return;
       }
-      if (act === "more-genre") { rv.genreMore = !rv.genreMore; renderCards(); return; }
+      if (act === "more-school") { rv.schoolMore = !rv.schoolMore; renderCards(); return; }
       if (act === "prev") { rvPrev(); return; }
       if (act === "next") { rvNext(); return; }
       if (act === "shuffle") { rvShuffle(); return; }
@@ -15253,7 +15394,9 @@
         var k = el.getAttribute("data-rv-key"), v = el.getAttribute("data-rv-val");
         if (k === "kind") rv.kind = v === "作品卡" ? "work" : v === "作家卡" ? "author" : "mixed";
         else if (k === "qtype") rv.qtype = (RV_TYPES.filter(function (t) { return t[1] === v; })[0] || ["mixed"])[0];
-        else if (k === "genre") rv.genre = v;
+        else if (k === "domain") rv.domain = v;
+        else if (k === "form") rv.form = v;
+        else if (k === "school") rv.school = v;
         else if (k === "read") rv.read = v;
         else if (k === "sum") rv.sum = v;
         else if (k === "drill") rv.drill = v;
@@ -15263,7 +15406,7 @@
     }
     if (rv.drawer && !e.target.closest(".rv-filterbar")) {
       rv.drawer = false;
-      rv.genreMore = false;
+      rv.schoolMore = false;
       var dr = document.getElementById("rvDrawer");
       if (dr) dr.remove();
     }
@@ -15296,25 +15439,38 @@
   });
   /* 拖拽 / 触摸滑动 */
   (function () {
-    var startX = null, dx = 0, sheet = null;
+    var startX = null, startY = 0, dx = 0, axis = null, sheet = null;
+    function reset() {
+      if (sheet) { sheet.classList.remove("dragging"); sheet.style.transform = ""; }
+      sheet = null; startX = null; startY = 0; dx = 0; axis = null;
+    }
     app.addEventListener("pointerdown", function (e) {
       var cur = e.target.closest && e.target.closest(".rv-current");
       if (!cur || e.target.closest("button, input, a, textarea")) return;
-      startX = e.clientX; dx = 0; sheet = cur;
+      startX = e.clientX; startY = e.clientY; dx = 0; axis = null; sheet = cur;
       cur.classList.add("dragging");
     });
     app.addEventListener("pointermove", function (e) {
       if (startX === null || !sheet) return;
-      dx = e.clientX - startX;
+      var mx = e.clientX - startX, my = e.clientY - startY;
+      if (!axis) {
+        if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+        // 以第一次明显位移判定方向：纵向为主就交还页面滚动
+        axis = Math.abs(mx) > Math.abs(my) ? "x" : "y";
+        if (axis === "y") { reset(); return; }
+      }
+      if (axis !== "x") return;
+      dx = mx;
       sheet.style.transform = "translateX(" + dx + "px) rotate(" + (dx / 40) + "deg)";
     });
     function endDrag() {
       if (startX === null) return;
-      var s = sheet; sheet = null; startX = null;
-      if (s) { s.classList.remove("dragging"); s.style.transform = ""; }
-      if (dx > 70) rvPrev();
-      else if (dx < -70) rvNext();
-      dx = 0;
+      var s = sheet, sw = axis === "x" ? dx : 0, a = axis;
+      reset();
+      if (a === "x" && s) {
+        if (sw > 70) rvPrev();
+        else if (sw < -70) rvNext();
+      }
     }
     app.addEventListener("pointerup", endDrag);
     app.addEventListener("pointercancel", endDrag);
@@ -15450,6 +15606,12 @@
       }
       return;
     }
+    var homeMore = e.target.closest("[data-home-more]");
+    if (homeMore) {
+      state.aSchoolMore = !state.aSchoolMore;
+      renderList();          // 展开/收起流派组后重绘，筛选值保留
+      return;
+    }
     var c = e.target.closest(".chip");
     if (!c || !c.parentNode) return;   // 复盘卡片的按钮会即时重绘，target 可能已脱离文档
     var group = c.parentNode.getAttribute("data-group");
@@ -15457,7 +15619,9 @@
     if (!group) return;
 
     if (group === "asort") { state.sort = val; }
-    else if (group === "genre") { state.genre = val; }
+    else if (group === "adomain") { state.aDomain = val; }
+    else if (group === "aform") { state.aForm = val; }
+    else if (group === "aschool") { state.aSchool = val; }
     else if (group === "era") { state.era = val; }
     else if (group === "wsort") { state.wSort = val; }
     else if (group === "wgenre") { state.wGenre = val; }
@@ -15473,7 +15637,7 @@
 
     if (group === "nregion") { paintEraBlocks(); return; }
 
-    if (group === "asort" || group === "genre" || group === "era") {
+    if (group === "asort" || group === "adomain" || group === "aform" || group === "aschool" || group === "era") {
       paintGrid();
     } else {
       var hm = /^#\/author\/([^?]+)/.exec(location.hash || "");
