@@ -201,6 +201,70 @@
         "reason": "把宇宙尺度与本土经验结合，让中文科幻进入世界性讨论。",
         "difficulty": "入门",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E4%B8%89%E4%BD%93%20%E5%88%98%E6%85%88%E6%AC%A3"
+      },
+      {
+        "title": "神曲",
+        "author_name": "但丁",
+        "author_id": "dante-alighieri",
+        "reason": "中世纪欧洲世界观最完整的文学呈现，也是意大利语文学的奠基之作。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%A5%9E%E6%9B%B2%20%E4%BD%86%E4%B8%81"
+      },
+      {
+        "title": "堂吉诃德",
+        "author_name": "塞万提斯",
+        "author_id": "miguel-de-cervantes",
+        "reason": "被普遍视为现代小说的开端，理想主义与现实的错位至今仍是小说母题。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%A0%82%E5%90%89%E8%AF%83%E5%BE%B7%20%E5%A1%9E%E4%B8%87%E6%8F%90%E6%96%AF"
+      },
+      {
+        "title": "哈姆雷特",
+        "author_name": "莎士比亚",
+        "author_id": "william-shakespeare",
+        "reason": "西方戏剧的核心文本，把复仇、思辨与死亡写成舞台上的自我追问。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%93%88%E5%A7%86%E9%9B%B7%E7%89%B9%20%E8%8E%8E%E5%A3%AB%E6%AF%94%E4%BA%9A"
+      },
+      {
+        "title": "傲慢与偏见",
+        "author_name": "简·奥斯汀",
+        "author_id": "jane-austen",
+        "reason": "以婚恋写阶层与财产关系，开英国风俗小说的先河，也是英语小说最常被重读的作品之一。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%82%B2%E6%85%A2%E4%B8%8E%E5%81%8F%E8%A7%81%20%E7%AE%80%C2%B7%E5%A5%A5%E6%96%AF%E6%B1%80"
+      },
+      {
+        "title": "战争与和平",
+        "author_name": "列夫·托尔斯泰",
+        "author_id": "leo-tolstoy",
+        "reason": "以几个家族的战时生活写出拿破仑战争的全景，历史叙事与私人命运同时展开。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%88%98%E4%BA%89%E4%B8%8E%E5%92%8C%E5%B9%B3%20%E5%88%97%E5%A4%AB%C2%B7%E6%89%98%E5%B0%94%E6%96%AF%E6%B3%B0"
+      },
+      {
+        "title": "罪与罚",
+        "author_name": "费奥多尔·陀思妥耶夫斯基",
+        "author_id": "fyodor-dostoevsky",
+        "reason": "把犯罪写成一次形而上的实验，塑造了现代小说中最难摆脱的良心形象。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%BD%AA%E4%B8%8E%E7%BD%9A%20%E8%B4%B9%E5%A5%A5%E5%A4%9A%E5%B0%94%C2%B7%E9%99%80%E6%80%9D%E5%A6%A5%E8%80%B6%E5%A4%AB%E6%96%AF%E5%9F%BA"
+      },
+      {
+        "title": "追忆似水年华",
+        "author_name": "普鲁斯特",
+        "author_id": "marcel-proust",
+        "reason": "以记忆与时间为主线重塑小说叙述，是意识流写作最重要的源头之一。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%BF%BD%E5%BF%86%E4%BC%BC%E6%B0%B4%E5%B9%B4%E5%8D%8E%20%E6%99%AE%E9%B2%81%E6%96%AF%E7%89%B9"
+      },
+      {
+        "title": "1984",
+        "author_name": "奥威尔",
+        "author_id": "george-orwell",
+        "reason": "反乌托邦文学的代表作，“老大哥”与“双重思想”已成为通用政治语汇。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=1984%20%E5%A5%A5%E5%A8%81%E5%B0%94"
       }
     ]
   },

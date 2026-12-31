@@ -10406,5 +10406,1672 @@
     ],
     "sources": [],
     "updated_at": "2026-12-25"
+  },
+  {
+    "id": "dante-alighieri",
+    "name": {
+      "zh": "但丁",
+      "original": "Dante Alighieri",
+      "aliases": [
+        "但丁·阿利吉耶里",
+        "Dante"
+      ]
+    },
+    "life": {
+      "birth": 1265,
+      "death": 1321
+    },
+    "nationality": {
+      "country": "意大利",
+      "region": "欧洲",
+      "language": "意大利语"
+    },
+    "era": {
+      "century": "13-14世纪",
+      "active_years": [
+        1292,
+        1321
+      ],
+      "movement": [
+        "中世纪文学",
+        "意大利俗语文学"
+      ]
+    },
+    "genres": [
+      "诗歌",
+      "史诗"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "意大利语文学的奠基者，《神曲》贯通地狱、炼狱与天堂",
+    "bio": {
+      "raw": "1265年生于佛罗伦萨一个没落贵族家庭，少年时倾心于贝雅特丽齐，这段情感后来成为《新生》与《神曲》的核心。他参与佛罗伦萨的政治斗争，1302年被判流放，此后终身未归。流亡期间写成《神曲》，以自创的意大利语三行诗体描写诗人穿越地狱、炼狱升至天堂的幻游，将中世纪神学、政治批判与个人经验熔为一体。他还以《论俗语》为意大利语的文学地位辩护。",
+      "timeline": [
+        {
+          "year": 1295,
+          "event": "完成《新生》",
+          "impact": "以俗语诗歌确立个人抒情传统"
+        },
+        {
+          "year": 1302,
+          "event": "被佛罗伦萨放逐",
+          "impact": "流亡经验成为《神曲》的政治底色"
+        },
+        {
+          "year": 1321,
+          "event": "在拉文纳去世",
+          "impact": "《神曲》抄本流传，奠定意大利语文学"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "dante-divina-commedia-1321",
+        "title": {
+          "zh": "神曲",
+          "original": "La Divina Commedia"
+        },
+        "year": 1321,
+        "type": "长诗",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "诗歌",
+          "史诗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "但丁以第一人称叙述自己在人生中途迷失于幽暗森林，被三头猛兽阻挡，古罗马诗人维吉尔受贝雅特丽齐之托前来引路。他随维吉尔游历地狱九层与炼狱七级，目睹罪与罚的秩序，随后由贝雅特丽齐接引升入天堂九重天，最终一窥神的荣光。全诗一万四千余行，用三行连锁韵写成，把中世纪的神学、伦理、政治与个人恩怨编织成严密的三界体系。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "地狱、炼狱、天堂构成的三界，时间设定在1300年复活节前后",
+            "conflict": "罪人受罚的秩序与诗人对正义、信仰的追问，以及流放者对佛罗伦萨的控诉",
+            "significance": "意大利语文学的奠基之作，也是中世纪欧洲世界观最完整的文学呈现"
+          }
+        },
+        "keywords": [
+          "地狱",
+          "炼狱",
+          "天堂",
+          "三行诗",
+          "维吉尔",
+          "贝雅特丽齐"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "dante-vita-nuova-1295",
+        "title": {
+          "zh": "新生",
+          "original": "La Vita Nuova"
+        },
+        "year": 1295,
+        "type": "诗集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "诗歌"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "miguel-de-cervantes",
+    "name": {
+      "zh": "塞万提斯",
+      "original": "Miguel de Cervantes",
+      "aliases": [
+        "米格尔·德·塞万提斯",
+        "Cervantes"
+      ]
+    },
+    "life": {
+      "birth": 1547,
+      "death": 1616
+    },
+    "nationality": {
+      "country": "西班牙",
+      "region": "欧洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "16-17世纪",
+      "active_years": [
+        1585,
+        1616
+      ],
+      "movement": [
+        "西班牙黄金时代",
+        "现代小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "戏剧"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以《堂吉诃德》开启现代小说，把讽刺写成了人道主义",
+    "bio": {
+      "raw": "1547年生于西班牙阿尔卡拉，早年从军，1571年参加勒班陀海战致左手伤残，归国途中被海盗掳至阿尔及尔为奴五年。获赎后回国，做过军需官与税吏，并多次入狱。五十余岁才写出《堂吉诃德》第一部，以戏仿骑士小说的方式写出理想主义者与现实世界的错位，被普遍视为现代小说的开端。第二部十年后出版，同样畅销。他晚年还完成《训诫小说集》，1616年在马德里去世。",
+      "timeline": [
+        {
+          "year": 1571,
+          "event": "参加勒班陀海战",
+          "impact": "左手伤残，被称为“勒班陀的独臂人”"
+        },
+        {
+          "year": 1605,
+          "event": "《堂吉诃德》第一部出版",
+          "impact": "迅速流传，被视为现代小说的起点"
+        },
+        {
+          "year": 1615,
+          "event": "《堂吉诃德》第二部出版",
+          "impact": "以自我指涉的叙事回应伪续书"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "cervantes-don-quijote-1605",
+        "title": {
+          "zh": "堂吉诃德",
+          "original": "Don Quijote de la Mancha"
+        },
+        "year": 1605,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "讽刺"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "拉曼却的穷绅士阿隆索·吉哈诺读骑士小说入迷，自封堂吉诃德骑士，披上旧甲、骑瘦马罗西南多，带着幻想中的情人杜尔西内娅出门行侠。他把风车当巨人、把客栈当城堡，闹出一连串笑话，由邻居桑丘·潘沙做侍从一路跟随。第二部中，主仆二人已被读者熟知，骑士精神与现实的距离被写得更苦涩。小说以戏仿骑士小说的方式，讨论了理想、疯狂与叙事的可信度。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十六世纪末至十七世纪初的西班牙乡村与道路",
+            "conflict": "堂吉诃德的骑士理想与平庸现实之间的错位，以及桑丘的实利与忠诚",
+            "significance": "被普遍视为现代小说的开端，确立了人物成长与自我反思的叙事传统"
+          }
+        },
+        "keywords": [
+          "骑士小说",
+          "理想主义",
+          "桑丘",
+          "风车",
+          "戏仿"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "cervantes-novelas-ejemplares-1613",
+        "title": {
+          "zh": "训诫小说集",
+          "original": "Novelas ejemplares"
+        },
+        "year": 1613,
+        "type": "短篇小说集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "短篇"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "william-shakespeare",
+    "name": {
+      "zh": "莎士比亚",
+      "original": "William Shakespeare",
+      "aliases": [
+        "莎翁",
+        "Shakespeare"
+      ]
+    },
+    "life": {
+      "birth": 1564,
+      "death": 1616
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "16-17世纪",
+      "active_years": [
+        1590,
+        1616
+      ],
+      "movement": [
+        "英国文艺复兴",
+        "伊丽莎白时代戏剧"
+      ]
+    },
+    "genres": [
+      "戏剧",
+      "诗歌"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "英语文学的中心人物，用戏剧写尽权力、爱欲与疯狂",
+    "bio": {
+      "raw": "1564年生于英格兰斯特拉特福，父亲是手套商。二十余岁赴伦敦进入剧团，先做演员后写剧本，成为宫内大臣剧团的核心编剧与股东。现存三十七部戏剧与一百五十四首十四行诗，涵盖历史剧、喜剧、悲剧与传奇剧，《哈姆雷特》《李尔王》《麦克白》把权力、欲望与疯狂写到极致。他的剧作在环球剧场反复上演，也为他带来可观收入。1616年在故乡去世，友人后来整理出版第一对开本。",
+      "timeline": [
+        {
+          "year": 1599,
+          "event": "环球剧场落成",
+          "impact": "剧团获得稳定的演出与分成场所"
+        },
+        {
+          "year": 1601,
+          "event": "《哈姆雷特》上演",
+          "impact": "成为西方戏剧最常被讨论的作品"
+        },
+        {
+          "year": 1623,
+          "event": "第一对开本出版",
+          "impact": "三十六部剧作得以完整流传"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "shakespeare-hamlet-1601",
+        "title": {
+          "zh": "哈姆雷特",
+          "original": "Hamlet"
+        },
+        "year": 1601,
+        "type": "戏剧",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "戏剧",
+          "悲剧"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "丹麦王子哈姆雷特从威登堡返国，父王新丧，母亲即嫁叔父克劳狄斯。父王鬼魂显现，告知自己是被弟弟毒死，命他复仇。哈姆雷特装疯试探，安排戏班演出《贡扎古之死》观察叔父反应，又在对方祈祷时放过动手的机会。误杀大臣波洛涅斯后，奥菲莉亚发疯溺亡，最终在比剑中中毒剑，临终嘱托霍拉旭讲述真相。全剧以独白推进内心，把犹豫、思辨与死亡写在舞台中央。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "中世纪丹麦的埃尔西诺城堡",
+            "conflict": "复仇的义务与哈姆雷特的思辨天性之间的撕扯",
+            "significance": "西方戏剧最常被讨论的作品，“生存还是毁灭”的独白成为现代主体的自我表达"
+          }
+        },
+        "keywords": [
+          "复仇",
+          "独白",
+          "装疯",
+          "埃尔西诺",
+          "延宕"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "shakespeare-sonnets-1609",
+        "title": {
+          "zh": "十四行诗",
+          "original": "Sonnets"
+        },
+        "year": 1609,
+        "type": "诗集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "诗歌"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "johann-wolfgang-goethe",
+    "name": {
+      "zh": "歌德",
+      "original": "Johann Wolfgang von Goethe",
+      "aliases": [
+        "约翰·沃尔夫冈·冯·歌德",
+        "Goethe"
+      ]
+    },
+    "life": {
+      "birth": 1749,
+      "death": 1832
+    },
+    "nationality": {
+      "country": "德国",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "18-19世纪",
+      "active_years": [
+        1774,
+        1832
+      ],
+      "movement": [
+        "狂飙突进",
+        "德国古典主义"
+      ]
+    },
+    "genres": [
+      "诗歌",
+      "小说",
+      "戏剧"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "德语文学的中心人物，以《浮士德》写尽求知与救赎",
+    "bio": {
+      "raw": "1749年生于法兰克福一个富裕市民家庭，学过法律，后来做过魏玛公国的枢密顾问。1774年以《少年维特之烦恼》掀起狂飙突进运动，随后转向古典主义，与席勒共同塑造了德国文学的黄金时代。他研究色彩学、植物形态与矿物，写下大量自然科学笔记。晚年完成历时近六十年的《浮士德》，以浮士德与魔鬼的赌约讨论求知、欲望与救赎。1832年在魏玛去世。",
+      "timeline": [
+        {
+          "year": 1774,
+          "event": "《少年维特之烦恼》出版",
+          "impact": "引发欧洲范围的“维特热”"
+        },
+        {
+          "year": 1794,
+          "event": "与席勒结交",
+          "impact": "共同推动德国古典主义文学"
+        },
+        {
+          "year": 1832,
+          "event": "《浮士德》第二部完成",
+          "impact": "德语文学集大成之作定稿"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "goethe-faust-1808",
+        "title": {
+          "zh": "浮士德",
+          "original": "Faust"
+        },
+        "year": 1808,
+        "type": "戏剧",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "戏剧",
+          "诗剧"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "年迈的学者浮士德厌倦书斋知识，与魔鬼梅菲斯特立约：若有一刻让他满足并想停留，灵魂便归魔鬼所有。梅菲斯特带他经历爱情、宫廷与古典美的幻境，浮士德在追求中不断犯错：与格蕾琴的爱情酿成悲剧，为皇帝发行纸币，借希腊美人海伦寄托古典理想。最终他在围海造陆、为众人开拓土地的事业中找到满足，倒地而死，灵魂因不断追求而被拯救。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "从书斋到宫廷、古典幻境与海边荒滩的广阔空间",
+            "conflict": "无限的求知欲与有限的人世经验之间无法调和的张力",
+            "significance": "德语文学的巅峰之作，“浮士德式追求”成为现代精神的代名词"
+          }
+        },
+        "keywords": [
+          "梅菲斯特",
+          "赌约",
+          "求知",
+          "救赎",
+          "格蕾琴"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "goethe-werther-1774",
+        "title": {
+          "zh": "少年维特之烦恼",
+          "original": "Die Leiden des jungen Werthers"
+        },
+        "year": 1774,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "书信体"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "anton-chekhov",
+    "name": {
+      "zh": "契诃夫",
+      "original": "Anton Chekhov",
+      "aliases": [
+        "安东·契诃夫",
+        "Chekhov"
+      ]
+    },
+    "life": {
+      "birth": 1860,
+      "death": 1904
+    },
+    "nationality": {
+      "country": "俄国",
+      "region": "欧洲",
+      "language": "俄语"
+    },
+    "era": {
+      "century": "19-20世纪",
+      "active_years": [
+        1880,
+        1904
+      ],
+      "movement": [
+        "现实主义",
+        "现代短篇小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "戏剧"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以克制的短篇与戏剧改写现代叙事的分寸感",
+    "bio": {
+      "raw": "1860年生于俄国塔甘罗格，莫斯科大学医学系毕业，行医一生，自称“医学是我的妻子，文学是我的情人”。他以短篇起家，用克制的笔调写小官吏、医生、农民与知识分子的日常，几乎不作评判就把处境呈现出来。《变色龙》《套中人》《带小狗的女人》等篇确立了现代短篇小说的写法。晚年转向戏剧，《海鸥》《三姐妹》《樱桃园》改变了现代舞台的节奏。1904年因肺结核在德国疗养地去世。",
+      "timeline": [
+        {
+          "year": 1884,
+          "event": "《变色龙》发表",
+          "impact": "以短篇确立讽刺与克制的笔法"
+        },
+        {
+          "year": 1898,
+          "event": "《套中人》发表",
+          "impact": "“套中人”成为固守成规者的代称"
+        },
+        {
+          "year": 1904,
+          "event": "《樱桃园》首演",
+          "impact": "现代戏剧的经典文本，同年病逝"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "chekhov-short-stories-1898",
+        "title": {
+          "zh": "短篇小说集",
+          "original": "Рассказы"
+        },
+        "year": 1898,
+        "type": "短篇小说集",
+        "item_type": "collection",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "短篇"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "这部短篇结集收录《变色龙》《套中人》《带小狗的女人》《苦恼》等代表作，题材覆盖俄国小城、乡村与官场。契诃夫不设道德判决，只用几个细节写出人的处境：《变色龙》里警官对狗的态度随主人身份翻转，《套中人》的别里科夫把一切装进套子，最终被自己的恐惧压死。叙述克制、结尾开放，把日常的荒诞留在读者手里。这些篇目共同确立了现代短篇小说以细节与留白代替情节高潮的写法。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十九世纪末的俄国小城、乡村与官场",
+            "conflict": "普通人对体制、习俗与自身恐惧的顺从与挣扎",
+            "significance": "现代短篇小说的典范，影响此后一个多世纪的短篇写作"
+          }
+        },
+        "keywords": [
+          "变色龙",
+          "套中人",
+          "小人物",
+          "讽刺",
+          "留白"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "chekhov-cherry-orchard-1904",
+        "title": {
+          "zh": "樱桃园",
+          "original": "Вишнёвый сад"
+        },
+        "year": 1904,
+        "type": "戏剧",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "戏剧"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "marcel-proust",
+    "name": {
+      "zh": "普鲁斯特",
+      "original": "Marcel Proust",
+      "aliases": [
+        "马塞尔·普鲁斯特",
+        "Proust"
+      ]
+    },
+    "life": {
+      "birth": 1871,
+      "death": 1922
+    },
+    "nationality": {
+      "country": "法国",
+      "region": "欧洲",
+      "language": "法语"
+    },
+    "era": {
+      "century": "19-20世纪",
+      "active_years": [
+        1896,
+        1922
+      ],
+      "movement": [
+        "现代主义",
+        "意识流"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "龚古尔文学奖",
+        "year": 1919
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以记忆与时间重塑小说，写下七卷《追忆似水年华》",
+    "bio": {
+      "raw": "1871年生于巴黎近郊一个医生家庭，母亲来自犹太富商家族。他自幼体弱，长期受哮喘困扰，混迹贵族沙龙，写评论与仿作。1900年前后开始构思一部关于时间与记忆的长篇，1909年后闭门写作，陆续出版《在斯万家那边》《在少女花影下》《盖尔芒特家那边》等卷，以非自主记忆与绵长句子重塑小说的叙述方式。其余各卷在他身后出版。1922年病逝于巴黎。",
+      "timeline": [
+        {
+          "year": 1913,
+          "event": "《在斯万家那边》出版",
+          "impact": "七卷长篇开始面世"
+        },
+        {
+          "year": 1919,
+          "event": "《在少女花影下》获龚古尔奖",
+          "impact": "作品获得广泛关注"
+        },
+        {
+          "year": 1922,
+          "event": "在巴黎去世",
+          "impact": "后三卷由家人整理出版"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "proust-recherche-1913",
+        "title": {
+          "zh": "追忆似水年华",
+          "original": "À la recherche du temps perdu"
+        },
+        "year": 1913,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "长篇"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "叙述者以第一人称追述自己从童年到中年的生活：贡布雷的姑妈、斯万家的爱情、巴尔贝克的海滨、盖尔芒特家的沙龙。一块浸在椴花茶里的玛德莱娜小蛋糕触发非自主记忆，让逝去的时光以完整形态重现。全书围绕记忆、时间、爱情与艺术展开，最后在盖尔芒特亲王的下午茶上，叙述者决定用写作把失去的时间找回。七卷本以绵长的句子与内省取代传统情节。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十九世纪末至一战前后的法国，从外省小镇到巴黎贵族沙龙",
+            "conflict": "记忆的偶然性与遗忘的必然性之间的对抗",
+            "significance": "意识流小说的开创性作品，重新定义了小说如何处理时间与内心"
+          }
+        },
+        "keywords": [
+          "玛德莱娜",
+          "非自主记忆",
+          "沙龙",
+          "时间",
+          "意识流"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "proust-plaisirs-1896",
+        "title": {
+          "zh": "欢乐与时日",
+          "original": "Les Plaisirs et les Jours"
+        },
+        "year": 1896,
+        "type": "随笔集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "随笔",
+          "短篇"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "james-joyce",
+    "name": {
+      "zh": "乔伊斯",
+      "original": "James Joyce",
+      "aliases": [
+        "詹姆斯·乔伊斯",
+        "Joyce"
+      ]
+    },
+    "life": {
+      "birth": 1882,
+      "death": 1941
+    },
+    "nationality": {
+      "country": "爱尔兰",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "19-20世纪",
+      "active_years": [
+        1904,
+        1939
+      ],
+      "movement": [
+        "现代主义",
+        "意识流"
+      ]
+    },
+    "genres": [
+      "小说",
+      "诗歌"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以《尤利西斯》把都柏林的一天写成现代主义史诗",
+    "bio": {
+      "raw": "1882年生于都柏林，耶稣会学校出身，后放弃信仰。1904年与诺拉离开爱尔兰，长期在的里雅斯特、苏黎世与巴黎以教书和写作维生。1914年出版《都柏林人》，以十五个短篇写城市的精神瘫痪。1922年《尤利西斯》在巴黎出版，把都柏林的一天写成神话与现实交织的意识流长篇，引发广泛争议。此后十七年写成《芬尼根的守灵夜》，以多语混成的语言实验推向极限。1941年在苏黎世去世。",
+      "timeline": [
+        {
+          "year": 1914,
+          "event": "《都柏林人》出版",
+          "impact": "确立短篇小说的“顿悟”写法"
+        },
+        {
+          "year": 1922,
+          "event": "《尤利西斯》在巴黎出版",
+          "impact": "现代主义小说的里程碑事件"
+        },
+        {
+          "year": 1939,
+          "event": "《芬尼根的守灵夜》出版",
+          "impact": "语言实验推向极端"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "joyce-ulysses-1922",
+        "title": {
+          "zh": "尤利西斯",
+          "original": "Ulysses"
+        },
+        "year": 1922,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "长篇"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说记录1904年6月16日都柏林的一天：广告推销员布卢姆在城里四处走动，青年诗人斯蒂芬·迪达勒斯游荡思索，布卢姆的妻子莫莉在卧室里回想往事。全书十八章各用不同的文体与叙述方式，从报馆、酒馆、图书馆到夜城，与《奥德赛》的章节形成对照。最后一章莫莉的独白不分段落、不加标点，把意识流动写到极致。小说以日常的琐碎对抗史诗，重新定义了长篇小说的可能。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "1904年6月16日的都柏林",
+            "conflict": "平凡都市生活与史诗结构之间的对照，以及父子、夫妻关系的疏离与和解",
+            "significance": "现代主义小说的里程碑，意识流与文体实验的集大成之作"
+          }
+        },
+        "keywords": [
+          "都柏林",
+          "意识流",
+          "布卢姆",
+          "奥德赛",
+          "独白"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "joyce-dubliners-1914",
+        "title": {
+          "zh": "都柏林人",
+          "original": "Dubliners"
+        },
+        "year": 1914,
+        "type": "短篇小说集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "短篇"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "ernest-hemingway",
+    "name": {
+      "zh": "海明威",
+      "original": "Ernest Hemingway",
+      "aliases": [
+        "欧内斯特·海明威",
+        "Hemingway"
+      ]
+    },
+    "life": {
+      "birth": 1899,
+      "death": 1961
+    },
+    "nationality": {
+      "country": "美国",
+      "region": "北美",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1925,
+        1961
+      ],
+      "movement": [
+        "迷惘的一代",
+        "现代主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1954
+      },
+      {
+        "name": "普利策小说奖",
+        "year": 1953
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以极简文体写勇气与失败，《老人与海》获诺贝尔奖",
+    "bio": {
+      "raw": "1899年生于美国伊利诺伊州奥克帕克，高中毕业后做记者，一战中在意大利救护队负伤。二十年代定居巴黎，与斯泰因、菲茨杰拉德往来，以《太阳照常升起》写出战后一代的迷失。他发展出极简的“冰山”文体，只写露出的八分之一。西班牙内战与古巴生活为《丧钟为谁而鸣》《老人与海》提供素材，后者获普利策奖，次年获诺贝尔文学奖。1961年在爱达荷州去世，遗稿陆续整理出版。",
+      "timeline": [
+        {
+          "year": 1926,
+          "event": "《太阳照常升起》出版",
+          "impact": "“迷惘的一代”由此得名"
+        },
+        {
+          "year": 1952,
+          "event": "《老人与海》出版",
+          "impact": "获普利策小说奖，文体典范之作"
+        },
+        {
+          "year": 1954,
+          "event": "获诺贝尔文学奖",
+          "impact": "表彰其叙事艺术的掌握力"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "hemingway-old-man-sea-1952",
+        "title": {
+          "zh": "老人与海",
+          "original": "The Old Man and the Sea"
+        },
+        "year": 1952,
+        "type": "中篇小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "中篇"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "古巴老渔夫圣地亚哥连续八十四天没有捕到鱼，第八十五天独自出海，钓上一条比船还长的大马林鱼。他与鱼周旋两天两夜，手被钓线割破，背脊被拖得生疼，最终把鱼叉进鱼身。返航途中鲨鱼循血腥而来，他用鱼叉、绑着刀子的桨和短棍一一搏斗，回到港口时大马林鱼只剩一副骨架。老人筋疲力尽地睡去，梦见狮子。小说以极简文体写出人的尊严与失败。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "二十世纪中叶古巴的墨西哥湾流",
+            "conflict": "老人与大鱼的角力，以及人面对必然失败的尊严",
+            "significance": "海明威文体的顶点，“人可以被毁灭，但不能被打败”成为现代文学的格言"
+          }
+        },
+        "keywords": [
+          "古巴",
+          "大马林鱼",
+          "鲨鱼",
+          "硬汉",
+          "尊严"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "hemingway-sun-also-rises-1926",
+        "title": {
+          "zh": "太阳照常升起",
+          "original": "The Sun Also Rises"
+        },
+        "year": 1926,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "长篇"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "george-orwell",
+    "name": {
+      "zh": "奥威尔",
+      "original": "George Orwell",
+      "aliases": [
+        "乔治·奥威尔",
+        "Orwell"
+      ]
+    },
+    "life": {
+      "birth": 1903,
+      "death": 1950
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1933,
+        1950
+      ],
+      "movement": [
+        "反乌托邦",
+        "政治写作"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以《1984》《动物农场》写极权逻辑，创造“老大哥”",
+    "bio": {
+      "raw": "1903年生于英属印度莫蒂哈里，原名埃里克·阿瑟·布莱尔，少年就读伊顿公学，后赴缅甸做帝国警察，因厌恶殖民统治辞职。他做过洗碗工、流浪汉，写下《巴黎伦敦落魄记》，并以西班牙内战中的经历写成《向加泰罗尼亚致敬》。他一生以政治写作自任，《动物农场》与《1984》以寓言与反乌托邦形式批判极权，创造了“老大哥”“双重思想”等词汇。1950年因肺结核在伦敦去世。",
+      "timeline": [
+        {
+          "year": 1945,
+          "event": "《动物农场》出版",
+          "impact": "以寓言形式获得世界性读者"
+        },
+        {
+          "year": 1949,
+          "event": "《1984》出版",
+          "impact": "确立反乌托邦文学的经典范式"
+        },
+        {
+          "year": 1950,
+          "event": "在伦敦去世",
+          "impact": "作品在冷战年代被广泛阅读"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "orwell-1984-1949",
+        "title": {
+          "zh": "1984",
+          "original": "Nineteen Eighty-Four"
+        },
+        "year": 1949,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "反乌托邦"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "在大洋国，党通过电幕、思想警察与新话控制一切，历史可以随时改写，老大哥的目光无处不在。外党党员温斯顿·史密斯在真理部篡改旧报纸，私下写下日记，又与茱莉亚秘密相恋，在戈德斯坦因的“兄弟会”传说中寻找反抗的可能。他们租下旧货铺楼上的房间，最终被思想警察逮捕。在友爱部，温斯顿经受审讯与101号房的恐惧，被彻底击垮，最后承认自己爱老大哥。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "虚构的大洋国伦敦，一个处于永久战争状态的极权社会",
+            "conflict": "个体记忆与真实感同党的全面控制之间的对抗",
+            "significance": "反乌托邦文学的代表作，“老大哥”“双重思想”“新话”已成为政治语汇"
+          }
+        },
+        "keywords": [
+          "极权",
+          "老大哥",
+          "双重思想",
+          "新话",
+          "反乌托邦"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "orwell-animal-farm-1945",
+        "title": {
+          "zh": "动物农场",
+          "original": "Animal Farm"
+        },
+        "year": 1945,
+        "type": "中篇小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "寓言"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
   }
 ]

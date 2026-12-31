@@ -383,7 +383,10 @@
   }
   /* ---------- 复盘卡片（问答版） ---------- */
   .rv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;}
-  .rv-stats{font-size:12.5px;color:var(--ink-3);}
+  .rv-statsbox{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+  .rv-roundbtns{display:flex;gap:6px;}
+  .rv-stats{font-size:12.5px;color:var(--ink-3);text-align:right;line-height:1.8;}
+  .rv-stats .rv-hist{display:block;}
   .rv-stats b{color:var(--ink-2);font-weight:600;}
   .rv-filterbar{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;}
   .rv-summary{font-size:12.5px;color:var(--ink-3);}
@@ -400,7 +403,7 @@
   .rv-ghost{position:absolute;inset:0;pointer-events:none;}
   .rv-ghost.g1{transform:scale(.94) rotate(4deg) translateY(12px);opacity:.5;z-index:1;}
   .rv-ghost.g2{transform:scale(.89) rotate(-4deg) translateY(22px);opacity:.28;z-index:0;}
-  .rv-current{position:relative;z-index:2;min-height:230px;touch-action:pan-y;user-select:none;}
+  .rv-current{position:relative;z-index:2;min-height:230px;touch-action:pan-y;user-select:none;perspective:1200px;}
   .rv-current.dragging{transition:none;cursor:grabbing;}
   .rv-current.enter-right{animation:rvInRight .26s ease;}
   .rv-current.enter-left{animation:rvInLeft .26s ease;}
@@ -408,6 +411,8 @@
   @keyframes rvInLeft{from{transform:translateX(-56px);opacity:0}to{transform:translateX(0);opacity:1}}
   .rv-tag{font-size:11.5px;letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);
     display:inline-block;padding:2px 10px;border-radius:999px;}
+  .rv-tagbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .rv-tag-note{font-size:11.5px;color:var(--ink-3);}
   .rv-book{font-size:20px;font-weight:600;margin:14px 0 0;}
   .rv-book small{font-size:12px;color:var(--ink-3);font-weight:400;margin-left:8px;}
   .rv-hint{font-size:14px;line-height:1.75;color:var(--ink-2);margin:12px 0 0;}
@@ -417,6 +422,22 @@
   .rv-input{width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid var(--line);
     border-radius:10px;font-size:15px;margin-top:16px;background:#fff;color:var(--ink);}
   .rv-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+  .rv-inputrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-top:16px;}
+  .rv-inputrow .rv-input{margin-top:0;min-width:0;}
+  .rv-inputrow .chip{padding:8px 11px;border-radius:9px;}
+  .rv-inputrow .chip:disabled{opacity:.55;cursor:default;}
+  .rv-hintbox{margin-top:10px;padding:9px 11px;border:1px solid #e5dfce;border-radius:9px;
+    background:#fbf8ef;color:var(--ink-2);font-size:12.5px;line-height:1.7;}
+  .rv-hintbox:empty{display:none;}
+  .rv-hint-step b{color:var(--gold);font-weight:600;}
+  .rv-hint-step+.rv-hint-step{margin-top:5px;}
+  .rv-hint-note{margin-top:6px;padding-top:6px;border-top:1px dashed #e5dfce;color:var(--warm);font-size:12px;}
+  .rv-peek-flip{position:relative;transform-style:preserve-3d;transition:transform .36s ease;}
+  .rv-current.peeking .rv-peek-flip{transform:rotateY(180deg);}
+  .rv-peek-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+  .rv-peek-back{position:absolute;inset:0;transform:rotateY(180deg);overflow:auto;}
+  .rv-peek-name{font-size:26px;font-weight:600;margin:18px 0 0;}
+  .rv-peek-orig{font-size:14px;color:var(--ink-3);font-style:italic;margin:2px 0 0;}
   .rv-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;}
   .rv-opts2{grid-template-columns:1fr 1fr;}
   .rv-opt{display:flex;align-items:center;gap:9px;text-align:left;padding:10px 12px;
@@ -433,6 +454,17 @@
   .rv-fb.ok{color:#2e7d32;}
   .rv-fb.no{color:#c62828;}
   .rv-correct{font-size:14px;margin:8px 0 0;color:var(--ink);}
+  .rv-cmp{font-size:13.5px;line-height:1.7;margin:10px 0 0;padding:9px 11px;
+    border:1px solid #f0dcd4;background:#fdf6f3;border-radius:9px;color:var(--ink);}
+  .rv-cmp b{color:var(--warm);font-weight:600;}
+  .rv-retry{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px;}
+  .rv-retry .chip{border-color:var(--accent);color:var(--accent);}
+  .rv-retry .hint{font-size:12px;color:var(--ink-3);}
+  .rv-mode{display:block;font-size:12.5px;color:var(--warm);}
+  .rv-mode b{color:var(--warm);font-weight:600;}
+  .rv-due{display:block;font-size:12.5px;color:var(--ink-3);}
+  .rv-due b{color:var(--ink-2);font-weight:600;}
+  .rv-moved{font-size:12.5px;color:var(--accent);margin:8px 0 0;}
   .rv-expl{font-size:13px;line-height:1.7;color:var(--ink-2);margin:8px 0 0;}
   .rv-meta{font-size:12.5px;color:var(--ink-3);margin:10px 0 0;}
   .rv-conf{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px;
@@ -440,6 +472,22 @@
   .rv-conf>span{font-size:12px;color:var(--ink-3);}
   .rv-conf .chip{font-size:12px;padding:2px 10px;}
   .rv-conf-note{color:var(--accent);font-size:12px;}
+  @keyframes rvShake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-6px)}
+    40%{transform:translateX(6px)}
+    60%{transform:translateX(-5px)}
+    80%{transform:translateX(5px)}
+  }
+  .rv-current.shake{animation:rvShake .32s ease;}
+  .rv-nudge{font-size:12.5px;color:var(--warm);margin:12px 0 0;transition:opacity .4s;}
+  .rv-nudge.fade{opacity:0;}
+  @media (prefers-reduced-motion: reduce){
+    .rv-current.shake,
+    .rv-current.enter-right,
+    .rv-current.enter-left{animation:none;}
+    .rv-peek-flip{transition:none;}
+  }
 
   .rv-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:620px;margin:20px auto 0;}
   .rv-empty{font-size:14px;color:var(--ink-3);padding:30px 0;text-align:center;}
@@ -448,6 +496,8 @@
     .rv-book{font-size:18px;}
     .rv-opts{grid-template-columns:1fr;}
     .rv-opts2{grid-template-columns:1fr 1fr;}
+    .rv-inputrow{grid-template-columns:1fr 1fr;}
+    .rv-inputrow .rv-input{grid-column:1/-1;}
     .rv-drawer{width:94vw;}
   }
 </style>
@@ -10891,6 +10941,1673 @@
     ],
     "sources": [],
     "updated_at": "2026-12-25"
+  },
+  {
+    "id": "dante-alighieri",
+    "name": {
+      "zh": "但丁",
+      "original": "Dante Alighieri",
+      "aliases": [
+        "但丁·阿利吉耶里",
+        "Dante"
+      ]
+    },
+    "life": {
+      "birth": 1265,
+      "death": 1321
+    },
+    "nationality": {
+      "country": "意大利",
+      "region": "欧洲",
+      "language": "意大利语"
+    },
+    "era": {
+      "century": "13-14世纪",
+      "active_years": [
+        1292,
+        1321
+      ],
+      "movement": [
+        "中世纪文学",
+        "意大利俗语文学"
+      ]
+    },
+    "genres": [
+      "诗歌",
+      "史诗"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "意大利语文学的奠基者，《神曲》贯通地狱、炼狱与天堂",
+    "bio": {
+      "raw": "1265年生于佛罗伦萨一个没落贵族家庭，少年时倾心于贝雅特丽齐，这段情感后来成为《新生》与《神曲》的核心。他参与佛罗伦萨的政治斗争，1302年被判流放，此后终身未归。流亡期间写成《神曲》，以自创的意大利语三行诗体描写诗人穿越地狱、炼狱升至天堂的幻游，将中世纪神学、政治批判与个人经验熔为一体。他还以《论俗语》为意大利语的文学地位辩护。",
+      "timeline": [
+        {
+          "year": 1295,
+          "event": "完成《新生》",
+          "impact": "以俗语诗歌确立个人抒情传统"
+        },
+        {
+          "year": 1302,
+          "event": "被佛罗伦萨放逐",
+          "impact": "流亡经验成为《神曲》的政治底色"
+        },
+        {
+          "year": 1321,
+          "event": "在拉文纳去世",
+          "impact": "《神曲》抄本流传，奠定意大利语文学"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "dante-divina-commedia-1321",
+        "title": {
+          "zh": "神曲",
+          "original": "La Divina Commedia"
+        },
+        "year": 1321,
+        "type": "长诗",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "诗歌",
+          "史诗"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "但丁以第一人称叙述自己在人生中途迷失于幽暗森林，被三头猛兽阻挡，古罗马诗人维吉尔受贝雅特丽齐之托前来引路。他随维吉尔游历地狱九层与炼狱七级，目睹罪与罚的秩序，随后由贝雅特丽齐接引升入天堂九重天，最终一窥神的荣光。全诗一万四千余行，用三行连锁韵写成，把中世纪的神学、伦理、政治与个人恩怨编织成严密的三界体系。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "地狱、炼狱、天堂构成的三界，时间设定在1300年复活节前后",
+            "conflict": "罪人受罚的秩序与诗人对正义、信仰的追问，以及流放者对佛罗伦萨的控诉",
+            "significance": "意大利语文学的奠基之作，也是中世纪欧洲世界观最完整的文学呈现"
+          }
+        },
+        "keywords": [
+          "地狱",
+          "炼狱",
+          "天堂",
+          "三行诗",
+          "维吉尔",
+          "贝雅特丽齐"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "dante-vita-nuova-1295",
+        "title": {
+          "zh": "新生",
+          "original": "La Vita Nuova"
+        },
+        "year": 1295,
+        "type": "诗集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "诗歌"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "miguel-de-cervantes",
+    "name": {
+      "zh": "塞万提斯",
+      "original": "Miguel de Cervantes",
+      "aliases": [
+        "米格尔·德·塞万提斯",
+        "Cervantes"
+      ]
+    },
+    "life": {
+      "birth": 1547,
+      "death": 1616
+    },
+    "nationality": {
+      "country": "西班牙",
+      "region": "欧洲",
+      "language": "西班牙语"
+    },
+    "era": {
+      "century": "16-17世纪",
+      "active_years": [
+        1585,
+        1616
+      ],
+      "movement": [
+        "西班牙黄金时代",
+        "现代小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "戏剧"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以《堂吉诃德》开启现代小说，把讽刺写成了人道主义",
+    "bio": {
+      "raw": "1547年生于西班牙阿尔卡拉，早年从军，1571年参加勒班陀海战致左手伤残，归国途中被海盗掳至阿尔及尔为奴五年。获赎后回国，做过军需官与税吏，并多次入狱。五十余岁才写出《堂吉诃德》第一部，以戏仿骑士小说的方式写出理想主义者与现实世界的错位，被普遍视为现代小说的开端。第二部十年后出版，同样畅销。他晚年还完成《训诫小说集》，1616年在马德里去世。",
+      "timeline": [
+        {
+          "year": 1571,
+          "event": "参加勒班陀海战",
+          "impact": "左手伤残，被称为“勒班陀的独臂人”"
+        },
+        {
+          "year": 1605,
+          "event": "《堂吉诃德》第一部出版",
+          "impact": "迅速流传，被视为现代小说的起点"
+        },
+        {
+          "year": 1615,
+          "event": "《堂吉诃德》第二部出版",
+          "impact": "以自我指涉的叙事回应伪续书"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "cervantes-don-quijote-1605",
+        "title": {
+          "zh": "堂吉诃德",
+          "original": "Don Quijote de la Mancha"
+        },
+        "year": 1605,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "讽刺"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "拉曼却的穷绅士阿隆索·吉哈诺读骑士小说入迷，自封堂吉诃德骑士，披上旧甲、骑瘦马罗西南多，带着幻想中的情人杜尔西内娅出门行侠。他把风车当巨人、把客栈当城堡，闹出一连串笑话，由邻居桑丘·潘沙做侍从一路跟随。第二部中，主仆二人已被读者熟知，骑士精神与现实的距离被写得更苦涩。小说以戏仿骑士小说的方式，讨论了理想、疯狂与叙事的可信度。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十六世纪末至十七世纪初的西班牙乡村与道路",
+            "conflict": "堂吉诃德的骑士理想与平庸现实之间的错位，以及桑丘的实利与忠诚",
+            "significance": "被普遍视为现代小说的开端，确立了人物成长与自我反思的叙事传统"
+          }
+        },
+        "keywords": [
+          "骑士小说",
+          "理想主义",
+          "桑丘",
+          "风车",
+          "戏仿"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "cervantes-novelas-ejemplares-1613",
+        "title": {
+          "zh": "训诫小说集",
+          "original": "Novelas ejemplares"
+        },
+        "year": 1613,
+        "type": "短篇小说集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "短篇"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "william-shakespeare",
+    "name": {
+      "zh": "莎士比亚",
+      "original": "William Shakespeare",
+      "aliases": [
+        "莎翁",
+        "Shakespeare"
+      ]
+    },
+    "life": {
+      "birth": 1564,
+      "death": 1616
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "16-17世纪",
+      "active_years": [
+        1590,
+        1616
+      ],
+      "movement": [
+        "英国文艺复兴",
+        "伊丽莎白时代戏剧"
+      ]
+    },
+    "genres": [
+      "戏剧",
+      "诗歌"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "英语文学的中心人物，用戏剧写尽权力、爱欲与疯狂",
+    "bio": {
+      "raw": "1564年生于英格兰斯特拉特福，父亲是手套商。二十余岁赴伦敦进入剧团，先做演员后写剧本，成为宫内大臣剧团的核心编剧与股东。现存三十七部戏剧与一百五十四首十四行诗，涵盖历史剧、喜剧、悲剧与传奇剧，《哈姆雷特》《李尔王》《麦克白》把权力、欲望与疯狂写到极致。他的剧作在环球剧场反复上演，也为他带来可观收入。1616年在故乡去世，友人后来整理出版第一对开本。",
+      "timeline": [
+        {
+          "year": 1599,
+          "event": "环球剧场落成",
+          "impact": "剧团获得稳定的演出与分成场所"
+        },
+        {
+          "year": 1601,
+          "event": "《哈姆雷特》上演",
+          "impact": "成为西方戏剧最常被讨论的作品"
+        },
+        {
+          "year": 1623,
+          "event": "第一对开本出版",
+          "impact": "三十六部剧作得以完整流传"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "shakespeare-hamlet-1601",
+        "title": {
+          "zh": "哈姆雷特",
+          "original": "Hamlet"
+        },
+        "year": 1601,
+        "type": "戏剧",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "戏剧",
+          "悲剧"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "丹麦王子哈姆雷特从威登堡返国，父王新丧，母亲即嫁叔父克劳狄斯。父王鬼魂显现，告知自己是被弟弟毒死，命他复仇。哈姆雷特装疯试探，安排戏班演出《贡扎古之死》观察叔父反应，又在对方祈祷时放过动手的机会。误杀大臣波洛涅斯后，奥菲莉亚发疯溺亡，最终在比剑中中毒剑，临终嘱托霍拉旭讲述真相。全剧以独白推进内心，把犹豫、思辨与死亡写在舞台中央。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "中世纪丹麦的埃尔西诺城堡",
+            "conflict": "复仇的义务与哈姆雷特的思辨天性之间的撕扯",
+            "significance": "西方戏剧最常被讨论的作品，“生存还是毁灭”的独白成为现代主体的自我表达"
+          }
+        },
+        "keywords": [
+          "复仇",
+          "独白",
+          "装疯",
+          "埃尔西诺",
+          "延宕"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "shakespeare-sonnets-1609",
+        "title": {
+          "zh": "十四行诗",
+          "original": "Sonnets"
+        },
+        "year": 1609,
+        "type": "诗集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "诗歌"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "johann-wolfgang-goethe",
+    "name": {
+      "zh": "歌德",
+      "original": "Johann Wolfgang von Goethe",
+      "aliases": [
+        "约翰·沃尔夫冈·冯·歌德",
+        "Goethe"
+      ]
+    },
+    "life": {
+      "birth": 1749,
+      "death": 1832
+    },
+    "nationality": {
+      "country": "德国",
+      "region": "欧洲",
+      "language": "德语"
+    },
+    "era": {
+      "century": "18-19世纪",
+      "active_years": [
+        1774,
+        1832
+      ],
+      "movement": [
+        "狂飙突进",
+        "德国古典主义"
+      ]
+    },
+    "genres": [
+      "诗歌",
+      "小说",
+      "戏剧"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "德语文学的中心人物，以《浮士德》写尽求知与救赎",
+    "bio": {
+      "raw": "1749年生于法兰克福一个富裕市民家庭，学过法律，后来做过魏玛公国的枢密顾问。1774年以《少年维特之烦恼》掀起狂飙突进运动，随后转向古典主义，与席勒共同塑造了德国文学的黄金时代。他研究色彩学、植物形态与矿物，写下大量自然科学笔记。晚年完成历时近六十年的《浮士德》，以浮士德与魔鬼的赌约讨论求知、欲望与救赎。1832年在魏玛去世。",
+      "timeline": [
+        {
+          "year": 1774,
+          "event": "《少年维特之烦恼》出版",
+          "impact": "引发欧洲范围的“维特热”"
+        },
+        {
+          "year": 1794,
+          "event": "与席勒结交",
+          "impact": "共同推动德国古典主义文学"
+        },
+        {
+          "year": 1832,
+          "event": "《浮士德》第二部完成",
+          "impact": "德语文学集大成之作定稿"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "goethe-faust-1808",
+        "title": {
+          "zh": "浮士德",
+          "original": "Faust"
+        },
+        "year": 1808,
+        "type": "戏剧",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "戏剧",
+          "诗剧"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "年迈的学者浮士德厌倦书斋知识，与魔鬼梅菲斯特立约：若有一刻让他满足并想停留，灵魂便归魔鬼所有。梅菲斯特带他经历爱情、宫廷与古典美的幻境，浮士德在追求中不断犯错：与格蕾琴的爱情酿成悲剧，为皇帝发行纸币，借希腊美人海伦寄托古典理想。最终他在围海造陆、为众人开拓土地的事业中找到满足，倒地而死，灵魂因不断追求而被拯救。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "从书斋到宫廷、古典幻境与海边荒滩的广阔空间",
+            "conflict": "无限的求知欲与有限的人世经验之间无法调和的张力",
+            "significance": "德语文学的巅峰之作，“浮士德式追求”成为现代精神的代名词"
+          }
+        },
+        "keywords": [
+          "梅菲斯特",
+          "赌约",
+          "求知",
+          "救赎",
+          "格蕾琴"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "goethe-werther-1774",
+        "title": {
+          "zh": "少年维特之烦恼",
+          "original": "Die Leiden des jungen Werthers"
+        },
+        "year": 1774,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "书信体"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "anton-chekhov",
+    "name": {
+      "zh": "契诃夫",
+      "original": "Anton Chekhov",
+      "aliases": [
+        "安东·契诃夫",
+        "Chekhov"
+      ]
+    },
+    "life": {
+      "birth": 1860,
+      "death": 1904
+    },
+    "nationality": {
+      "country": "俄国",
+      "region": "欧洲",
+      "language": "俄语"
+    },
+    "era": {
+      "century": "19-20世纪",
+      "active_years": [
+        1880,
+        1904
+      ],
+      "movement": [
+        "现实主义",
+        "现代短篇小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "戏剧"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以克制的短篇与戏剧改写现代叙事的分寸感",
+    "bio": {
+      "raw": "1860年生于俄国塔甘罗格，莫斯科大学医学系毕业，行医一生，自称“医学是我的妻子，文学是我的情人”。他以短篇起家，用克制的笔调写小官吏、医生、农民与知识分子的日常，几乎不作评判就把处境呈现出来。《变色龙》《套中人》《带小狗的女人》等篇确立了现代短篇小说的写法。晚年转向戏剧，《海鸥》《三姐妹》《樱桃园》改变了现代舞台的节奏。1904年因肺结核在德国疗养地去世。",
+      "timeline": [
+        {
+          "year": 1884,
+          "event": "《变色龙》发表",
+          "impact": "以短篇确立讽刺与克制的笔法"
+        },
+        {
+          "year": 1898,
+          "event": "《套中人》发表",
+          "impact": "“套中人”成为固守成规者的代称"
+        },
+        {
+          "year": 1904,
+          "event": "《樱桃园》首演",
+          "impact": "现代戏剧的经典文本，同年病逝"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "chekhov-short-stories-1898",
+        "title": {
+          "zh": "短篇小说集",
+          "original": "Рассказы"
+        },
+        "year": 1898,
+        "type": "短篇小说集",
+        "item_type": "collection",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "短篇"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "这部短篇结集收录《变色龙》《套中人》《带小狗的女人》《苦恼》等代表作，题材覆盖俄国小城、乡村与官场。契诃夫不设道德判决，只用几个细节写出人的处境：《变色龙》里警官对狗的态度随主人身份翻转，《套中人》的别里科夫把一切装进套子，最终被自己的恐惧压死。叙述克制、结尾开放，把日常的荒诞留在读者手里。这些篇目共同确立了现代短篇小说以细节与留白代替情节高潮的写法。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十九世纪末的俄国小城、乡村与官场",
+            "conflict": "普通人对体制、习俗与自身恐惧的顺从与挣扎",
+            "significance": "现代短篇小说的典范，影响此后一个多世纪的短篇写作"
+          }
+        },
+        "keywords": [
+          "变色龙",
+          "套中人",
+          "小人物",
+          "讽刺",
+          "留白"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "chekhov-cherry-orchard-1904",
+        "title": {
+          "zh": "樱桃园",
+          "original": "Вишнёвый сад"
+        },
+        "year": 1904,
+        "type": "戏剧",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "戏剧"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "marcel-proust",
+    "name": {
+      "zh": "普鲁斯特",
+      "original": "Marcel Proust",
+      "aliases": [
+        "马塞尔·普鲁斯特",
+        "Proust"
+      ]
+    },
+    "life": {
+      "birth": 1871,
+      "death": 1922
+    },
+    "nationality": {
+      "country": "法国",
+      "region": "欧洲",
+      "language": "法语"
+    },
+    "era": {
+      "century": "19-20世纪",
+      "active_years": [
+        1896,
+        1922
+      ],
+      "movement": [
+        "现代主义",
+        "意识流"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "龚古尔文学奖",
+        "year": 1919
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以记忆与时间重塑小说，写下七卷《追忆似水年华》",
+    "bio": {
+      "raw": "1871年生于巴黎近郊一个医生家庭，母亲来自犹太富商家族。他自幼体弱，长期受哮喘困扰，混迹贵族沙龙，写评论与仿作。1900年前后开始构思一部关于时间与记忆的长篇，1909年后闭门写作，陆续出版《在斯万家那边》《在少女花影下》《盖尔芒特家那边》等卷，以非自主记忆与绵长句子重塑小说的叙述方式。其余各卷在他身后出版。1922年病逝于巴黎。",
+      "timeline": [
+        {
+          "year": 1913,
+          "event": "《在斯万家那边》出版",
+          "impact": "七卷长篇开始面世"
+        },
+        {
+          "year": 1919,
+          "event": "《在少女花影下》获龚古尔奖",
+          "impact": "作品获得广泛关注"
+        },
+        {
+          "year": 1922,
+          "event": "在巴黎去世",
+          "impact": "后三卷由家人整理出版"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "proust-recherche-1913",
+        "title": {
+          "zh": "追忆似水年华",
+          "original": "À la recherche du temps perdu"
+        },
+        "year": 1913,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "长篇"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "叙述者以第一人称追述自己从童年到中年的生活：贡布雷的姑妈、斯万家的爱情、巴尔贝克的海滨、盖尔芒特家的沙龙。一块浸在椴花茶里的玛德莱娜小蛋糕触发非自主记忆，让逝去的时光以完整形态重现。全书围绕记忆、时间、爱情与艺术展开，最后在盖尔芒特亲王的下午茶上，叙述者决定用写作把失去的时间找回。七卷本以绵长的句子与内省取代传统情节。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十九世纪末至一战前后的法国，从外省小镇到巴黎贵族沙龙",
+            "conflict": "记忆的偶然性与遗忘的必然性之间的对抗",
+            "significance": "意识流小说的开创性作品，重新定义了小说如何处理时间与内心"
+          }
+        },
+        "keywords": [
+          "玛德莱娜",
+          "非自主记忆",
+          "沙龙",
+          "时间",
+          "意识流"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "proust-plaisirs-1896",
+        "title": {
+          "zh": "欢乐与时日",
+          "original": "Les Plaisirs et les Jours"
+        },
+        "year": 1896,
+        "type": "随笔集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "随笔",
+          "短篇"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "james-joyce",
+    "name": {
+      "zh": "乔伊斯",
+      "original": "James Joyce",
+      "aliases": [
+        "詹姆斯·乔伊斯",
+        "Joyce"
+      ]
+    },
+    "life": {
+      "birth": 1882,
+      "death": 1941
+    },
+    "nationality": {
+      "country": "爱尔兰",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "19-20世纪",
+      "active_years": [
+        1904,
+        1939
+      ],
+      "movement": [
+        "现代主义",
+        "意识流"
+      ]
+    },
+    "genres": [
+      "小说",
+      "诗歌"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以《尤利西斯》把都柏林的一天写成现代主义史诗",
+    "bio": {
+      "raw": "1882年生于都柏林，耶稣会学校出身，后放弃信仰。1904年与诺拉离开爱尔兰，长期在的里雅斯特、苏黎世与巴黎以教书和写作维生。1914年出版《都柏林人》，以十五个短篇写城市的精神瘫痪。1922年《尤利西斯》在巴黎出版，把都柏林的一天写成神话与现实交织的意识流长篇，引发广泛争议。此后十七年写成《芬尼根的守灵夜》，以多语混成的语言实验推向极限。1941年在苏黎世去世。",
+      "timeline": [
+        {
+          "year": 1914,
+          "event": "《都柏林人》出版",
+          "impact": "确立短篇小说的“顿悟”写法"
+        },
+        {
+          "year": 1922,
+          "event": "《尤利西斯》在巴黎出版",
+          "impact": "现代主义小说的里程碑事件"
+        },
+        {
+          "year": 1939,
+          "event": "《芬尼根的守灵夜》出版",
+          "impact": "语言实验推向极端"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "joyce-ulysses-1922",
+        "title": {
+          "zh": "尤利西斯",
+          "original": "Ulysses"
+        },
+        "year": 1922,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "长篇"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说记录1904年6月16日都柏林的一天：广告推销员布卢姆在城里四处走动，青年诗人斯蒂芬·迪达勒斯游荡思索，布卢姆的妻子莫莉在卧室里回想往事。全书十八章各用不同的文体与叙述方式，从报馆、酒馆、图书馆到夜城，与《奥德赛》的章节形成对照。最后一章莫莉的独白不分段落、不加标点，把意识流动写到极致。小说以日常的琐碎对抗史诗，重新定义了长篇小说的可能。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "1904年6月16日的都柏林",
+            "conflict": "平凡都市生活与史诗结构之间的对照，以及父子、夫妻关系的疏离与和解",
+            "significance": "现代主义小说的里程碑，意识流与文体实验的集大成之作"
+          }
+        },
+        "keywords": [
+          "都柏林",
+          "意识流",
+          "布卢姆",
+          "奥德赛",
+          "独白"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "joyce-dubliners-1914",
+        "title": {
+          "zh": "都柏林人",
+          "original": "Dubliners"
+        },
+        "year": 1914,
+        "type": "短篇小说集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "短篇"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "ernest-hemingway",
+    "name": {
+      "zh": "海明威",
+      "original": "Ernest Hemingway",
+      "aliases": [
+        "欧内斯特·海明威",
+        "Hemingway"
+      ]
+    },
+    "life": {
+      "birth": 1899,
+      "death": 1961
+    },
+    "nationality": {
+      "country": "美国",
+      "region": "北美",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1925,
+        1961
+      ],
+      "movement": [
+        "迷惘的一代",
+        "现代主义"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔"
+    ],
+    "awards": [
+      {
+        "name": "诺贝尔文学奖",
+        "year": 1954
+      },
+      {
+        "name": "普利策小说奖",
+        "year": 1953
+      }
+    ],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以极简文体写勇气与失败，《老人与海》获诺贝尔奖",
+    "bio": {
+      "raw": "1899年生于美国伊利诺伊州奥克帕克，高中毕业后做记者，一战中在意大利救护队负伤。二十年代定居巴黎，与斯泰因、菲茨杰拉德往来，以《太阳照常升起》写出战后一代的迷失。他发展出极简的“冰山”文体，只写露出的八分之一。西班牙内战与古巴生活为《丧钟为谁而鸣》《老人与海》提供素材，后者获普利策奖，次年获诺贝尔文学奖。1961年在爱达荷州去世，遗稿陆续整理出版。",
+      "timeline": [
+        {
+          "year": 1926,
+          "event": "《太阳照常升起》出版",
+          "impact": "“迷惘的一代”由此得名"
+        },
+        {
+          "year": 1952,
+          "event": "《老人与海》出版",
+          "impact": "获普利策小说奖，文体典范之作"
+        },
+        {
+          "year": 1954,
+          "event": "获诺贝尔文学奖",
+          "impact": "表彰其叙事艺术的掌握力"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "hemingway-old-man-sea-1952",
+        "title": {
+          "zh": "老人与海",
+          "original": "The Old Man and the Sea"
+        },
+        "year": 1952,
+        "type": "中篇小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "中篇"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "古巴老渔夫圣地亚哥连续八十四天没有捕到鱼，第八十五天独自出海，钓上一条比船还长的大马林鱼。他与鱼周旋两天两夜，手被钓线割破，背脊被拖得生疼，最终把鱼叉进鱼身。返航途中鲨鱼循血腥而来，他用鱼叉、绑着刀子的桨和短棍一一搏斗，回到港口时大马林鱼只剩一副骨架。老人筋疲力尽地睡去，梦见狮子。小说以极简文体写出人的尊严与失败。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "二十世纪中叶古巴的墨西哥湾流",
+            "conflict": "老人与大鱼的角力，以及人面对必然失败的尊严",
+            "significance": "海明威文体的顶点，“人可以被毁灭，但不能被打败”成为现代文学的格言"
+          }
+        },
+        "keywords": [
+          "古巴",
+          "大马林鱼",
+          "鲨鱼",
+          "硬汉",
+          "尊严"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "hemingway-sun-also-rises-1926",
+        "title": {
+          "zh": "太阳照常升起",
+          "original": "The Sun Also Rises"
+        },
+        "year": 1926,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "长篇"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
+  },
+  {
+    "id": "george-orwell",
+    "name": {
+      "zh": "奥威尔",
+      "original": "George Orwell",
+      "aliases": [
+        "乔治·奥威尔",
+        "Orwell"
+      ]
+    },
+    "life": {
+      "birth": 1903,
+      "death": 1950
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "20世纪",
+      "active_years": [
+        1933,
+        1950
+      ],
+      "movement": [
+        "反乌托邦",
+        "政治写作"
+      ]
+    },
+    "genres": [
+      "小说",
+      "随笔"
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": "跨语言链接数与综合评分待核验"
+    },
+    "one_liner": "以《1984》《动物农场》写极权逻辑，创造“老大哥”",
+    "bio": {
+      "raw": "1903年生于英属印度莫蒂哈里，原名埃里克·阿瑟·布莱尔，少年就读伊顿公学，后赴缅甸做帝国警察，因厌恶殖民统治辞职。他做过洗碗工、流浪汉，写下《巴黎伦敦落魄记》，并以西班牙内战中的经历写成《向加泰罗尼亚致敬》。他一生以政治写作自任，《动物农场》与《1984》以寓言与反乌托邦形式批判极权，创造了“老大哥”“双重思想”等词汇。1950年因肺结核在伦敦去世。",
+      "timeline": [
+        {
+          "year": 1945,
+          "event": "《动物农场》出版",
+          "impact": "以寓言形式获得世界性读者"
+        },
+        {
+          "year": 1949,
+          "event": "《1984》出版",
+          "impact": "确立反乌托邦文学的经典范式"
+        },
+        {
+          "year": 1950,
+          "event": "在伦敦去世",
+          "impact": "作品在冷战年代被广泛阅读"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "orwell-1984-1949",
+        "title": {
+          "zh": "1984",
+          "original": "Nineteen Eighty-Four"
+        },
+        "year": 1949,
+        "type": "小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "反乌托邦"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "在大洋国，党通过电幕、思想警察与新话控制一切，历史可以随时改写，老大哥的目光无处不在。外党党员温斯顿·史密斯在真理部篡改旧报纸，私下写下日记，又与茱莉亚秘密相恋，在戈德斯坦因的“兄弟会”传说中寻找反抗的可能。他们租下旧货铺楼上的房间，最终被思想警察逮捕。在友爱部，温斯顿经受审讯与101号房的恐惧，被彻底击垮，最后承认自己爱老大哥。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "虚构的大洋国伦敦，一个处于永久战争状态的极权社会",
+            "conflict": "个体记忆与真实感同党的全面控制之间的对抗",
+            "significance": "反乌托邦文学的代表作，“老大哥”“双重思想”“新话”已成为政治语汇"
+          }
+        },
+        "keywords": [
+          "极权",
+          "老大哥",
+          "双重思想",
+          "新话",
+          "反乌托邦"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单",
+          "体裁里程碑"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          },
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "orwell-animal-farm-1945",
+        "title": {
+          "zh": "动物农场",
+          "original": "Animal Farm"
+        },
+        "year": 1945,
+        "type": "中篇小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "寓言"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": null,
+          "source": null,
+          "source_url": null,
+          "structured": {
+            "setting": null,
+            "conflict": null,
+            "significance": null
+          }
+        },
+        "keywords": [],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      }
+    ],
+    "sources": [],
+    "updated_at": "2026-12-31"
   }
 ]
 </script>
@@ -11099,6 +12816,70 @@
         "reason": "把宇宙尺度与本土经验结合，让中文科幻进入世界性讨论。",
         "difficulty": "入门",
         "search_url": "https://search.douban.com/book/subject_search?search_text=%E4%B8%89%E4%BD%93%20%E5%88%98%E6%85%88%E6%AC%A3"
+      },
+      {
+        "title": "神曲",
+        "author_name": "但丁",
+        "author_id": "dante-alighieri",
+        "reason": "中世纪欧洲世界观最完整的文学呈现，也是意大利语文学的奠基之作。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%A5%9E%E6%9B%B2%20%E4%BD%86%E4%B8%81"
+      },
+      {
+        "title": "堂吉诃德",
+        "author_name": "塞万提斯",
+        "author_id": "miguel-de-cervantes",
+        "reason": "被普遍视为现代小说的开端，理想主义与现实的错位至今仍是小说母题。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%A0%82%E5%90%89%E8%AF%83%E5%BE%B7%20%E5%A1%9E%E4%B8%87%E6%8F%90%E6%96%AF"
+      },
+      {
+        "title": "哈姆雷特",
+        "author_name": "莎士比亚",
+        "author_id": "william-shakespeare",
+        "reason": "西方戏剧的核心文本，把复仇、思辨与死亡写成舞台上的自我追问。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%93%88%E5%A7%86%E9%9B%B7%E7%89%B9%20%E8%8E%8E%E5%A3%AB%E6%AF%94%E4%BA%9A"
+      },
+      {
+        "title": "傲慢与偏见",
+        "author_name": "简·奥斯汀",
+        "author_id": "jane-austen",
+        "reason": "以婚恋写阶层与财产关系，开英国风俗小说的先河，也是英语小说最常被重读的作品之一。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E5%82%B2%E6%85%A2%E4%B8%8E%E5%81%8F%E8%A7%81%20%E7%AE%80%C2%B7%E5%A5%A5%E6%96%AF%E6%B1%80"
+      },
+      {
+        "title": "战争与和平",
+        "author_name": "列夫·托尔斯泰",
+        "author_id": "leo-tolstoy",
+        "reason": "以几个家族的战时生活写出拿破仑战争的全景，历史叙事与私人命运同时展开。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E6%88%98%E4%BA%89%E4%B8%8E%E5%92%8C%E5%B9%B3%20%E5%88%97%E5%A4%AB%C2%B7%E6%89%98%E5%B0%94%E6%96%AF%E6%B3%B0"
+      },
+      {
+        "title": "罪与罚",
+        "author_name": "费奥多尔·陀思妥耶夫斯基",
+        "author_id": "fyodor-dostoevsky",
+        "reason": "把犯罪写成一次形而上的实验，塑造了现代小说中最难摆脱的良心形象。",
+        "difficulty": "中等",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E7%BD%AA%E4%B8%8E%E7%BD%9A%20%E8%B4%B9%E5%A5%A5%E5%A4%9A%E5%B0%94%C2%B7%E9%99%80%E6%80%9D%E5%A6%A5%E8%80%B6%E5%A4%AB%E6%96%AF%E5%9F%BA"
+      },
+      {
+        "title": "追忆似水年华",
+        "author_name": "普鲁斯特",
+        "author_id": "marcel-proust",
+        "reason": "以记忆与时间为主线重塑小说叙述，是意识流写作最重要的源头之一。",
+        "difficulty": "进阶",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=%E8%BF%BD%E5%BF%86%E4%BC%BC%E6%B0%B4%E5%B9%B4%E5%8D%8E%20%E6%99%AE%E9%B2%81%E6%96%AF%E7%89%B9"
+      },
+      {
+        "title": "1984",
+        "author_name": "奥威尔",
+        "author_id": "george-orwell",
+        "reason": "反乌托邦文学的代表作，“老大哥”与“双重思想”已成为通用政治语汇。",
+        "difficulty": "入门",
+        "search_url": "https://search.douban.com/book/subject_search?search_text=1984%20%E5%A5%A5%E5%A8%81%E5%B0%94"
       }
     ]
   },
@@ -11513,6 +13294,17 @@
     wSum: "全部",
     nRegion: "全部"
   };
+
+  /* 作家页来源：记录进入作家页之前所在的页面，供“返回”按钮使用 */
+  var authorFrom = null;      // {hash, label}；进入作家页时写入，离开作家页时清空
+  var lastRouteHash = "";
+
+  function authorOriginFor(h) {
+    if (/^#\/cards/.test(h)) return { hash: "#/cards", label: "返回复盘卡片" };
+    if (/^#\/timeline/.test(h)) return { hash: "#/timeline", label: "返回时间线" };
+    if (/^#\/fields/.test(h) || /^#\/field\//.test(h)) return { hash: h, label: "返回领域书单" };
+    return { hash: "#/", label: "返回作家列表" };
+  }
 
   /* ---------- 工具 ---------- */
   function esc(s) {
@@ -12269,6 +14061,7 @@
       progressText(a) + '</span>';
     var ay = fmtYears(a.era.active_years);
     metrics += '<span class="metric" title="活跃年份：' + ay + '">活跃年份 <b>' + ay + '</b></span>';
+    var backTo = authorFrom || authorOriginFor("#/");
 
     var badges = a.awards.map(function (x) {
       return '<span class="badge award" title="' + esc("获奖：" + x.name + " · " + x.year) + '">' + esc(x.name) + ' ' + x.year + "</span>";
@@ -12282,7 +14075,7 @@
     }).join("");
 
     app.innerHTML = '' +
-      '<a class="back" href="#/">← 返回作家列表</a>' +
+      '<a class="back" href="' + esc(backTo.hash) + '">← ' + esc(backTo.label) + '</a>' +
       '<article class="profile">' +
         '<div class="p-head">' +
           '<div>' +
@@ -12454,9 +14247,9 @@
     init: false,
     kind: "work", genre: "全部", read: "全部", sum: "全部", entry: true,
     qtype: "mixed", drill: "全部",
-    drawer: false, genreMore: false,
+    drawer: false, genreMore: false, mistakes: false, dueOnly: false,
     pool: [], deck: [], idx: 0,
-    session: { drawn: 0, correct: 0, wrong: 0, streak: 0 }
+    session: { answered: 0, correct: 0, wrong: 0, skipped: 0, streak: 0, hinted: 0 }
   };
   var RV_TYPES = [
     ["mixed", "混合"], ["text", "猜作者·文本"], ["choice", "猜作者·多选"], ["tf", "对错题"],
@@ -12480,13 +14273,18 @@
     mut(o.records);
     try { localStorage.setItem(RV_KEY, JSON.stringify(o)); } catch (e) {}
   }
-  function rvSaveAnswer(key, qtype, ok) {
+  function rvSaveAnswer(key, qtype, ok, noStreak, clean) {
     rvWrite(function (recs) {
       var r = recs[key] || { correct: 0, wrong: 0, streak: 0, history: [] };
-      if (ok) { r.correct = (r.correct || 0) + 1; r.streak = (r.streak || 0) + 1; }
+      if (ok === null) { r.skipped = (r.skipped || 0) + 1; r.streak = 0; }
+      else if (ok) {
+        r.correct = (r.correct || 0) + 1;
+        r.streak = noStreak ? 0 : (r.streak || 0) + 1;
+      }
       else { r.wrong = (r.wrong || 0) + 1; r.streak = 0; }
       r.last_ts = Date.now();
       r.history = (r.history || []).concat([{ qtype: qtype, ok: ok, ts: r.last_ts }]).slice(-20);
+      if (ok !== null) rvApplySchedule(r, !!clean);   // 跳过不改变复习节奏
       recs[key] = r;
     });
   }
@@ -12494,9 +14292,51 @@
     rvWrite(function (recs) {
       var r = recs[key] || { correct: 0, wrong: 0, streak: 0, history: [] };
       r.confidence = conf;
+      // 自评“模糊 / 忘了”自动收录进错题本，并把复习节奏重置到最短间隔
+      if (conf === "fuzzy" || conf === "forgot") {
+        r.in_mistakes = true;
+        rvApplySchedule(r, false);
+      }
       r.last_ts = Date.now();
       recs[key] = r;
     });
+  }
+  function rvMarkMistake(key, val) {
+    rvWrite(function (recs) {
+      var r = recs[key];
+      if (!r) {
+        if (!val) return;
+        r = { correct: 0, wrong: 0, skipped: 0, streak: 0, history: [] };
+      }
+      r.in_mistakes = !!val;
+      recs[key] = r;
+    });
+  }
+  function rvMistakeCount(recs) {
+    recs = recs || rvRecords();
+    return Object.keys(recs).filter(function (k) { return recs[k] && recs[k].in_mistakes; }).length;
+  }
+  /* ---------- 极简间隔重复：1/3/7/21/60 天 ---------- */
+  var RV_INTERVAL = [0, 86400000, 3 * 86400000, 7 * 86400000, 21 * 86400000, 60 * 86400000];
+  function rvDueInfo(key, recs) {
+    var r = recs[key];
+    return {
+      level: r && typeof r.level === "number" ? r.level : 0,                  // 无记录按新卡 level 0
+      next_due: r && typeof r.next_due === "number" ? r.next_due : 0,        // 无记录视为立即到期
+      last_reviewed: r && typeof r.last_reviewed === "number" ? r.last_reviewed : 0
+    };
+  }
+  function rvApplySchedule(r, clean) {
+    var now = Date.now();
+    r.last_reviewed = now;
+    if (clean) {
+      var lv = Math.min((typeof r.level === "number" ? r.level : 0) + 1, 5);
+      r.level = lv;
+      r.next_due = now + RV_INTERVAL[lv];
+    } else {
+      r.level = 1;            // 答错 / 用提示 / 自评模糊：回到最短间隔
+      r.next_due = now;
+    }
   }
   function rvNorm(s) {
     return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -12576,8 +14416,10 @@
     if ((a.era.movement || []).length) t.push("movement");
     return t;
   }
-  function rvBuildPool() {
-    var pool = [], recs = rvRecords();
+  function rvPoolItems(opts) {
+    opts = opts || {};
+    var scope = !!opts.scope;      // true = 只按常规筛选构建，忽略“错题本 / 只练到期”开关
+    var pool = [], recs = rvRecords(), now = Date.now();
     DB.forEach(function (a) {
       if (rv.kind !== "author") {
         (a.works || []).forEach(function (w) {
@@ -12602,7 +14444,22 @@
     if (rv.qtype !== "mixed") {
       pool = pool.filter(function (item) { return rvAvailTypes(item).indexOf(rv.qtype) >= 0; });
     }
-    rv.pool = pool;
+    if (!scope) {
+      if (rv.mistakes) {
+        pool = pool.filter(function (item) { return !!(recs[rvItemKey(item)] || {}).in_mistakes; });
+      }
+      if (rv.dueOnly) {
+        pool = pool.filter(function (item) { return rvDueInfo(rvItemKey(item), recs).next_due <= now; });
+      }
+    }
+    return pool;
+  }
+  function rvBuildPool() { rv.pool = rvPoolItems(); }
+  function rvDueCount() {
+    var recs = rvRecords(), now = Date.now();
+    return rvPoolItems({ scope: true }).filter(function (item) {
+      return rvDueInfo(rvItemKey(item), recs).next_due <= now;
+    }).length;
   }
   function rvDistractors(a, w, n) {
     var scored = DB.filter(function (x) { return x.id !== a.id; }).map(function (x) {
@@ -12624,13 +14481,35 @@
     return arr;
   }
   function rvPickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  /* 抽卡优先级：先到期的，再 level 低、最久没复习的；同档随机 */
+  function rvPickItem() {
+    var pool = rv.pool;
+    if (!pool.length) return null;
+    var recs = rvRecords(), now = Date.now(), due = [], rest = [];
+    pool.forEach(function (it) {
+      var info = rvDueInfo(rvItemKey(it), recs);
+      (info.next_due <= now ? due : rest).push({ it: it, info: info });
+    });
+    var cands = due.length ? due : rest;
+    cands.sort(function (x, y) {
+      if (x.info.level !== y.info.level) return x.info.level - y.info.level;
+      return x.info.last_reviewed - y.info.last_reviewed;
+    });
+    var top = cands[0].info;
+    var ties = cands.filter(function (x) {
+      return x.info.level === top.level && x.info.last_reviewed === top.last_reviewed;
+    }).map(function (x) { return x.it; });
+    return rvPickOne(ties);
+  }
   function rvMakeOptions(correct, wrongs) {
     var opts = rvShuffleArr(wrongs.concat([correct]));
     return { options: opts, answerIdx: opts.findIndex(function (o) { return o.label === correct.label; }) };
   }
   function rvMakeQuestion() {
     if (!rv.pool.length) return null;
-    var item = rvPickOne(rv.pool), a = item.a, w = item.w;
+    var item = rvPickItem();
+    if (!item) return null;
+    var a = item.a, w = item.w;
     var avail = rvAvailTypes(item);
     var qt = rv.qtype === "mixed" ? rvPickOne(avail) : rv.qtype;
     if (avail.indexOf(qt) < 0) qt = rvPickOne(avail);
@@ -12639,7 +14518,8 @@
       var cand = reps.length ? reps : mainWorks(a);
       w = cand.length ? rvPickOne(cand) : null;
     }
-    var q = { kind: item.kind, a: a, w: w, qtype: qt, submitted: false, ok: null, sel: -1, input: "", showFb: true, conf: null };
+    var q = { kind: item.kind, a: a, w: w, qtype: qt, submitted: false, ok: null, sel: -1, input: "", showFb: true, conf: null,
+      hintLevel: 0, hintUsed: false, peekUsed: false, retried: false, retryOk: false };
     if (qt === "text" || qt === "choice") {
       // 猜作者：作品卡需要线索，缺线索时降级
       if (item.kind === "work" && !rvStructured(w, "setting") && !rvStructured(w, "conflict") && !(w.keywords || []).length) qt = q.qtype = "tf";
@@ -12737,21 +14617,62 @@
       }
     }
     q.key = rvItemKey(item);
-    rv.session.drawn++;
     return q;
   }
   function rvCurrent() { return rv.deck[rv.idx] || null; }
   function rvNext(dir) {
-    if (!rv.pool.length) return;
+    if (!rv.pool.length && !rv.deck.length) {
+      // 错题池为空时也翻到空状态，避免“下一张”无反应
+      if (!rv.deck.length) { rv.deck.push(null); rv.idx = 0; rvPaint(dir || "right"); }
+      return;
+    }
     if (rv.idx < rv.deck.length - 1) rv.idx++;
     else {
       var q = rvMakeQuestion();
-      if (!q) return;
+      if (!q) {
+        rv.deck.push(null); rv.idx = rv.deck.length - 1; rvPaint(dir || "right");
+        return;
+      }
       rv.deck.push(q); rv.idx = rv.deck.length - 1;
     }
     rvPaint(dir || "right");
   }
   function rvPrev() { if (rv.idx > 0) { rv.idx--; rvPaint("left"); } }
+  function rvSkip() {
+    var q = rvCurrent();
+    if (!q) return;
+    if (!q.submitted) {
+      // 只有未作答的跳过才计数；已提交后再跳过只切卡，避免重复计数
+      rv.session.answered++; rv.session.skipped++; rv.session.streak = 0;
+      rvSaveAnswer(q.key, q.qtype, null);
+    }
+    rvNext();
+  }
+  function rvToggleDue() {
+    // 只练今日到期的卡；本轮统计照常保留
+    rv.dueOnly = !rv.dueOnly;
+    rvBuildPool(); rvShuffleArr(rv.pool);
+    rv.deck = []; rv.idx = 0;
+    var q = rvMakeQuestion();
+    if (q) rv.deck.push(q);
+    renderCards();
+  }
+  function rvToggleMistakes() {
+    // 只切换题池来源，本轮统计照常保留
+    rv.mistakes = !rv.mistakes;
+    rvBuildPool(); rvShuffleArr(rv.pool);
+    rv.deck = []; rv.idx = 0;
+    var q = rvMakeQuestion();
+    if (q) rv.deck.push(q);
+    renderCards();
+  }
+  function rvNewRound() {
+    rv.session = { answered: 0, correct: 0, wrong: 0, skipped: 0, streak: 0, hinted: 0 };
+    rv.deck = []; rv.idx = 0;
+    var q = rvMakeQuestion();
+    if (q) rv.deck.push(q);
+    rvPaint("right");
+  }
   function rvShuffle() {
     rvShuffleArr(rv.pool);
     rv.deck = []; rv.idx = 0;
@@ -12766,6 +14687,33 @@
     if (q) rv.deck.push(q);
     renderCards();
   }
+  function rvNudge(msg) {
+    var cur = document.querySelector(".rv-current");
+    if (!cur) return;
+    var reduced = false;
+    try { reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    if (!reduced) {
+      cur.classList.remove("shake");
+      void cur.offsetWidth;          // 重新触发动画
+      cur.classList.add("shake");
+      setTimeout(function () { cur.classList.remove("shake"); }, 360);
+    }
+    var tip = document.getElementById("rvNudge");
+    if (!tip) {
+      tip = document.createElement("p");
+      tip.id = "rvNudge";
+      tip.className = "rv-nudge";
+      tip.setAttribute("aria-live", "polite");
+      cur.appendChild(tip);
+    }
+    tip.textContent = msg;
+    tip.classList.remove("fade");
+    clearTimeout(rv._nudgeT);
+    rv._nudgeT = setTimeout(function () {
+      tip.classList.add("fade");
+      setTimeout(function () { if (tip.parentNode) tip.parentNode.removeChild(tip); }, 420);
+    }, 2000);
+  }
   function rvSubmit() {
     var q = rvCurrent();
     if (!q) return;
@@ -12775,20 +14723,41 @@
       var el = document.getElementById("rvAnswer");
       var val = el ? el.value : (q.input || "");
       q.input = val;
-      if (!rvNorm(val)) return;
+      if (!String(val).trim() || !rvNorm(val)) { rvNudge("先输入答案再提交"); return; }
       ok = q.qtype === "text" ? rvMatchNames(val, rvNames(q.a))
         : rvMatchNames(val, [q.w.title.zh, q.w.title.original]);
     } else if (q.qtype === "tf") {
-      if (q.sel < 0) return;
+      if (q.sel < 0) { rvNudge("先选「对」或「错」再提交"); return; }
       ok = (q.sel === 0) === q.truth;
     } else {
-      if (q.sel < 0) return;
+      if (q.sel < 0) { rvNudge("先选一个答案再提交"); return; }
       ok = q.sel === q.answerIdx;
     }
     q.submitted = true; q.ok = ok; q.showFb = true;
-    if (ok) { rv.session.correct++; rv.session.streak++; }
+    clearTimeout(rv._nudgeT);
+    var curNow = document.querySelector(".rv-current");
+    if (curNow) curNow.classList.remove("shake");   // 已作答提交时不再晃动
+    rv.session.answered++;
+    if (ok) {
+      rv.session.correct++;
+      if (q.retried) q.retryOk = true;
+      if (q.hintUsed) rv.session.hinted++;
+      // 重试通过 / 提示通过都不计连对，避免重复作答被当成一次顺畅答对
+      if (q.retried || q.hintUsed) rv.session.streak = 0;
+      else rv.session.streak++;
+    }
     else { rv.session.wrong++; rv.session.streak = 0; }
-    rvSaveAnswer(q.key, q.qtype, ok);
+    var preRec = rvRecords()[q.key];
+    q._schedBefore = preRec ? { level: preRec.level, next_due: preRec.next_due, last_reviewed: preRec.last_reviewed } : null;
+    rvSaveAnswer(q.key, q.qtype, ok, q.hintUsed || q.retried, ok && !q.hintUsed);
+    // 错题本：答错 / 用提示后答对 → 收录；错题模式下未用提示答对 → 移出
+    if (!ok) rvMarkMistake(q.key, true);
+    else if (q.hintUsed) rvMarkMistake(q.key, true);
+    else if (rv.mistakes) {
+      rvMarkMistake(q.key, false);
+      q.movedOut = true;
+      rv.pool = rv.pool.filter(function (it) { return rvItemKey(it) !== q.key; });
+    }
     rvPaint();
   }
   function rvChoose(i) {
@@ -12859,11 +14828,124 @@
     }
     return "";
   }
+  function rvCenturyLabel(y) {
+    if (y == null || !Math.abs(Number(y))) return "未知";
+    var n = Math.abs(Number(y));
+    return (y < 0 ? "前" : "") + (Math.floor((n - 1) / 100) + 1) + "世纪";
+  }
+  function rvHintText(q) {
+    var a = q.a, level = q.hintLevel || 0, parts = [];
+    if (level >= 1) {
+      var awards = (a.awards || []).map(function (x) { return x.name; }).filter(Boolean);
+      var reps = (a.works || []).filter(function (x) { return x.role === "代表作" && !isEntry(x); });
+      var rep = reps[0] || mainWorks(a)[0] || (a.works || [])[0];
+      var life = a.life || {};
+      var bc = rvCenturyLabel(life.birth);
+      var centuries = life.death == null ? "出生世纪：" + bc
+        : (rvCenturyLabel(life.death) === bc ? "生卒世纪：" + bc
+          : "生卒世纪：" + bc + " / " + rvCenturyLabel(life.death));
+      parts.push('<div class="rv-hint-step"><b>提示 1/3</b>　国籍：' + esc(a.nationality.country || "未收录") +
+        " · " + esc(centuries) + "（" + esc(lifeText(a)) + "） · 奖项：" + esc(awards.length ? awards.join("、") : "未收录") +
+        " · 代表作：" + (rep ? "《" + esc(rep.title.zh) + "》" : "未收录") + "</div>");
+    }
+    if (level >= 2) {
+      var zh = String(a.name.zh || "").trim(), original = String(a.name.original || "").trim();
+      var zhMask = zh ? Array.from(zh)[0] + "___" : "—";
+      var words = original.split(/\s+/).filter(Boolean), originalMask = "—";
+      if (words.length > 1) originalMask = words[0] + " " + Array.from(words[words.length - 1])[0] + "___";
+      else if (words.length) originalMask = Array.from(words[0])[0] + "___";
+      parts.push('<div class="rv-hint-step"><b>提示 2/3</b>　' + esc(zhMask) + " / " + esc(originalMask) + "</div>");
+    }
+    if (level >= 3) {
+      parts.push('<div class="rv-hint-step"><b>提示 3/3 · 完整答案</b>　' + esc(a.name.zh) + "（" + esc(a.name.original) + "）</div>");
+    }
+    if (q.hintUsed) parts.push('<div class="rv-hint-note">已使用提示或偷看：答对记为「提示通过」，连对清零。</div>');
+    return parts.join("");
+  }
+  function rvHint() {
+    var q = rvCurrent();
+    if (!q || q.qtype !== "text" || q.submitted || (q.hintLevel || 0) >= 3) return;
+    var cur = document.querySelector(".rv-current"), input = document.getElementById("rvAnswer");
+    if (input) q.input = input.value;
+    q.hintLevel = (q.hintLevel || 0) + 1;
+    q.hintUsed = true;
+    var box = document.getElementById("rvHintBox");
+    if (box) box.innerHTML = rvHintText(q);
+    var btn = cur && cur.querySelector('[data-rv="hint"]');
+    if (btn) {
+      btn.textContent = q.hintLevel >= 3 ? "答案已显示" : "提示 " + q.hintLevel + "/3";
+      btn.disabled = q.hintLevel >= 3;
+    }
+    if (input) input.focus();
+  }
+  function rvPeekBackHTML(q) {
+    var expl = [];
+    if (q.a.one_liner) expl.push(q.a.one_liner);
+    if (q.w) {
+      var sig = rvStructured(q.w, "significance");
+      if (sig) expl.push(sig);
+    }
+    return '<div class="rv-peek-answer"><div class="rv-tag">偷看答案</div>' +
+      '<p class="rv-peek-name">' + esc(q.a.name.zh) + "</p>" +
+      '<p class="rv-peek-orig">' + esc(q.a.name.original) + "</p>" +
+      (expl.length ? '<p class="rv-expl"><b>解析：</b>' + esc(expl.join(" ")) + "</p>" : "") +
+      '<p class="rv-tip">约 1.8 秒后自动返回答题</p></div>';
+  }
+  function rvCancelPeek() {
+    clearTimeout(rv._peekTimer);
+    clearTimeout(rv._peekFocusTimer);
+    rv._peekTimer = rv._peekFocusTimer = null;
+    rv._peekQ = null;
+  }
+  function rvPeek() {
+    var q = rvCurrent(), cur = document.querySelector(".rv-current");
+    if (!q || q.qtype !== "text" || q.submitted || !cur || rv._peekQ) return;
+    var input = document.getElementById("rvAnswer");
+    if (input) q.input = input.value;
+    var caret = input && typeof input.selectionStart === "number" ? input.selectionStart : String(q.input || "").length;
+    q.hintUsed = true;
+    q.peekUsed = true;
+    rv._peekQ = q;
+    cur.innerHTML = '<div class="rv-peek-flip">' +
+      '<div class="rv-peek-face rv-peek-front" aria-hidden="true">' + rvCardInner(q) + "</div>" +
+      '<div class="rv-peek-face rv-peek-back" aria-live="polite">' + rvPeekBackHTML(q) + "</div></div>";
+    void cur.offsetWidth;
+    cur.classList.add("peeking");
+    var reduced = false;
+    try { reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    rv._peekTimer = setTimeout(function () {
+      if (rv._peekQ !== q) return;
+      rv._peekTimer = null;
+      if (!cur.parentNode) { rvCancelPeek(); return; }
+      cur.classList.remove("peeking");
+      rv._peekFocusTimer = setTimeout(function () {
+        if (rv._peekQ !== q) return;
+        rv._peekFocusTimer = null;
+        rv._peekQ = null;
+        if (!cur.parentNode || rvCurrent() !== q) return;
+        cur.innerHTML = rvCardInner(q);
+        var answer = document.getElementById("rvAnswer");
+        if (answer) {
+          answer.focus();
+          try { answer.setSelectionRange(caret, caret); } catch (e) {}
+        }
+      }, reduced ? 0 : 380);
+    }, 1800);
+  }
   function rvAnswerHTML(q) {
     if (q.qtype === "text" || q.qtype === "worktext") {
-      return '<input id="rvAnswer" class="rv-input" type="text" placeholder="' +
+      var input = '<input id="rvAnswer" class="rv-input" type="text" placeholder="' +
         (q.qtype === "text" ? "输入作者名（中 / 英 / 别名均可）" : "输入作品名（中 / 原名均可）") +
         '" value="' + esc(q.input || "") + '" autocomplete="off">';
+      if (q.qtype !== "text") return input;
+      // 仅作者名文本题提供渐进提示与偷看
+      return '<div class="rv-inputrow">' + input +
+          '<button class="chip" data-rv="hint" title="最多 3 次：背景 → 首字 → 完整答案"' +
+            ((q.hintLevel || 0) >= 3 ? " disabled" : "") + ">" +
+            ((q.hintLevel || 0) >= 3 ? "答案已显示" : "提示" + ((q.hintLevel || 0) ? " " + q.hintLevel + "/3" : "")) + "</button>" +
+          '<button class="chip" data-rv="peek" title="短暂显示答案，约 1.8 秒后自动返回作答">偷看答案</button>' +
+        "</div>" +
+        '<div class="rv-hintbox" id="rvHintBox" aria-live="polite">' + rvHintText(q) + "</div>";
     }
     if (q.qtype === "tf") {
       function tfBtn(i, label) {
@@ -12888,13 +14970,71 @@
         "</span><span>" + esc(o.label) + (o.sub ? "<small>" + esc(o.sub) + "</small>" : "") + "</span></button>";
     }).join("") + "</div>";
   }
+  function rvUndoWrong(q) {
+    // “再试一次”：撤回本题本次判错（本轮统计与历史记录各回退一次），重试结果只计一次
+    rv.session.answered = Math.max(0, rv.session.answered - 1);
+    rv.session.wrong = Math.max(0, rv.session.wrong - 1);
+    rv.session.streak = 0;
+    rvWrite(function (recs) {
+      var r = recs[q.key];
+      if (!r) return;
+      var h = r.history || [];
+      var last = h[h.length - 1];
+      if (!last || last.ok !== false) return;   // 只撤销最近一次“答错”
+      h.pop();
+      r.wrong = Math.max(0, (r.wrong || 0) - 1);
+      r.history = h;
+      // 复习节奏也一并撤回，避免重试把卡片推得很远
+      var pre = q._schedBefore;
+      if (pre) {
+        if (typeof pre.level === "number") r.level = pre.level; else delete r.level;
+        if (typeof pre.next_due === "number") r.next_due = pre.next_due; else delete r.next_due;
+        if (typeof pre.last_reviewed === "number") r.last_reviewed = pre.last_reviewed; else delete r.last_reviewed;
+      } else {
+        delete r.level; delete r.next_due; delete r.last_reviewed;
+      }
+      var left = (r.correct || 0) + (r.wrong || 0) + (r.skipped || 0) + h.length + (r.confidence ? 1 : 0);
+      // 已进错题本的记录不能因撤回判错而消失，否则重试会把卡片丢出错题池
+      if (!left && !r.in_mistakes) delete recs[q.key];
+      else recs[q.key] = r;
+    });
+  }
+  function rvRetry() {
+    var q = rvCurrent();
+    if (!q || !q.submitted || q.ok || q.retried) return;
+    rvCancelPeek();
+    rvUndoWrong(q);
+    q.retried = true; q.retryOk = false;
+    q.submitted = false; q.ok = null; q.showFb = true;
+    q.input = "";
+    if (q.qtype !== "text" && q.qtype !== "worktext") q.sel = -1;
+    rvPaint();
+    var input = document.getElementById("rvAnswer");
+    if (input) { input.value = ""; input.focus(); }
+  }
+  function rvUserPickText(q) {
+    if (q.qtype === "text" || q.qtype === "worktext") return String(q.input || "").trim() || "（空）";
+    if (q.qtype === "tf") return q.sel === 0 ? "对" : q.sel === 1 ? "错" : "未选择";
+    var o = (q.options || [])[q.sel];
+    return o ? o.label : "未选择";
+  }
+  function rvCorrectLabel(q) {
+    if (q.qtype === "text" || q.qtype === "choice") return q.a.name.zh + " / " + q.a.name.original;
+    if (q.qtype === "worktext" || q.qtype === "workchoice") return "《" + q.w.title.zh + "》";
+    if (q.qtype === "tf") return q.truth ? "对" : "错";
+    if (q.qtype === "genre") return rvCoarseGenre(q.w) || "";
+    if (q.qtype === "era") return q.eraAnswer || "";
+    if (q.qtype === "movement") return q.moveAnswer || (q.a.era.movement || []).join("、");
+    if (q.qtype === "collection") return "《" + q.parentTitle + "》";
+    return "";
+  }
   function rvCorrectText(q) {
     if (q.qtype === "text" || q.qtype === "choice") return esc(q.a.name.zh) + "（" + esc(q.a.name.original) + "）";
     if (q.qtype === "tf") return "《" + esc(q.w.title.zh) + "》的作者是 " + esc(q.a.name.zh) + (q.truth ? "，原说法正确。" : "，原说法中的作者不对。");
     if (q.qtype === "worktext" || q.qtype === "workchoice") return "《" + esc(q.w.title.zh) + "》（" + esc(q.w.title.original) + "）";
     if (q.qtype === "genre") return esc(rvCoarseGenre(q.w));
     if (q.qtype === "era") return esc(q.eraAnswer);
-    if (q.qtype === "movement") return esc((q.a.era.movement || []).join("、"));
+    if (q.qtype === "movement") return esc(q.moveAnswer || (q.a.era.movement || []).join("、"));
     if (q.qtype === "collection") return "《" + esc(q.parentTitle) + "》";
     return "";
   }
@@ -12905,8 +15045,37 @@
       var sig = rvStructured(q.w, "significance");
       if (sig) expl.push(sig);
     }
-    return '<div class="rv-fb ' + (q.ok ? "ok" : "no") + '"><b>' + (q.ok ? "✓ 回答正确" : "✗ 回答错误") + "</b></div>" +
-      '<p class="rv-correct">正确答案：' + rvCorrectText(q) + "</p>" +
+    var verdict;
+    if (q.ok) {
+      if (q.retryOk) verdict = "✓ 重试通过" + (q.hintUsed ? "（提示通过，连对清零）" : "（连对清零）");
+      else verdict = q.hintUsed ? "✓ 回答正确 · 提示通过（连对清零）" : "✓ 回答正确";
+    } else verdict = q.retried ? "✗ 重试仍未答对" : "✗ 回答错误";
+
+    // 答错时保留用户输入，并与正确答案并列展示；信息保留到切下一张
+    var cmp = "";
+    if (!q.ok) {
+      var mine = rvUserPickText(q), right = rvCorrectLabel(q);
+      cmp = '<p class="rv-cmp">' + (q.qtype === "text" || q.qtype === "worktext"
+          ? "你输入的是「<b>" + esc(mine) + "</b>」，正确答案是「<b>" + esc(right) + "</b>」。"
+          : "你选了「<b>" + esc(mine) + "</b>」，正确答案是「<b>" + esc(right) + "</b>」。") + "</p>";
+    }
+
+    var correctLine = "正确答案：" + rvCorrectText(q);
+    if (q.qtype === "text") {
+      var al = (q.a.name.aliases || []).filter(Boolean);
+      if (al.length) correctLine += " · 别名：" + al.map(esc).join(" / ");
+    }
+    var retry = (!q.ok && !q.retried)
+      ? '<div class="rv-retry"><button class="chip" data-rv="retry">再试一次</button>' +
+        '<span class="hint">重试会撤回本次判错，本题结果只计一次</span></div>'
+      : "";
+    var moved = q.movedOut ? '<p class="rv-moved">✓ 已移出错题本</p>' : "";
+
+    return '<div class="rv-fb ' + (q.ok ? "ok" : "no") + '"><b>' + verdict + "</b></div>" +
+      '<p class="rv-correct">' + correctLine + "</p>" +
+      cmp +
+      retry +
+      moved +
       (expl.length ? '<p class="rv-expl">' + esc(expl.join(" ")) + "</p>" : "") +
       '<div class="rv-conf"><span>补充自评（可选）</span>' +
         [["known", "记得"], ["fuzzy", "模糊"], ["forgot", "忘了"]].map(function (c) {
@@ -12916,7 +15085,10 @@
       '<p class="rv-meta"><a href="#/author/' + encodeURIComponent(q.a.id) + '">查看作家页 →</a></p>';
   }
   function rvCardInner(q) {
-    var h = '<div class="rv-tag">' + rvTypeLabel(q) + "</div>" + rvClueHTML(q);
+    // 题型标签常驻卡片正面，文本题额外标出可用提示，解释为什么有的题有提示
+    var h = '<div class="rv-tagbar"><span class="rv-tag">' + rvTypeLabel(q) + "</span>" +
+      (q.qtype === "text" ? '<span class="rv-tag-note">可用「提示 / 偷看答案」</span>' : "") +
+      "</div>" + rvClueHTML(q);
     if (q.submitted && q.showFb) {
       if (q.qtype !== "text" && q.qtype !== "worktext") h += rvAnswerHTML(q);
       h += rvFeedbackHTML(q);
@@ -12927,9 +15099,18 @@
     return h;
   }
   function rvStatsHTML() {
-    var s = rv.session, total = Object.keys(rvRecords()).length;
-    return "本轮已抽 <b>" + s.drawn + "</b> · 答对 <b>" + s.correct + "</b> · 答错 <b>" + s.wrong +
-      "</b> · 连对 <b>" + s.streak + "</b> · 历史 <b>" + total + "</b> 条";
+    var s = rv.session, recs = rvRecords(), keys = Object.keys(recs), times = 0;
+    keys.forEach(function (k) {
+      var r = recs[k];
+      times += (r.correct || 0) + (r.wrong || 0) + (r.skipped || 0);
+    });
+    return (rv.mistakes ? '<span class="rv-mode">错题模式 · 错题 <b>' + rvMistakeCount() + "</b> 张</span>" : "") +
+      '<span class="rv-due">今日待复习 <b>' + rvDueCount() + "</b> 张</span>" +
+      '<span class="rv-round" title="本轮只计作答与跳过；提示通过仍计答对，但连对清零">本轮 · 已答 <b>' +
+      s.answered + "</b> / 答对 <b>" + s.correct + "</b> / 提示通过 <b>" + (s.hinted || 0) +
+      "</b> / 答错 <b>" + s.wrong + "</b> / 跳过 <b>" + s.skipped + "</b> / 连对 <b>" + s.streak + "</b></span>" +
+      '<span class="rv-hist" title="历史记录长期保留；本轮统计在新一轮或刷新后重置">历史记录：已练过 <b>' +
+      keys.length + "</b> 张 / 累计 <b>" + times + "</b> 次</span>";
   }
   function rvSummary() {
     var k = rv.kind === "work" ? "作品卡" : rv.kind === "author" ? "作家卡" : "混合卡";
@@ -12954,7 +15135,8 @@
       '<div class="rv-row"><span>题型</span>' + rvChips("qtype", RV_TYPES.map(function (t) { return t[1]; }), qtCur) + "</div>" +
       '<div class="rv-row"><span>再练</span>' + rvChips("drill", ["全部", "未练过", "答错过", "模糊/忘了"], rv.drill) + "</div>" +
       '<div class="rv-row"><span>体裁</span>' + rvChips("genre", ["全部"].concat(top), rv.genre) +
-        (rest.length ? '<button class="chip" data-rv="more-genre">' + (rv.genreMore ? "收起更多" : "更多 +" + rest.length) + "</button>" : "") + "</div>" +
+        (rest.length ? '<button class="chip" data-rv="more-genre" aria-expanded="' + String(rv.genreMore) + '">' +
+          (rv.genreMore ? "收起 ▴" : "更多 ▾（+" + rest.length + "）") + "</button>" : "") + "</div>" +
       (rv.genreMore && rest.length ? '<div class="rv-row"><span></span>' + rvChips("genre", rest, rv.genre) + "</div>" : "") +
       '<div class="rv-row"><span>原书状态</span>' + rvChips("read", ["全部", "想读", "在读", "已读"], rv.read) + "</div>" +
       '<div class="rv-row"><span>简介状态</span>' + rvChips("sum", ["全部", "已看"], rv.sum) + "</div>" +
@@ -12966,15 +15148,22 @@
     var q = rvCurrent();
     return '<button class="chip" data-rv="prev"' + (rv.idx === 0 ? " disabled" : "") + ">← 上一张</button>" +
       '<button class="chip on" data-rv="submit"' + (!q ? " disabled" : "") + ">" + (q && q.submitted ? "翻面" : "提交") + "</button>" +
-      '<button class="chip" data-rv="next">下一张 →</button>' +
-      '<button class="chip" data-rv="shuffle">打乱重抽</button>';
+      '<button class="chip" data-rv="skip" title="未作答跳过：已答 +1、跳过 +1、连对清零；已提交则只切下一张">跳过</button>' +
+      '<button class="chip" data-rv="next" title="手动切卡不计入本轮统计">下一张 →</button>';
+  }
+  function rvEmptyHTML() {
+    if (rv.mistakes && rv.dueOnly) return '<p class="rv-empty">错题本里今天没有到期的卡片，可关闭「只练今日待复习」或返回随机模式。</p>';
+    if (rv.mistakes) return '<p class="rv-empty">暂无错题，继续随机练卡或切换筛选。</p>';
+    if (rv.dueOnly) return '<p class="rv-empty">今天没有到期的卡片，可关闭「只练今日待复习」继续随机练卡。</p>';
+    return '<p class="rv-empty">当前筛选下没有可抽的卡片。</p>';
   }
   function rvPaint(dir) {
     var deck = document.getElementById("rvDeck");
     if (!deck) return;
+    rvCancelPeek();
     var cur = deck.querySelector(".rv-current"), q = rvCurrent();
-    cur.innerHTML = q ? rvCardInner(q) : '<p class="rv-empty">当前筛选下没有可抽的卡片。</p>';
-    cur.classList.remove("enter-right", "enter-left");
+    cur.innerHTML = q ? rvCardInner(q) : rvEmptyHTML();
+    cur.classList.remove("enter-right", "enter-left", "peeking");
     if (dir) {
       void cur.offsetWidth;
       cur.classList.add(dir === "left" ? "enter-left" : "enter-right");
@@ -12986,26 +15175,51 @@
     if (acts) acts.innerHTML = rvActsHTML();
     var sum = document.getElementById("rvSummary");
     if (sum) sum.textContent = rvSummary();
+    var mb = document.getElementById("rvMistakeBtn");
+    if (mb) {
+      mb.textContent = rv.mistakes ? "返回随机模式" : "错题本（" + rvMistakeCount() + "）";
+      mb.classList.toggle("on", rv.mistakes);
+      mb.setAttribute("title", rv.mistakes ? "回到随机抽卡" : "只抽错题池中的卡片");
+    }
+    var db = document.getElementById("rvDueBtn");
+    if (db) db.classList.toggle("on", rv.dueOnly);
   }
   function renderCards() {
-    if (!rv.init) {
+    rvCancelPeek();
+    var entering = !document.getElementById("rvDeck");
+    if (entering) {
+      // 首次进入或从其它页面返回：本轮清零，历史记录保留
+      rv.session = { answered: 0, correct: 0, wrong: 0, skipped: 0, streak: 0, hinted: 0 };
+      rv.deck = []; rv.idx = 0;
+    }
+    if (!rv.init || entering) {
       rvBuildPool(); rvShuffleArr(rv.pool);
-      var q0 = rvMakeQuestion();
-      if (q0) rv.deck.push(q0);
+      if (!rv.deck.length) {
+        var q0 = rvMakeQuestion();
+        if (q0) rv.deck.push(q0);
+      }
       rv.init = true;
     }
     app.innerHTML = "<section>" +
       '<div class="rv-head"><div><h1>复盘卡片</h1>' +
         '<p class="dim">十种题型随机抽卡，提交看解析，记录只存本地。← → 切卡、空格提交、数字键选答案。</p></div>' +
-        '<div class="rv-stats" id="rvStats">' + rvStatsHTML() + "</div></div>" +
+        '<div class="rv-statsbox"><div class="rv-stats" id="rvStats">' + rvStatsHTML() + "</div>" +
+        '<div class="rv-roundbtns">' +
+          '<button class="chip" data-rv="newround" title="重置本轮统计并重新开始">新一轮</button>' +
+          '<button class="chip" data-rv="shuffle" title="只换题，不清空本轮统计">打乱重抽</button>' +
+        "</div></div></div>" +
       '<div class="rv-filterbar">' +
         '<button class="chip' + (rv.drawer ? " on" : "") + '" data-rv="filter">筛选 ▾</button>' +
+        '<button class="chip' + (rv.mistakes ? " on" : "") + '" id="rvMistakeBtn" data-rv="mistakes" title="' +
+          (rv.mistakes ? "回到随机抽卡" : "只抽错题池中的卡片") + '">' +
+          (rv.mistakes ? "返回随机模式" : "错题本（" + rvMistakeCount() + "）") + "</button>" +
+        '<button class="chip' + (rv.dueOnly ? " on" : "") + '" id="rvDueBtn" data-rv="due" title="题池只保留今日到期的卡片">只练今日待复习</button>' +
         '<span class="rv-summary" id="rvSummary">' + esc(rvSummary()) + "</span>" +
         rvDrawerHTML() + "</div>" +
       '<div class="rv-deck" id="rvDeck">' +
         '<div class="rv-sheet rv-ghost g2" aria-hidden="true"></div>' +
         '<div class="rv-sheet rv-ghost g1" aria-hidden="true"></div>' +
-        '<div class="rv-sheet rv-current">' + (rvCurrent() ? rvCardInner(rvCurrent()) : '<p class="rv-empty">当前筛选下没有可抽的卡片。</p>') + "</div>" +
+        '<div class="rv-sheet rv-current">' + (rvCurrent() ? rvCardInner(rvCurrent()) : rvEmptyHTML()) + "</div>" +
       "</div>" +
       '<div class="rv-acts" id="rvActs">' + rvActsHTML() + "</div>" +
       "</section>";
@@ -13016,12 +15230,23 @@
     var el = e.target.closest("[data-rv]");
     if (el) {
       var act = el.getAttribute("data-rv");
-      if (act === "filter") { rv.drawer = !rv.drawer; renderCards(); return; }
+      if (act === "filter") {
+        rv.drawer = !rv.drawer;
+        if (!rv.drawer) rv.genreMore = false;   // 抽屉关闭后，体裁组回到默认收起
+        renderCards(); return;
+      }
       if (act === "more-genre") { rv.genreMore = !rv.genreMore; renderCards(); return; }
       if (act === "prev") { rvPrev(); return; }
       if (act === "next") { rvNext(); return; }
       if (act === "shuffle") { rvShuffle(); return; }
+      if (act === "newround") { rvNewRound(); return; }
+      if (act === "mistakes") { rvToggleMistakes(); return; }
+      if (act === "due") { rvToggleDue(); return; }
+      if (act === "skip") { rvSkip(); return; }
       if (act === "submit") { rvSubmit(); return; }
+      if (act === "retry") { rvRetry(); return; }
+      if (act === "hint") { rvHint(); return; }
+      if (act === "peek") { rvPeek(); return; }
       if (act === "conf") { rvConf(el.getAttribute("data-conf")); return; }
       if (act === "choose") { rvChoose(parseInt(el.getAttribute("data-i"), 10)); return; }
       if (act === "set") {
@@ -13038,6 +15263,7 @@
     }
     if (rv.drawer && !e.target.closest(".rv-filterbar")) {
       rv.drawer = false;
+      rv.genreMore = false;
       var dr = document.getElementById("rvDrawer");
       if (dr) dr.remove();
     }
@@ -13096,6 +15322,14 @@
 
   function route() {
     var h = location.hash || "";
+    var prev = lastRouteHash;
+    lastRouteHash = h;
+    if (/^#\/author\//.test(h)) {
+      // 只在“从非作家页进入”时记录来源；作家页内部跳转（如定位某部作品）沿用最初来源
+      if (!/^#\/author\//.test(prev)) authorFrom = authorOriginFor(prev);
+    } else {
+      authorFrom = null;
+    }
     var fm = /^#\/field\/([^?]+)/.exec(h);
     if (fm) {
       renderField(decodeURIComponent(fm[1]));
