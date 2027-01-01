@@ -13440,5 +13440,1018 @@
     ],
     "sources": [],
     "updated_at": "2026-12-31"
+  },
+  {
+    "id": "herman-melville",
+    "name": {
+      "zh": "赫尔曼·梅尔维尔",
+      "original": "Herman Melville",
+      "aliases": [
+        "梅尔维尔",
+        "Herman Melville"
+      ]
+    },
+    "life": {
+      "birth": 1819,
+      "death": 1891
+    },
+    "nationality": {
+      "country": "美国",
+      "region": "北美",
+      "language": "英语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1846,
+        1891
+      ],
+      "movement": [
+        "浪漫主义",
+        "美国文艺复兴"
+      ]
+    },
+    "genres": [
+      "小说",
+      "航海小说",
+      "短篇小说"
+    ],
+    "one_liner": "以《白鲸》书写航海与执念的美国浪漫主义小说家",
+    "bio": {
+      "raw": "1819 年生于纽约，幼年家道中落，十几岁便出海谋生，先后在商船与捕鲸船上做工，这些经历成为其早期创作的素材。1846 年以《泰皮》成名，随后写出《奥穆》《雷德本》等航海小说。1851 年出版《白鲸》，当时销路平平，后世却被视为美国文学的巅峰之作。此后他转向短篇与诗歌，晚年长期在纽约海关任职，1891 年去世。遗稿《比利·巴德》直到 1924 年才出版，其声名在二十世纪被重新发现。",
+      "timeline": [
+        {
+          "year": 1846,
+          "event": "出版《泰皮》",
+          "impact": "以南海经历写成的小说获得读者关注"
+        },
+        {
+          "year": 1851,
+          "event": "出版《白鲸》",
+          "impact": "当时反响有限，后世成为美国文学经典"
+        },
+        {
+          "year": 1924,
+          "event": "遗稿《比利·巴德》出版",
+          "impact": "推动二十世纪对梅尔维尔的重新评价"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "moby-dick-1851",
+        "title": {
+          "zh": "白鲸",
+          "original": "Moby-Dick; or, The Whale"
+        },
+        "year": 1851,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "航海小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以捕鲸船「裴廓德号」的航行展开，叙述者以实玛利讲述船长亚哈在失去一条腿后执着追捕白鲸莫比·迪克的过程。全书穿插鲸类学、航海技术与布道式的独白，叙事视角与文体不断变换，最终以船毁人亡收束。作品出版时未受重视，二十世纪后被重新认定为美国文学经典，常被读作关于执念、命运与自然限度的寓言。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十九世纪美国捕鲸业，一艘从南塔克特出发、横越各大洋的捕鲸船",
+            "conflict": "船长亚哈对白鲸的复仇执念与船员生计、理性判断之间的冲突",
+            "significance": "以百科全书式的文体拓展了航海小说的边界，成为美国浪漫主义的核心文本"
+          }
+        },
+        "keywords": [
+          "捕鲸",
+          "执念",
+          "白鲸",
+          "命运",
+          "海洋"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "bartleby-the-scrivener-1853",
+        "title": {
+          "zh": "抄写员巴特比",
+          "original": "Bartleby, the Scrivener: A Story of Wall Street"
+        },
+        "year": 1853,
+        "type": "短篇小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "短篇小说"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": "以华尔街一名律师的视角，讲述他雇用的抄写员巴特比逐渐拒绝一切工作与请求，最终被送往监狱的故事。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": null
+        },
+        "keywords": [
+          "华尔街",
+          "拒绝",
+          "办公室",
+          "现代生活"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "mentions_detail": [],
+        "part_of": null
+      },
+      {
+        "id": "billy-budd-1924",
+        "title": {
+          "zh": "比利·巴德",
+          "original": "Billy Budd, Sailor"
+        },
+        "year": 1924,
+        "type": "中篇小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "航海小说"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": "以十八世纪末的英国军舰为背景，讲述水手比利·巴德被指控后失手击倒告发者，最终受军法审判的故事；为梅尔维尔去世后出版的遗稿。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": null
+        },
+        "keywords": [
+          "军舰",
+          "军法",
+          "无辜",
+          "遗稿"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "mentions_detail": [],
+        "part_of": null
+      },
+      {
+        "id": "typee-1846",
+        "title": {
+          "zh": "泰皮",
+          "original": "Typee: A Peep at Polynesian Life"
+        },
+        "year": 1846,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "none",
+        "genres": [
+          "小说",
+          "航海小说"
+        ],
+        "role": "入门作",
+        "summary": null,
+        "keywords": [
+          "南海",
+          "航海",
+          "岛屿"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "mentions_detail": [],
+        "part_of": null
+      }
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "sources": [],
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "emily-bronte",
+    "name": {
+      "zh": "艾米莉·勃朗特",
+      "original": "Emily Brontë",
+      "aliases": [
+        "艾米莉·简·勃朗特",
+        "Ellis Bell"
+      ]
+    },
+    "life": {
+      "birth": 1818,
+      "death": 1848
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1846,
+        1848
+      ],
+      "movement": [
+        "浪漫主义",
+        "哥特小说"
+      ]
+    },
+    "genres": [
+      "小说",
+      "诗歌"
+    ],
+    "one_liner": "《呼啸山庄》作者，英国浪漫主义与哥特传统的孤绝声音",
+    "bio": {
+      "raw": "1818 年生于英格兰约克郡的牧师家庭，与夏洛蒂、安妮姐妹在霍沃思荒原长大，自幼以编写虚构国度「贡达尔」的故事自娱。她曾短期任教并在布鲁塞尔求学，性情孤僻，一生大部分时间居于乡间。1846 年与姐妹以化名合出诗集，1847 年出版唯一长篇小说《呼啸山庄》，因结构激烈、道德边界模糊而招致争议。1848 年因肺结核去世，年仅三十岁。二十世纪后，《呼啸山庄》被重新评价为英国浪漫主义与哥特传统的关键作品。",
+      "timeline": [
+        {
+          "year": 1846,
+          "event": "与姐妹以化名出版诗集",
+          "impact": "首次以文字公开露面，诗作留存至今"
+        },
+        {
+          "year": 1847,
+          "event": "出版《呼啸山庄》",
+          "impact": "留下英国文学中最具争议的长篇之一"
+        },
+        {
+          "year": 1848,
+          "event": "因肺结核去世",
+          "impact": "创作生涯仅数年，作品此后被持续重估"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "wuthering-heights-1847",
+        "title": {
+          "zh": "呼啸山庄",
+          "original": "Wuthering Heights"
+        },
+        "year": 1847,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "哥特小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以荒原上的呼啸山庄与山下的画眉田庄为舞台，借租客洛克伍德与女管家耐莉的转述，讲述希斯克利夫与凯瑟琳跨越两代人的情感与报复。叙事层层嵌套，时间线来回跳跃，爱与残酷交织，几乎不提供道德安慰。出版之初因阴郁与暴力受到非议，后世则被视为英国浪漫主义与哥特小说的顶点之一。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十九世纪英格兰约克郡荒原上的两座庄园",
+            "conflict": "希斯克利夫与凯瑟琳的情感，与阶级、婚姻秩序及复仇冲动之间的撕扯",
+            "significance": "以嵌套叙事和荒原意象重塑哥特传统，成为英国文学中被反复讨论的经典"
+          }
+        },
+        "keywords": [
+          "荒原",
+          "复仇",
+          "爱情",
+          "哥特",
+          "嵌套叙事"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "poems-by-currer-ellis-and-acton-bell-1846",
+        "title": {
+          "zh": "柯勒、埃利斯与阿克顿·贝尔诗集",
+          "original": "Poems by Currer, Ellis, and Acton Bell"
+        },
+        "year": 1846,
+        "type": "诗集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "诗歌"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": "勃朗特三姐妹以男性化名合出的诗集，其中收录艾米莉的诗作，是她生前唯一公开出版的诗集。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": null
+        },
+        "keywords": [
+          "诗歌",
+          "化名",
+          "勃朗特姐妹"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "mentions_detail": [],
+        "part_of": null
+      }
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "sources": [],
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "mary-shelley",
+    "name": {
+      "zh": "玛丽·雪莱",
+      "original": "Mary Shelley",
+      "aliases": [
+        "玛丽·沃斯通克拉夫特·雪莱",
+        "Mary Wollstonecraft Shelley"
+      ]
+    },
+    "life": {
+      "birth": 1797,
+      "death": 1851
+    },
+    "nationality": {
+      "country": "英国",
+      "region": "欧洲",
+      "language": "英语"
+    },
+    "era": {
+      "century": "18—19世纪",
+      "active_years": [
+        1818,
+        1851
+      ],
+      "movement": [
+        "浪漫主义",
+        "哥特小说",
+        "科幻先驱"
+      ]
+    },
+    "genres": [
+      "小说",
+      "哥特小说",
+      "科幻"
+    ],
+    "one_liner": "《弗兰肯斯坦》作者，科幻小说的先驱",
+    "bio": {
+      "raw": "1797 年生于伦敦，母亲是思想家玛丽·沃斯通克拉夫特，父亲是威廉·戈德温。1814 年与诗人雪莱相恋并出走欧洲，1816 年在日内瓦湖畔的聚会中受劝写下《弗兰肯斯坦》，1818 年匿名出版。1822 年雪莱溺亡后，她以写作维持生计，完成《最后一个人》等作品，并整理出版雪莱遗作。1851 年去世。她被后世视为科幻小说的先驱，其作品持续引发关于创造、责任与技术的讨论。",
+      "timeline": [
+        {
+          "year": 1818,
+          "event": "匿名出版《弗兰肯斯坦》",
+          "impact": "确立以科学创造为主题的现代科幻雏形"
+        },
+        {
+          "year": 1826,
+          "event": "出版《最后一个人》",
+          "impact": "以瘟疫与人类终结为题材，拓展末日叙事"
+        },
+        {
+          "year": 1851,
+          "event": "去世",
+          "impact": "其作品在二十世纪被重新确认为科幻传统起点"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "frankenstein-1818",
+        "title": {
+          "zh": "弗兰肯斯坦",
+          "original": "Frankenstein; or, The Modern Prometheus"
+        },
+        "year": 1818,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "哥特小说",
+          "科幻"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说由极地探险者沃尔顿的书信起笔，转述科学家维克多·弗兰肯斯坦以尸体材料造出生命，又因恐惧而弃之不顾；被造物在孤独与排斥中转向报复，最终把创造者推向毁灭。全书以多重叙述和书信体展开，兼有哥特氛围与对科学与责任的追问。它常被视为科幻小说的起点，也被反复用于讨论技术伦理与「被造者」的处境。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十八世纪的欧洲与北极冰原，科学实验与浪漫主义自然观并存的年代",
+            "conflict": "创造者逃避责任与被造物渴求承认之间的对抗",
+            "significance": "把科学创造置于小说中心，奠定了科幻类型与「人造生命」母题"
+          }
+        },
+        "keywords": [
+          "科学",
+          "创造",
+          "责任",
+          "被造物",
+          "哥特"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "体裁里程碑",
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "the-last-man-1826",
+        "title": {
+          "zh": "最后一个人",
+          "original": "The Last Man"
+        },
+        "year": 1826,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "科幻"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": "以二十一世纪为背景，讲述一场瘟疫使人类几近灭绝，最后一名幸存者在空寂世界中漂流的故事。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": null
+        },
+        "keywords": [
+          "瘟疫",
+          "末日",
+          "孤独"
+        ],
+        "difficulty": "进阶",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "mentions_detail": [],
+        "part_of": null
+      }
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "sources": [],
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "jules-verne",
+    "name": {
+      "zh": "儒勒·凡尔纳",
+      "original": "Jules Verne",
+      "aliases": [
+        "凡尔纳",
+        "Jules Gabriel Verne"
+      ]
+    },
+    "life": {
+      "birth": 1828,
+      "death": 1905
+    },
+    "nationality": {
+      "country": "法国",
+      "region": "欧洲",
+      "language": "法语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1863,
+        1905
+      ],
+      "movement": [
+        "科幻",
+        "冒险小说"
+      ]
+    },
+    "genres": [
+      "科幻小说",
+      "冒险小说"
+    ],
+    "one_liner": "《海底两万里》作者，法国科幻与冒险小说奠基者",
+    "bio": {
+      "raw": "1828 年生于法国南特，青年时赴巴黎学习法律，却转向戏剧与写作。1863 年出版《气球上的五星期》后与出版商埃策尔签约，进入高产期，《地心游记》《从地球到月球》《海底两万里》《八十天环游地球》相继问世，多归入《奇异的旅行》系列。他借助当时的地理与科学知识构想未来技术，作品被广泛译介。晚年居于亚眠，1905 年去世，被视为现代科幻小说的重要奠基者之一。",
+      "timeline": [
+        {
+          "year": 1863,
+          "event": "出版《气球上的五星期》",
+          "impact": "与出版商签约，开启《奇异的旅行》系列"
+        },
+        {
+          "year": 1870,
+          "event": "出版《海底两万里》",
+          "impact": "以潜艇与海洋探险确立科幻冒险的范式"
+        },
+        {
+          "year": 1872,
+          "event": "出版《八十天环游地球》",
+          "impact": "成为最广为流传的旅行冒险小说之一"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "twenty-thousand-leagues-under-the-seas-1870",
+        "title": {
+          "zh": "海底两万里",
+          "original": "Twenty Thousand Leagues Under the Seas"
+        },
+        "year": 1870,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "科幻小说",
+          "冒险小说"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "博物学家阿罗纳克斯随考察船追踪海上怪物，落水后被潜艇「鹦鹉螺号」俘获，与神秘的尼摩船长一同穿越各大洋。小说以大量海洋生物与地理描写支撑冒险，同时让尼摩的身份与动机保持悬念。它把当时尚未成熟的潜艇技术写成现实，成为科幻与海洋冒险的经典，也常被读作对殖民与暴力的隐晦评论。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "十九世纪中后期，从太平洋到大西洋、南极海域的环球海底航行",
+            "conflict": "尼摩船长与陆地世界的敌对，与乘客们对自由和求知的需求之间的张力",
+            "significance": "以潜艇为核心意象开创科技冒险叙事，成为科幻类型的奠基文本之一"
+          }
+        },
+        "keywords": [
+          "潜艇",
+          "海洋",
+          "尼摩船长",
+          "探险",
+          "科技"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "体裁里程碑",
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "体裁里程碑",
+            "dimension": "history",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "milestone",
+            "year": null,
+            "note": "常被视为该体裁/传统的重要里程碑"
+          },
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "around-the-world-in-eighty-days-1872",
+        "title": {
+          "zh": "八十天环游地球",
+          "original": "Around the World in Eighty Days"
+        },
+        "year": 1872,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "冒险小说"
+        ],
+        "role": "入门作",
+        "summary": {
+          "raw": "伦敦绅士福格以巨额赌注立约，要在八十天内环游地球，携仆人路路通辗转多国，途中被侦探误认作银行劫匪一路追踪。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": null
+        },
+        "keywords": [
+          "旅行",
+          "赌约",
+          "铁路",
+          "轮船"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "mentions_detail": [],
+        "part_of": null
+      },
+      {
+        "id": "journey-to-the-center-of-the-earth-1864",
+        "title": {
+          "zh": "地心游记",
+          "original": "Journey to the Center of the Earth"
+        },
+        "year": 1864,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "科幻小说",
+          "冒险小说"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": "矿物学教授从一份古手稿中读出通往地心的路线，带侄子与向导从冰岛火山口下降，经历地下海洋与史前生物后重返地面。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": null
+        },
+        "keywords": [
+          "地心",
+          "火山",
+          "地质",
+          "探险"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "mentions_detail": [],
+        "part_of": null
+      },
+      {
+        "id": "from-the-earth-to-the-moon-1865",
+        "title": {
+          "zh": "从地球到月球",
+          "original": "From the Earth to the Moon"
+        },
+        "year": 1865,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "none",
+        "genres": [
+          "科幻小说"
+        ],
+        "role": "其他",
+        "summary": null,
+        "keywords": [
+          "月球",
+          "炮弹",
+          "航天"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "mentions_detail": [],
+        "part_of": null
+      }
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "sources": [],
+    "updated_at": "2027-01-01"
+  },
+  {
+    "id": "louisa-may-alcott",
+    "name": {
+      "zh": "路易莎·梅·奥尔科特",
+      "original": "Louisa May Alcott",
+      "aliases": [
+        "奥尔科特",
+        "路易莎·奥尔科特"
+      ]
+    },
+    "life": {
+      "birth": 1832,
+      "death": 1888
+    },
+    "nationality": {
+      "country": "美国",
+      "region": "北美",
+      "language": "英语"
+    },
+    "era": {
+      "century": "19世纪",
+      "active_years": [
+        1863,
+        1888
+      ],
+      "movement": [
+        "现实主义",
+        "儿童文学"
+      ]
+    },
+    "genres": [
+      "儿童文学",
+      "小说"
+    ],
+    "one_liner": "《小妇人》作者，美国儿童文学与家庭小说的代表",
+    "bio": {
+      "raw": "1832 年生于宾夕法尼亚州，在波士顿与康科德一带长大，父亲是教育家布朗森·奥尔科特。因家境拮据，她早年做过教师、裁缝与佣工，并开始发表惊险小说与随笔。1863 年《医院随笔》记录她在美国内战期间担任护士的经历，使她获得关注。1868 年《小妇人》出版后大受欢迎，随后写出《小绅士》等续作。她终身参与妇女选举权运动，1888 年去世。",
+      "timeline": [
+        {
+          "year": 1863,
+          "event": "出版《医院随笔》",
+          "impact": "以战时护士经历获得文名"
+        },
+        {
+          "year": 1868,
+          "event": "出版《小妇人》",
+          "impact": "成为美国最畅销的家庭小说之一"
+        },
+        {
+          "year": 1888,
+          "event": "去世",
+          "impact": "作品持续影响儿童文学与女性写作"
+        }
+      ]
+    },
+    "works": [
+      {
+        "id": "little-women-1868",
+        "title": {
+          "zh": "小妇人",
+          "original": "Little Women"
+        },
+        "year": 1868,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "full",
+        "genres": [
+          "小说",
+          "儿童文学"
+        ],
+        "role": "代表作",
+        "summary": {
+          "raw": "小说以美国内战时期的马萨诸塞州为背景，讲述马奇家四姐妹从少女到成年的成长：梅格步入婚姻，乔以写作谋生，贝丝因病早逝，艾米转向艺术与婚姻。全书以家庭日常、姊妹争执与自我约束构成主线，既有教化意味，也保留了女性追求独立的空间。它长期被视为美国青少年文学的经典，并被多次改编为影视作品。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": {
+            "setting": "美国内战期间的马萨诸塞州小镇，父亲随军在外、家境清贫的马奇家",
+            "conflict": "四姐妹各自的志趣与家庭责任、社会对女性的期待之间的磨合",
+            "significance": "以家庭小说承载女性成长议题，成为美国儿童文学与女性写作的常用参照"
+          }
+        },
+        "keywords": [
+          "四姐妹",
+          "成长",
+          "家庭",
+          "写作",
+          "内战"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [
+          "常见书单"
+        ],
+        "mentions_detail": [
+          {
+            "label": "常见书单",
+            "dimension": "general",
+            "system": null,
+            "region": null,
+            "stage": null,
+            "authority": "common_recommendation",
+            "year": null,
+            "note": "常见推荐书单，具体来源待核验"
+          }
+        ],
+        "part_of": null
+      },
+      {
+        "id": "little-men-1871",
+        "title": {
+          "zh": "小绅士",
+          "original": "Little Men"
+        },
+        "year": 1871,
+        "type": "长篇小说",
+        "item_type": "standalone",
+        "summary_depth": "brief",
+        "genres": [
+          "小说",
+          "儿童文学"
+        ],
+        "role": "其他",
+        "summary": {
+          "raw": "《小妇人》的续作，讲述乔与丈夫开办寄宿学校，照料一群性格各异的男孩的故事。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": null
+        },
+        "keywords": [
+          "学校",
+          "男孩",
+          "教育"
+        ],
+        "difficulty": "入门",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "mentions_detail": [],
+        "part_of": null
+      },
+      {
+        "id": "hospital-sketches-1863",
+        "title": {
+          "zh": "医院随笔",
+          "original": "Hospital Sketches"
+        },
+        "year": 1863,
+        "type": "随笔集",
+        "item_type": "collection",
+        "summary_depth": "brief",
+        "genres": [
+          "随笔",
+          "纪实"
+        ],
+        "role": "名篇",
+        "summary": {
+          "raw": "依据作者在美国内战期间担任护士的书信与经历写成的随笔集，记录伤兵、医院日常与战争后方的情形。",
+          "source": "公开资料",
+          "source_url": null,
+          "structured": null
+        },
+        "keywords": [
+          "内战",
+          "护理",
+          "医院",
+          "纪实"
+        ],
+        "difficulty": "中等",
+        "notability": {
+          "wiki_languages": null,
+          "edition_count": null,
+          "douban_rating": null,
+          "douban_votes": null
+        },
+        "awards": [],
+        "mentions": [],
+        "mentions_detail": [],
+        "part_of": null
+      }
+    ],
+    "awards": [],
+    "notability": {
+      "wiki_languages": null,
+      "score": null,
+      "note": null
+    },
+    "sources": [],
+    "updated_at": "2027-01-01"
   }
 ]
